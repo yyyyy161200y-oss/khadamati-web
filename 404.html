@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الصفحة مش موجودة — خدماتي</title>
+<meta name="description" content="الصفحة اللي بتدور عليها مش موجودة. ابحث عن الخدمة اللي محتاجها أو ارجع للرئيسية.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://yyyyy161200y-oss.github.io/khadamati-web/404.html">
+<meta name="theme-color" content="#169E9A">
+<base href="/khadamati-web/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css">
+<style>
+.err-wrap{max-width:720px;margin:0 auto;padding:64px 16px 80px;text-align:center}
+.err-code{font-family:var(--font-display);font-size:72px;font-weight:800;color:var(--teal-500);line-height:1;margin-bottom:12px}
+.err-wrap h1{font-size:24px;margin-bottom:10px}
+.err-wrap p{color:var(--ink-500);font-size:15px;line-height:1.9;margin-bottom:24px}
+.err-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.err-links a{background:#fff;border:1px solid var(--sand-200);border-radius:999px;padding:9px 16px;font-size:13.5px;color:var(--ink-700);text-decoration:none}
+.err-links a:hover{border-color:var(--teal-200);color:var(--teal-700)}
+</style>
+</head>
+<body>
+<div id="siteHeader"></div>
+<main class="err-wrap">
+  <div class="err-code">404</div>
+  <h1>الصفحة اللي بتدور عليها مش موجودة</h1>
+  <p>يمكن الرابط اتغيّر أو الخدمة اتشالت. ابحث عن اللي محتاجه، أو اختار قسم من الأقسام اللي تحت.</p>
+  <form class="searchbar" role="search" novalidate action="services.html" method="get" style="margin:0 auto;max-width:460px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" name="q" placeholder="ابحث عن خدمة… مثل: صيانة تكييف" aria-label="ابحث عن خدمة">
+    <button class="btn btn-primary btn-sm" type="submit">ابحث</button>
+  </form>
+  <div class="err-links" id="errLinks"></div>
+  <div style="margin-top:26px"><a class="btn btn-ghost" href="index.html">الرجوع للرئيسية</a></div>
+</main>
+<div id="siteFooter"></div>
+<script src="art.js"></script>
+<script src="app.js"></script>
+<script>
+  function init404(){
+    var K = window.KH;
+    if (!K) { return; }
+    if (K.mountChrome) K.mountChrome();
+    var box=document.getElementById("errLinks");
+    var fallback=[["التكييف والتبريد","ac"],["السباكة والمياه","plumb"],["الكهرباء والإتارة","elec"],["النجارة","carp"],["التنظيف","clean"],["نقل الأثاث","move"]];
+    function render(list){
+      box.innerHTML=list.map(function(c){return '<a href="service.html?id='+encodeURIComponent(c.id)+'">'+K.esc(c.name)+'</a>';}).join("");
+    }
+    try { render(fallback); } catch(e) {}
+    try {
+      K.api("/config").then(function(res){
+        var body=(res && res.data) || res || {};
+        var cats=(body.categories||[]).slice(0,8);
+        if(cats.length) render(cats);
+      }).catch(function(){});
+    } catch(e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init404); else init404();
+</script>
+</body>
+</html>

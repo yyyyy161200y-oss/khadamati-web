@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#169e9a">
+<meta name="description" content="طلباتك، حجوزاتك، وإشعاراتك في خدماتي.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://nivo8046-max.github.io/khadamati-web/account.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="خدماتي">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حسابي | خدماتي">
+<meta property="og:description" content="طلباتك، حجوزاتك، وإشعاراتك في خدماتي.">
+<meta property="og:url" content="https://nivo8046-max.github.io/khadamati-web/account.html">
+<meta property="og:image" content="https://nivo8046-max.github.io/khadamati-web/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="خدماتي — خدمات منزلية موثوقة في مصر">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حسابي | خدماتي">
+<meta name="twitter:description" content="طلباتك، حجوزاتك، وإشعاراتك في خدماتي.">
+<meta name="twitter:image" content="https://nivo8046-max.github.io/khadamati-web/og-1200x630.png">
+<link rel="preload" href="fonts-Almarai-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts-IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nivo8046-max.github.io/khadamati-web/#org","name":"خدماتي","url":"https://nivo8046-max.github.io/khadamati-web/","logo":"https://nivo8046-max.github.io/khadamati-web/icon-512.png","image":"https://nivo8046-max.github.io/khadamati-web/og-1200x630.png","description":"منصة خدمات منزلية في مصر تربط العميل بمقدمي خدمة معتمدين: تكييف، سباكة، كهرباء، نجارة، تنظيف وأكثر.","areaServed":{"@type":"Country","name":"مصر"},"knowsLanguage":"ar","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","availableLanguage":["ar"],"url":"https://nivo8046-max.github.io/khadamati-web/index.html#faq"}]},{"@type":"WebSite","@id":"https://nivo8046-max.github.io/khadamati-web/#website","name":"خدماتي","url":"https://nivo8046-max.github.io/khadamati-web/","inLanguage":"ar","publisher":{"@id":"https://nivo8046-max.github.io/khadamati-web/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://nivo8046-max.github.io/khadamati-web/services.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
+<title>حسابي | خدماتي</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div id="siteHeader"></div>
+
+<section id="main" class="page-head">
+  <div class="wrap" id="profile">
+    <div class="loading-note"><span class="spinner"></span> بنحمّل حسابك…</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:26px">
+  <div class="wrap">
+    <div class="tabs" id="tabs">
+      <button data-tab="requests" class="on">طلباتي</button>
+      <button data-tab="bookings">حجوزاتي</button>
+      <button data-tab="notifs">الإشعارات</button>
+    </div>
+    <div id="pane"></div>
+  </div>
+</section>
+
+<div id="siteFooter"></div>
+<script src="art.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var K = window.KH;
+  K.mountChrome("account");
+  var pane = document.getElementById("pane");
+  var profile = document.getElementById("profile");
+
+  if (!K.hasSession()) {
+    profile.innerHTML = '<h1 style="font-size:clamp(24px,3vw,32px)">حسابي</h1><p class="muted" style="margin-top:6px">ادخل حسابك عشان تشوف طلباتك وحجوزاتك.</p>';
+    pane.innerHTML = '<div class="panel" style="padding:30px;text-align:center"><div class="empty" style="border:0;padding:0">' +
+      '<div class="ico">' + K.icon("user") + '</div><h3>ادخل حسابك تشوف طلباتك</h3><p>الدخول بكود على بريدك الإلكتروني وبياخد ثانية — ولو لسه جديد، التسجيل نفس الخطوة.</p>' +
+      '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
+      '<a class="btn btn-primary" href="login.html?next=account.html">تسجيل الدخول / حساب جديد</a>' +
+      '<a class="btn btn-ghost" href="services.html">تصفح الخدمات</a></div></div></div>';
+    document.getElementById("tabs").classList.add("hide");
+    return;
+  }
+
+  var tab = "requests";
+  document.getElementById("tabs").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-tab]"); if (!b) return;
+    tab = b.getAttribute("data-tab");
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function(x){ x.classList.toggle("on", x === b); });
+    loadTab();
+  });
+
+  K.me().then(function(u){
+    if (!u) { location.href = "login.html?next=account.html"; return; }
+    profile.innerHTML = '<div class="breadcrumb"><a href="index.html">الرئيسية</a> <span>›</span> <span>حسابي</span></div>' +
+      '<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">' +
+        '<span class="avatar" style="width:66px;height:66px;border-radius:20px;font-size:23px;background:#fff;border:1px solid var(--teal-100)">' + K.esc(K.initials(u.name)) + "</span>" +
+        '<div style="flex:1;min-width:220px"><h1 style="font-size:clamp(22px,3vw,30px)">' + K.esc(u.name || "حسابي") + "</h1>" +
+        '<div style="display:flex;gap:12px;flex-wrap:wrap;color:var(--ink-500);font-size:13.5px;margin-top:4px">' +
+          (u.email ? "<span>" + K.esc(u.email) + "</span>" : "") +
+          (u.phone ? "<span>" + K.esc(u.phone) + "</span>" : "") +
+          "<span>حساب عميل</span></div></div>" +
+        '<div style="display:flex;gap:8px"><a class="btn btn-soft btn-sm" href="panel.html">لوحة العميل</a><a class="btn btn-primary btn-sm" href="request.html">اطلب خدمة</a>' +
+        '<button class="btn btn-ghost btn-sm" id="outBtn" type="button">' + K.icon("logout") + " خروج</button></div>" +
+      "</div>";
+    var out = document.getElementById("outBtn");
+    if (out) out.addEventListener("click", K.logout);
+    loadTab();
+  });
+
+  function loadTab(){
+    if (tab === "requests") return loadRequests();
+    if (tab === "bookings") return loadBookings();
+    loadNotifs();
+  }
+
+  function loading(){ pane.innerHTML = '<div class="loading-note"><span class="spinner"></span> بنحمّل…</div>'; }
+
+  function loadRequests(){
+    loading();
+    K.api("/requests").then(function(res){
+      var list = (res.data || []).slice().sort(function(a,b){ return b.id - a.id; });
+      if (!list.length) {
+        pane.innerHTML = K.emptyState("مفيش طلبات لسه", "ابعت طلبك الأول وهتلاقي العروض اللي توصلك هنا.", "request.html", "اطلب خدمة", "doc");
+        return;
+      }
+      pane.innerHTML = '<div class="rows">' + list.map(function(r){
+        return '<a class="row-card" href="track.html?id=' + r.id + '">' +
+          '<span class="avatar" style="width:46px;height:46px;border-radius:14px">' + K.icon("doc") + "</span>" +
+          '<div class="main"><h3>' + K.esc(r.title) + '</h3><div class="sub"><span>#' + r.id + '</span><span>' + K.esc(r.location || "") + (r.area ? " — " + K.esc(r.area) : "") + '</span><span>' + K.date(r.createdAt) + "</span></div></div>" +
+          '<div class="end">' + K.statusBadge(K.REQ_STATUS, r.status) + '<span class="tiny muted">' + K.money(r.budgetMin) + " — " + K.money(r.budgetMax) + "</span></div></a>";
+      }).join("") + "</div>";
+    }).catch(function(err){
+      if (err.status === 401) return location.href = "login.html?next=account.html";
+      pane.innerHTML = K.emptyState("مش قادرين نجيب طلباتك", err.message || "جرّب تحديث الصفحة.", null, null, "doc");
+    });
+  }
+
+  function loadBookings(){
+    loading();
+    K.api("/bookings").then(function(res){
+      var list = (res.data || []).slice().sort(function(a,b){ return b.id - a.id; });
+      if (!list.length) {
+        pane.innerHTML = K.emptyState("مفيش حجوزات لسه", "لما تختار عرض من عروض طلبك، الحجز هيظهر هنا.", "track.html", "تابع طلباتك", "wallet");
+        return;
+      }
+      pane.innerHTML = '<div class="rows">' + list.map(function(b){
+        var st = b.status || (b.paymentStatus === "success" ? "confirmed" : "payment_pending");
+        return '<a class="row-card" href="track.html?id=' + (b.requestId || "") + '">' +
+          '<span class="avatar" style="width:46px;height:46px;border-radius:14px">' + K.icon("wallet") + "</span>" +
+          '<div class="main"><h3>حجز #' + b.id + '</h3><div class="sub"><span>الطلب #' + (b.requestId || "—") + '</span><span>' + K.date(b.scheduledDate || b.createdAt, true) + "</span></div></div>" +
+          '<div class="end">' + K.statusBadge(K.BOOK_STATUS, st) + '<span class="tiny muted">' + K.money(b.amount) + "</span></div></a>";
+      }).join("") + "</div>";
+    }).catch(function(err){
+      pane.innerHTML = K.emptyState("مش قادرين نجيب حجوزاتك", err.message || "جرّب تحديث الصفحة.", null, null, "wallet");
+    });
+  }
+
+  function loadNotifs(){
+    loading();
+    K.api("/notifications").then(function(res){
+      var list = (res.data || []).slice().sort(function(a,b){ return (b.id || 0) - (a.id || 0); });
+      if (!list.length) {
+        pane.innerHTML = K.emptyState("مفيش إشعارات", "هنبعتلك إشعار أول ما يوصل عرض على طلبك أو تتغير حالة حجزك.", "track.html", "تابع طلباتك", "bell");
+        return;
+      }
+      pane.innerHTML = '<div class="rows">' + list.map(function(n){
+        var title = n.title || n.subject || n.type || "إشعار";
+        var body = n.body || n.message || n.text || "";
+        return '<div class="row-card"><span class="avatar" style="width:42px;height:42px;border-radius:13px">' + K.icon("bell") + "</span>" +
+          '<div class="main"><h3 style="font-size:14.5px">' + K.esc(title) + "</h3>" +
+          (body ? '<div class="sub" style="white-space:normal">' + K.esc(body) + "</div>" : "") + "</div>" +
+          '<div class="end"><span class="tiny muted">' + K.date(n.createdAt || n.created_at, true) + "</span></div></div>";
+      }).join("") + "</div>";
+    }).catch(function(err){
+      pane.innerHTML = K.emptyState("مش قادرين نجيب الإشعارات", err.message || "جرّب تحديث الصفحة.", null, null, "bell");
+    });
+  }
+})();
+</script>
+</body>
+</html>

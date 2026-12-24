@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#169e9a">
+<meta name="description" content="تابع طلبك في خدماتي: العروض اللي وصلتك، وحالة الحجز خطوة بخطوة.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://nivo8046-max.github.io/khadamati-web/track.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="خدماتي">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="تتبع طلبك | خدماتي">
+<meta property="og:description" content="تابع طلبك في خدماتي: العروض اللي وصلتك، وحالة الحجز خطوة بخطوة.">
+<meta property="og:url" content="https://nivo8046-max.github.io/khadamati-web/track.html">
+<meta property="og:image" content="https://nivo8046-max.github.io/khadamati-web/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="خدماتي — خدمات منزلية موثوقة في مصر">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تتبع طلبك | خدماتي">
+<meta name="twitter:description" content="تابع طلبك في خدماتي: العروض اللي وصلتك، وحالة الحجز خطوة بخطوة.">
+<meta name="twitter:image" content="https://nivo8046-max.github.io/khadamati-web/og-1200x630.png">
+<link rel="preload" href="fonts-Almarai-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts-IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nivo8046-max.github.io/khadamati-web/#org","name":"خدماتي","url":"https://nivo8046-max.github.io/khadamati-web/","logo":"https://nivo8046-max.github.io/khadamati-web/icon-512.png","image":"https://nivo8046-max.github.io/khadamati-web/og-1200x630.png","description":"منصة خدمات منزلية في مصر تربط العميل بمقدمي خدمة معتمدين: تكييف، سباكة، كهرباء، نجارة، تنظيف وأكثر.","areaServed":{"@type":"Country","name":"مصر"},"knowsLanguage":"ar","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","availableLanguage":["ar"],"url":"https://nivo8046-max.github.io/khadamati-web/index.html#faq"}]},{"@type":"WebSite","@id":"https://nivo8046-max.github.io/khadamati-web/#website","name":"خدماتي","url":"https://nivo8046-max.github.io/khadamati-web/","inLanguage":"ar","publisher":{"@id":"https://nivo8046-max.github.io/khadamati-web/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://nivo8046-max.github.io/khadamati-web/services.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
+<title>تتبع طلبك | خدماتي</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div id="siteHeader"></div>
+
+<section id="main" class="page-head">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">الرئيسية</a> <span>›</span> <span>تتبع طلبك</span></div>
+    <h1 style="font-size:clamp(24px,3.2vw,34px)">تتبع طلبك</h1>
+    <p class="muted" style="margin-top:6px;max-width:62ch">شوف العروض اللي وصلتك، اختار الأنسب، وتابع حالة الحجز خطوة بخطوة.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:26px">
+  <div class="wrap" id="page">
+    <div class="loading-note"><span class="spinner"></span> بنحمّل بيانات طلبك…</div>
+  </div>
+</section>
+
+<div id="siteFooter"></div>
+<script src="art.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var K = window.KH;
+  K.mountChrome("track");
+  var page = document.getElementById("page");
+  var id = K.qs("id") || "";
+
+  if (!K.hasSession()) {
+    page.innerHTML = '<div class="panel" style="padding:30px;text-align:center"><div class="empty" style="border:0;padding:0">' +
+      '<div class="ico">' + K.icon("shield-check") + "</div><h3>تتابع طلبك من حسابك</h3>" +
+      '<p>طلباتك والعروض اللي وصلتك مربوطة بحسابك. الدخول بكود على بريدك وبياخد ثانية.</p>' +
+      '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
+      '<a class="btn btn-primary" href="login.html?next=' + encodeURIComponent(location.pathname + location.search) + '">تسجيل الدخول</a>' +
+      '<a class="btn btn-ghost" href="request.html">اطلب خدمة جديدة</a>' +
+      '<a class="btn btn-ghost" href="services.html">تصفح الخدمات</a></div></div></div>';
+    return;
+  }
+
+  var cfg = {};
+  K.config().then(function(c){ cfg = c; }).catch(function(){});
+
+  if (!id) return listMyRequests();
+  load(id);
+
+  function listMyRequests(){
+    page.innerHTML = '<div class="loading-note"><span class="spinner"></span> بنجيب طلباتك…</div>';
+    K.api("/requests").then(function(res){
+      var list = (res.data || []).slice().sort(function(a,b){ return b.id - a.id; });
+      if (!list.length) {
+        page.innerHTML = K.emptyState("مفيش طلبات لسه", "ابعت طلبك الأول، وهتلاقي العروض اللي توصلك هنا.", "request.html", "اطلب خدمة", "doc");
+        return;
+      }
+      page.innerHTML = '<div class="section-head" style="margin-bottom:16px"><h2 style="font-size:20px">طلباتي</h2>' +
+        '<a class="btn btn-primary btn-sm" href="request.html">اطلب خدمة جديدة</a></div>' +
+        '<div class="rows">' + list.map(function(r){
+          return '<a class="row-card" href="track.html?id=' + r.id + '">' +
+            '<span class="avatar" style="width:46px;height:46px;border-radius:14px">' + K.icon("doc") + "</span>" +
+            '<div class="main"><h3>' + K.esc(r.title) + '</h3><div class="sub"><span>#' + r.id + '</span><span>' + K.esc(r.location || "") + (r.area ? " — " + K.esc(r.area) : "") + '</span><span>' + K.date(r.createdAt) + "</span></div></div>" +
+            '<div class="end">' + K.statusBadge(K.REQ_STATUS, r.status) + '<span class="tiny muted">' + K.money(r.budgetMin) + " — " + K.money(r.budgetMax) + "</span></div></a>";
+        }).join("") + "</div>";
+    }).catch(function(err){
+      if (err.status === 401) return location.href = "login.html?next=" + encodeURIComponent(location.pathname);
+      page.innerHTML = K.emptyState("مش قادرين نجيب طلباتك", err.message || "جرّب تحديث الصفحة.", null, null, "doc");
+    });
+  }
+
+  function load(rid){
+    page.innerHTML = '<div class="loading-note"><span class="spinner"></span> بنحمّل الطلب…</div>';
+    K.api("/requests/" + encodeURIComponent(rid)).then(function(res){
+      var d = res.data || {};
+      var r = d.request || {};
+      var offers = d.offers || [];
+      var booking = d.booking || null;
+      document.title = "طلب #" + r.id + " — " + r.title + " | خدماتي";
+      render(r, offers, booking);
+    }).catch(function(err){
+      page.innerHTML = K.emptyState("مش قادرين نحمّل الطلب ده", err.message || "يمكن الرابط غلط أو الطلب مش بتاعك.", "track.html", "كل طلباتي", "doc");
+    });
+  }
+
+  function render(r, offers, booking){
+    var accepted = offers.filter(function(o){ return o.status === "accepted"; })[0];
+    var paid = booking && booking.paymentStatus === "success";
+    var gatewayOn = !!(cfg.paymentGateway && cfg.paymentGateway.configured);
+
+    page.innerHTML =
+      '<div class="section-head" style="margin-bottom:16px">' +
+        '<div><div class="breadcrumb" style="margin-bottom:6px"><a href="track.html">طلباتي</a> <span>›</span> <span>#' + r.id + "</span></div>" +
+        '<h2 style="font-size:22px">' + K.esc(r.title) + "</h2>" +
+        '<div class="sub" style="color:var(--ink-500);font-size:13px;display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">' +
+          "<span>" + K.esc(r.location || "") + (r.area ? " — " + K.esc(r.area) : "") + "</span>" +
+          "<span>تاريخ الطلب: " + K.date(r.createdAt) + "</span>" +
+          "<span>الموعد المفضل: " + K.date(r.preferredDate, true) + "</span></div></div>" +
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' + K.statusBadge(K.REQ_STATUS, r.status) +
+        '<a class="btn btn-ghost btn-sm" href="request.html">طلب جديد</a></div>' +
+      "</div>" +
+
+      '<div class="detail-grid"><div>' +
+
+        '<div class="panel" style="padding:22px;margin-bottom:18px">' +
+          '<h3 style="font-size:17px;margin-bottom:14px">حالة الطلب</h3>' + timeline(r, booking) +
+        "</div>" +
+
+        '<div class="panel" style="padding:22px;margin-bottom:18px">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">' +
+          '<h3 style="font-size:17px">العروض (' + offers.length + ")</h3>" +
+          (r.status === "open" ? '<span class="badge info">الطلب مفتوح لمقدمي الخدمة</span>' : "") + "</div>" +
+          (offers.length ? offers.map(function(o){ return offerCard(o, accepted, r); }).join("")
+            : '<div class="empty" style="padding:26px"><div class="ico">' + K.icon("clock") + "</div>" +
+              "<h3>لسه مفيش عروض</h3><p>مقدمو الخدمة المعتمدون في قسمك بيشوفوا طلبك دلوقتي. أول ما يوصل عرض هتلاقيه هنا، وهنبعتلك إشعار.</p></div>") +
+        "</div>" +
+
+        (booking ? bookingCard(booking, accepted, gatewayOn, paid) : "") +
+      "</div>" +
+
+      '<aside class="sticky-side"><div class="panel" style="padding:22px">' +
+        '<h3 style="margin-bottom:12px">تفاصيل الطلب</h3>' +
+        '<dl class="kv">' +
+          "<dt>رقم الطلب</dt><dd>#" + r.id + "</dd>" +
+          "<dt>القسم</dt><dd id=\"catName\">—</dd>" +
+          "<dt>المحافظة</dt><dd>" + K.esc(r.location || "—") + "</dd>" +
+          "<dt>المنطقة</dt><dd>" + K.esc(r.area || "—") + "</dd>" +
+          "<dt>العنوان</dt><dd>" + K.esc(r.address || "—") + "</dd>" +
+          "<dt>الميزانية</dt><dd>" + K.money(r.budgetMin) + " — " + K.money(r.budgetMax) + "</dd>" +
+        "</dl>" +
+        '<div class="divider"></div>' +
+        '<h4 style="font-size:14px;margin-bottom:6px">وصف الطلب</h4>' +
+        '<p class="small muted" style="white-space:pre-line">' + K.esc(r.description || "—") + "</p>" +
+      "</div></aside></div>";
+
+    K.config().then(function(c){
+      var cat = (c.categories || []).filter(function(x){ return x.id === r.categoryId; })[0];
+      var el = document.getElementById("catName");
+      if (el) el.textContent = cat ? cat.name : (r.categoryId || "—");
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-select-offer]"), function(b){
+      b.addEventListener("click", function(){
+        var oid = b.getAttribute("data-select-offer");
+        b.classList.add("is-loading"); b.textContent = "بنأكد اختيارك…";
+        K.api("/offers/" + oid + "/select", { body: {} }).then(function(){
+          K.toast("تم اختيار العرض");
+          load(r.id);
+        }).catch(function(err){
+          b.classList.remove("is-loading"); b.textContent = "اختار العرض ده";
+          K.toast(err.message || "مش قادرين نختار العرض دلوقتي.");
+        });
+      });
+    });
+  }
+
+  function offerCard(o, accepted, r){
+    var isAccepted = o.status === "accepted";
+    var canSelect = (r.status === "open" || r.status === "pending") && !accepted && o.status === "submitted";
+    return '<div class="offer' + (isAccepted ? " accepted" : "") + '" style="margin-bottom:12px">' +
+      '<div class="offer-head"><div><span class="badge ' + (isAccepted ? "ok" : "info") + '">' +
+        (isAccepted ? "العرض المختار" : o.status === "expired" ? "منتهي" : o.status === "withdrawn" ? "مسحوب" : "عرض متاح") + "</span>" +
+        '<div style="margin-top:8px;font-size:13.5px;color:var(--ink-700)">' + K.esc(o.description || "") + "</div></div>" +
+        '<div style="text-align:left"><div class="price">' + K.money(o.price) + '</div><div class="tiny muted">' + K.esc(o.duration || "") + "</div></div></div>" +
+      '<dl><dt>الموعد المقترح</dt><dd>' + K.date(o.scheduledDate, true) + "</dd>" +
+      (o.includes ? "<dt>شامل</dt><dd>" + K.esc(o.includes) + "</dd>" : "") +
+      (o.excludes ? "<dt>غير شامل</dt><dd>" + K.esc(o.excludes) + "</dd>" : "") +
+      (o.expiresAt ? "<dt>العرض ساري لحد</dt><dd>" + K.date(o.expiresAt, true) + "</dd>" : "") + "</dl>" +
+      (canSelect ? '<button class="btn btn-primary btn-block" data-select-offer="' + o.id + '">اختار العرض ده</button>' : "") +
+      "</div>";
+  }
+
+  function bookingCard(b, offer, gatewayOn, paid){
+    var st = K.BOOK_STATUS[b.status] ? b.status : (b.status || "payment_pending");
+    return '<div class="panel" style="padding:22px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">' +
+      '<h3 style="font-size:17px">الحجز #' + b.id + "</h3>" + K.statusBadge(K.BOOK_STATUS, st) + "</div>" +
+      '<dl class="kv"><dt>المبلغ</dt><dd>' + K.money(b.amount) + "</dd>" +
+      "<dt>الموعد</dt><dd>" + K.date(b.scheduledDate || (offer && offer.scheduledDate), true) + "</dd>" +
+      "<dt>حالة الدفع</dt><dd>" + (paid ? "تم الدفع" : "لم يتم الدفع") + "</dd>" +
+      "<dt>تاريخ الإنشاء</dt><dd>" + K.date(b.createdAt, true) + "</dd></dl>" +
+      (paid || !gatewayOn
+        ? '<div class="divider"></div><p class="small muted">' + (paid
+            ? "تم تحصيل قيمة الحجز، ومقدم الخدمة هيتواصل معاك لتأكيد الموعد."
+            : "مش هيتم تحصيل أي مبلغ من خلال الموقع. مقدم الخدمة هيتواصل معاك لتأكيد الموعد وطريقة السداد.") + "</p>"
+        : "") +
+      "</div>";
+  }
+
+  function timeline(r, booking){
+    var steps = [
+      ["تم إرسال الطلب", "وصل طلبك للمنصة"],
+      ["الطلب مفتوح لمقدمي الخدمة", "بيشوفوه ويبعتوا عروضهم"],
+      ["اختيار العرض", "بتختار العرض الأنسب ليك"],
+      ["تأكيد الحجز", "الموعد بيتحدد مع مقدم الخدمة"],
+      ["تنفيذ الخدمة", "مقدم الخدمة بيوصل في الموعد"],
+      ["إتمام الخدمة", "بتأكد إن الخدمة تمت"]
+    ];
+    var idx = 0;
+    if (r.status === "pending" || r.status === "draft") idx = 0;
+    else if (r.status === "open") idx = 1;
+    else if (r.status === "payment_pending") idx = 2;
+    else if (r.status === "confirmed") idx = 3;
+    else if (r.status === "in_progress") idx = 4;
+    else if (r.status === "completion_pending") idx = 5;
+    else if (r.status === "completed") idx = 6;
+    if (booking) {
+      if (booking.status === "confirmed" && idx < 3) idx = 3;
+      if (booking.status === "in_progress" && idx < 4) idx = 4;
+      if (booking.status === "completion_pending" && idx < 5) idx = 5;
+      if (booking.status === "completed") idx = 6;
+    }
+    if (r.status === "cancelled" || r.status === "rejected") {
+      return '<div class="form-error" style="margin:0">' + (r.status === "cancelled" ? "الطلب اتلغى." : "الطلب مرفوض.") +
+        " لو محتاج مساعدة، ابعت طلب جديد بتفاصيل أوضح.</div>";
+    }
+    return '<ul class="timeline">' + steps.map(function(s, i){
+      var cls = i < idx ? "done" : (i === idx ? "now" : "");
+      return '<li class="tl ' + cls + '"><span class="pt">' + (i < idx ? K.icon("check") : "") + "</span>" +
+        "<div><h4>" + K.esc(s[0]) + "</h4><p>" + K.esc(s[1]) + "</p></div></li>";
+    }).join("") + "</ul>";
+  }
+})();
+</script>
+</body>
+</html>

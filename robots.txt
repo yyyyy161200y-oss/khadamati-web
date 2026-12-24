@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /panel.html
+Disallow: /account.html
+Disallow: /track.html
+Disallow: /login.html
+
+Sitemap: https://nivo8046-max.github.io/khadamati-web/sitemap.xml

@@ -99,10 +99,10 @@
       '<div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle">' +
         '<span class="gate-ico">' + K.icon("shield-check") + "</span>" +
         '<h2 id="gateTitle">سجّل دخول عشان تبعت طلبك</h2>' +
-        '<p class="small muted">كل اللي كتبته محفوظ هنا. سجّل بكود على بريدك وارجع كمّل في ثانية.</p>' +
+        '<p class="small muted">عشان نبعت طلبك لمقدمي الخدمة ونرجّعلك العروض، محتاج حساب — كل اللي كتبته محفوظ وهيرجعلك زي ما هو.</p>' +
         '<div class="gate-actions">' +
           '<a class="btn btn-primary btn-block" href="' + signInHref() + '">تسجيل الدخول / إنشاء حساب</a>' +
-          '<button class="btn btn-ghost btn-block" type="button" data-x>كمّل كزيارة</button>' +
+          '<button class="btn btn-ghost btn-block" type="button" data-x>رجوع للفورم</button>' +
         "</div></div>";
     document.body.appendChild(d);
     Array.prototype.forEach.call(d.querySelectorAll("[data-x]"), function(b){
@@ -166,10 +166,10 @@
           '<span class="field-error" id="addressErr"></span></div>' +
         '<div class="grid-2">' +
           '<div class="field"><label class="field-label" for="preferredDate">التاريخ المفضل</label>' +
-            '<input type="date" id="preferredDate" min="' + minDate + '" value="' + minDate + '" required>' +
+            '<select id="preferredDate" required><option value="">اختار اليوم</option></select>' +
             '<span class="field-error" id="dateErr"></span></div>' +
           '<div class="field"><label class="field-label" for="preferredTime">الوقت المفضل</label>' +
-            '<select id="preferredTime"><option value="09:00">صباحًا (٩ ص)</option><option value="12:00">ظهرًا (١٢ م)</option><option value="15:00">بعد الظهر (٣ م)</option><option value="18:00">مساءً (٦ م)</option></select></div>' +
+            '<select id="preferredTime"><option value="09:00">٩ الصبح</option><option value="12:00">١٢ الضهر</option><option value="15:00">٣ العصر</option><option value="18:00">٦ المغرب</option></select></div>' +
         "</div>" +
         '<div class="grid-2">' +
           '<div class="field"><label class="field-label" for="budgetMin">الميزانية من (ج.م)</label>' +
@@ -197,6 +197,23 @@
       var cat = cats.filter(function(x){ return x.id === catSel.value; })[0];
       document.getElementById("title").value = presetService + (cat ? " — " + cat.name : "");
     }
+
+  /* قائمة التواريخ بصيغة عربية موحّدة بدل حقل التاريخ الأصلي */
+  function fillDateSelect(){
+    var dsel = document.getElementById("preferredDate");
+    if (!dsel || dsel.options.length > 1) return;
+    var dfmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", { weekday: "long", day: "numeric", month: "long" });
+    var opts = ['<option value="">اختار اليوم</option>'];
+    for (var i = 0; i < 30; i++) {
+      var dd = new Date(); dd.setHours(12,0,0,0); dd.setDate(dd.getDate() + i);
+      var iso = dd.getFullYear() + "-" + String(dd.getMonth()+1).padStart(2,"0") + "-" + String(dd.getDate()).padStart(2,"0");
+      opts.push('<option value="' + iso + '">' + (i === 0 ? "النهارده — " : (i === 1 ? "بكرة — " : "")) + dfmt.format(dd) + "</option>");
+    }
+    dsel.innerHTML = opts.join("");
+    dsel.value = minDate;
+  }
+
+    fillDateSelect();
 
     /* استعادة المسودة اللي اتكتبت قبل تسجيل الدخول */
     var draft = readDraft();

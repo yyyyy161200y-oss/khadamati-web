@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /panel.html
+Disallow: /account.html
+Disallow: /track.html
+Disallow: /login.html
+
+Sitemap: https://yyyyy161200y-oss.github.io/khadamati-web/sitemap.xml

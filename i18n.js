@@ -231,7 +231,9 @@
       /* جملة مركّبة: «التصنيف: التكييف» — نترجم البادئة فقط */
       var m2 = key.match(/^([^:：]{2,40})([:：]\s*)([\s\S]*)$/);
       if (m2 && DICT[m2[1].trim()]) {
-        node.nodeValue = lead + DICT[m2[1].trim()] + m2[2] + m2[3] + trail;
+        var val = m2[3].trim();
+        var valOut = DICT[val] || val;
+        node.nodeValue = lead + DICT[m2[1].trim()] + m2[2] + valOut + trail;
         continue;
       }
     }

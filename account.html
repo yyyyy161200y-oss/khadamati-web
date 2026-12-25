@@ -61,6 +61,7 @@
 (function(){
   var K = window.KH;
   K.mountChrome("account");
+  if (K.guardCustomerPage) K.guardCustomerPage();
   var pane = document.getElementById("pane");
   var profile = document.getElementById("profile");
 
@@ -129,23 +130,63 @@
     });
   }
 
+  var ACTIVE_STATUSES = { confirmed: 1, in_progress: 1, paid: 1, scheduled: 1 };
+
   function loadBookings(){
     loading();
     K.api("/bookings").then(function(res){
       var list = (res.data || []).slice().sort(function(a,b){ return b.id - a.id; });
       if (!list.length) {
-        pane.innerHTML = K.emptyState("مفيش حجوزات لسه", "لما تختار عرض من عروض طلبك، الحجز هيظهر هنا.", "track.html", "تابع طلباتك", "wallet");
+        pane.innerHTML = K.emptyState("لا توجد حجوزات حتى الآن", "عند اختيارك عرضًا من عروض طلبك سيظهر الحجز هنا.", "track.html", "تابع طلباتك", "wallet");
         return;
       }
-      pane.innerHTML = '<div class="rows">' + list.map(function(b){
+      var active = list.filter(function(b){ var st = b.status || (b.paymentStatus === "success" ? "confirmed" : "payment_pending"); return !!ACTIVE_STATUSES[st]; });
+      var rest = list.filter(function(b){ return active.indexOf(b) === -1; });
+
+      function card(b){
         var st = b.status || (b.paymentStatus === "success" ? "confirmed" : "payment_pending");
-        return '<a class="row-card" href="track.html?id=' + (b.requestId || "") + '">' +
+        return '<a class="row-card" data-bid="' + b.id + '" href="track.html?id=' + (b.requestId || "") + '">' +
           '<span class="avatar" style="width:46px;height:46px;border-radius:14px">' + K.icon("wallet") + "</span>" +
-          '<div class="main"><h3>حجز #' + b.id + '</h3><div class="sub"><span>الطلب #' + (b.requestId || "—") + '</span><span>' + K.date(b.scheduledDate || b.createdAt, true) + "</span></div></div>" +
+          '<div class="main"><h3 class="bk-title">حجز #' + b.id + '</h3><div class="sub"><span class="bk-prov">—</span><span>' + K.date(b.scheduledDate || b.createdAt, true) + "</span></div></div>" +
           '<div class="end">' + K.statusBadge(K.BOOK_STATUS, st) + '<span class="tiny muted">' + K.money(b.amount) + "</span></div></a>";
-      }).join("") + "</div>";
+      }
+
+      var html = "";
+      if (active.length) {
+        html += '<h3 class="sec-title" style="margin:4px 0 10px">قيد العمل</h3>' +
+          '<div class="rows work-cards">' + active.map(function(b){
+            var st = b.status || (b.paymentStatus === "success" ? "confirmed" : "payment_pending");
+            return '<a class="row-card work-card" data-bid="' + b.id + '" href="track.html?id=' + (b.requestId || "") + '">' +
+              '<div class="main"><h3 class="bk-title">حجز #' + b.id + '</h3>' +
+              '<div class="sub"><span class="bk-prov">جارٍ تحميل التفاصيل…</span><span>' + K.date(b.scheduledDate || b.createdAt, true) + "</span></div></div>" +
+              '<div class="end">' + K.statusBadge(K.BOOK_STATUS, st) + '<b>' + K.money(b.amount) + "</b></div></a>";
+          }).join("") + "</div>";
+      }
+      if (rest.length) {
+        html += (active.length ? '<h3 class="sec-title" style="margin:18px 0 10px">حجوزات أخرى</h3>' : "") +
+          '<div class="rows">' + rest.map(card).join("") + "</div>";
+      }
+      pane.innerHTML = html;
+
+      /* نجيب اسم الطلب واسم المنفذ لكل حجز قيد العمل */
+      active.slice(0, 8).forEach(function(b){
+        if (!b.requestId) return;
+        K.api("/requests/" + b.requestId).then(function(r2){
+          var d = (r2 && r2.data) || {};
+          var req = d.request || {};
+          var booking = d.booking || {};
+          var offers = d.offers || [];
+          var chosen = offers.filter(function(o){ return o.status === "accepted" || o.id === booking.offerId; })[0] || {};
+          var title = req.title || ("حجز #" + b.id);
+          var prov = chosen.providerName || chosen.provider && chosen.provider.name || booking.providerName || "—";
+          var card = pane.querySelector('.work-card[data-bid="' + b.id + '"]');
+          if (!card) return;
+          var t = card.querySelector(".bk-title"); if (t) t.textContent = title;
+          var pv = card.querySelector(".bk-prov"); if (pv) pv.textContent = "المنفذ: " + prov;
+        }).catch(function(){});
+      });
     }).catch(function(err){
-      pane.innerHTML = K.emptyState("مش قادرين نجيب حجوزاتك", err.message || "جرّب تحديث الصفحة.", null, null, "wallet");
+      pane.innerHTML = K.emptyState("لا نستطيع جلب حجوزاتك", err.message || "جرّب تحديث الصفحة.", null, null, "wallet");
     });
   }
 

@@ -81,6 +81,21 @@
   function setSession(on) {
     try { on ? localStorage.setItem(SESS_KEY, "1") : localStorage.removeItem(SESS_KEY); } catch (e) {}
   }
+  function accountType() {
+    var u = user();
+    return (u && (u.accountType || u.type)) || "customer";
+  }
+  function isProviderAccount() {
+    var t = accountType();
+    return t === "company" || t === "worker" || t === "provider";
+  }
+  /* صفحات الزبون (طلب/تتبع/حساب) مش متاحة لحسابات الشركات ومقدمي الخدمة */
+  function guardCustomerPage() {
+    if (!hasSession() || !isProviderAccount()) return;
+    toast("هذه الصفحة مخصّصة لحسابات العملاء");
+    setTimeout(function () { location.replace("index.html"); }, 1400);
+  }
+
   function logout() {
     if (hasSession()) { try { api("/auth/logout", { body: {} }).catch(function () {}); } catch (e) {} }
     setToken(""); setUser(""); setSession(false);
@@ -428,6 +443,7 @@
     payBooking: payBooking,
     API: API, api: api, config: config, me: me, token: token, setToken: setToken,
     hasSession: hasSession, setSession: setSession,
+    accountType: accountType, isProviderAccount: isProviderAccount, guardCustomerPage: guardCustomerPage,
     user: user, setUser: setUser, logout: logout,
     money: money, budgetText: budgetText, date: date, esc: esc, initials: initials, qs: qs, icon: icon, catIcon: catIcon, art: art,
     currency: currency, setCurrency: setCurrency, currencyCode: currencyCode,

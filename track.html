@@ -58,6 +58,7 @@
 (function(){
   var K = window.KH;
   K.mountChrome("track");
+  if (K.guardCustomerPage) K.guardCustomerPage();
   var page = document.getElementById("page");
   var id = K.qs("id") || "";
 

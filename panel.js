@@ -5,6 +5,13 @@
   var view = document.getElementById("view");
   var state = { me: null, requests: [], bookings: [], wallet: null, notifs: [], cfg: {}, thread: null };
 
+  /* لوحة العميل مش متاحة لحسابات الشركات ومقدمي الخدمة */
+  if (K.hasSession && K.isProviderAccount && K.isProviderAccount()) {
+    try { K.toast("هذه الصفحة مخصّصة لحسابات العملاء"); } catch (e) {}
+    location.replace("index.html");
+    return;
+  }
+
   /* ---------- guest mode ---------- */
   function isGuest() { return !K.hasSession(); }
   var AFTER_KEY = "kh_after_login";

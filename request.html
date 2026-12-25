@@ -74,6 +74,7 @@
 (function(){
   var K = window.KH;
   K.mountChrome("request");
+  if (K.guardCustomerPage) K.guardCustomerPage();
   var area = document.getElementById("formArea");
   var presetCat = K.qs("category") || "";
   var presetService = K.qs("service") || "";

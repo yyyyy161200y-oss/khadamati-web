@@ -50,9 +50,9 @@
       </form>
       <div class="hero-quick" id="heroQuick"></div>
       <div class="hero-stats">
-        <div><strong id="statCats">—</strong><span>قسم خدمة</span></div>
-        <div><strong id="statSvc">—</strong><span>خدمة متاحة</span></div>
-        <div><strong id="statGovs">—</strong><span>محافظة</span></div>
+        <div><strong id="statCats">27</strong><span>قسم خدمة</span></div>
+        <div><strong id="statSvc">78</strong><span>خدمة متاحة</span></div>
+        <div><strong id="statGovs">27</strong><span>محافظة</span></div>
         <div id="statProv" class="hide"><strong id="statProvN">—</strong><span id="statProvL">مقدم خدمة</span></div>
       </div>
     </div>
@@ -92,12 +92,11 @@
 
 <section class="section" id="how" style="background:#fff;border-top:1px solid var(--sand-200);border-bottom:1px solid var(--sand-200)">
   <div class="wrap">
-    <div class="section-head"><div><h2>إزاي بيشتغل؟</h2><p>أربع خطوات بسيطة من أول ما تطلب لحد ما الخدمة تخلص.</p></div></div>
+    <div class="section-head"><div><h2>إزاي بيشتغل؟</h2><p>ثلاث خطوات بسيطة من أول ما تطلب لحد ما الخدمة تخلص.</p></div></div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>اوصف اللي محتاجه</h3><p>اختار القسم، اكتب تفاصيل الخدمة، حدد المحافظة والمنطقة والميزانية اللي في بالك.</p></div>
+      <div class="step"><div class="n">1</div><h3>اطلب</h3><p>اختار القسم واكتب تفاصيل الخدمة، وحدد المحافظة والمنطقة والميزانية اللي في بالك.</p></div>
       <div class="step"><div class="n">2</div><h3>استلم عروض</h3><p>مقدمو الخدمة المعتمدون في قسمك بيبعتوا عروض فيها السعر والمدة وكل التفاصيل.</p></div>
-      <div class="step"><div class="n">3</div><h3>اختار واتفق</h3><p>قارن العروض واختار الأنسب ليك، والموعد بيتحدد مع مقدم الخدمة.</p></div>
-      <div class="step"><div class="n">4</div><h3>تابع لحد التسليم</h3><p>حالة الطلب بتتحدث خطوة بخطوة، وتقدر تتابعها من حسابك في أي وقت.</p></div>
+      <div class="step"><div class="n">3</div><h3>اختار وتابع</h3><p>قارن العروض واختار الأنسب، وتابع حالة الطلب خطوة بخطوة من حسابك.</p></div>
     </div>
   </div>
 </section>
@@ -105,7 +104,7 @@
 <section class="section" id="providers" style="display:none">
   <div class="wrap">
     <div class="section-head">
-      <div><h2>مقدمو خدمة على المنصة</h2><p>شركات وأفراد معتمدون بعد التحقق من بياناتهم ومستنداتهم.</p></div>
+      <div><h2>مقدمو خدمة على المنصة</h2><p>شركات وأفراد معتمدون بعد التحقق من بياناتهم ومستنداتهم.</p><p class="tiny muted" style="margin-top:6px">الاعتماد معناه: مراجعة بيانات الهوية والسجل التجاري (للشركات)، وإثبات الخبرة في القسم اللي بيقدموا فيه، وتعهد بمواعيد الرد على الطلبات. الاعتماد بيتحدّث كل سنة.</p></div>
       <a class="btn btn-ghost btn-sm" href="services.html?tab=providers">اعرض الكل</a>
     </div>
     <div class="prov-grid" id="provGrid"></div>
@@ -247,7 +246,8 @@
     ["هل الأسعار نهائية؟", "السعر اللي بيوصلك في العرض هو سعر الخدمة زي ما مقدم الخدمة حدده، وبتشوف تفاصيله (اللي شامل واللي مش شامل والمدة) قبل ما تختار."],
     ["مين اللي بيقدم الخدمة؟", "شركات وأفراد معتمدون على المنصة بعد التحقق من بياناتهم ومستنداتهم. تقدر تشوف بيانات مقدم الخدمة وتقييمه قبل ما تختار عرضه."],
     ["أقدر أتابع طلبي؟", "أيوه، من صفحة «تتبع طلبك» أو من حسابك بتشوف حالة الطلب والعروض اللي وصلتك وكل خطوة في الحجز."],
-    ["التسجيل إجباري؟", "تقدر تتصفح كل الخدمات والأقسام ومقدمي الخدمة من غير تسجيل. التسجيل بكود تحقق مطلوب بس لما تبعت طلب أو تتابعه."]
+    ["التسجيل إجباري؟", "تقدر تتصفح كل الخدمات والأقسام ومقدمي الخدمة من غير تسجيل. التسجيل بكود تحقق مطلوب بس لما تبعت طلب أو تتابعه."],
+    ["إيه معنى «مقدم خدمة معتمد»؟", "معناه إننا راجعنا بياناته: الهوية والسجل التجاري للشركات، وإثبات الخبرة في القسم اللي بيقدم فيه، وتعهد بمواعيد الرد. الاعتماد بيتحدّث كل سنة، وأي مقدم لسه تحت المراجعة مش بيظهر على المنصة."]
   ];
   document.getElementById("faqList").innerHTML = faqs.map(function(f,i){
     return '<details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:600;font-size:16.5px;font-family:var(--font-display);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center">' + K.esc(f[0]) + '<span style="color:var(--teal-600);font-size:20px;line-height:1">+</span></summary><p class="small muted" style="margin-top:10px">' + K.esc(f[1]) + '</p></details>';

@@ -137,6 +137,14 @@
     });
   }
 
+  /* رسالة مفهومة لما السيرفر يقع أو يرجع 5xx — مش نص الخطأ الخام */
+  function apiErrorText(err, fallback) {
+    if (!err) return fallback || "حصلت مشكلة غير متوقعة.";
+    if (err.status === 0) return "مش قادرين نوصل للسيرفر. اتأكد من الإنترنت وجرّب تاني.";
+    if (err.status >= 500) return "خدمة الطلبات مش متاحة دلوقتي. جرّب تحديث الصفحة بعد لحظات.";
+    return err.message || fallback || "حصلت مشكلة غير متوقعة.";
+  }
+
   function config(force) {
     if (!force) {
       try {
@@ -444,6 +452,7 @@
     API: API, api: api, config: config, me: me, token: token, setToken: setToken,
     hasSession: hasSession, setSession: setSession,
     accountType: accountType, isProviderAccount: isProviderAccount, guardCustomerPage: guardCustomerPage,
+    apiErrorText: apiErrorText,
     user: user, setUser: setUser, logout: logout,
     money: money, budgetText: budgetText, date: date, esc: esc, initials: initials, qs: qs, icon: icon, catIcon: catIcon, art: art,
     currency: currency, setCurrency: setCurrency, currencyCode: currencyCode,

@@ -97,7 +97,7 @@
         }).join("") + "</div>";
     }).catch(function(err){
       if (err.status === 401) return location.href = "login.html?next=" + encodeURIComponent(location.pathname);
-      page.innerHTML = K.emptyState("مش قادرين نجيب طلباتك", err.message || "جرّب تحديث الصفحة.", null, null, "doc");
+      page.innerHTML = K.emptyState("مش قادرين نجيب طلباتك", K.apiErrorText(err, "جرّب تحديث الصفحة."), location.pathname + location.search, "إعادة المحاولة", "doc");
     });
   }
 
@@ -125,7 +125,7 @@
       document.title = "طلب #" + r.id + " — " + r.title + " | خدماتي";
       render(r, offers, booking);
     }).catch(function(err){
-      page.innerHTML = K.emptyState("مش قادرين نحمّل الطلب ده", err.message || "يمكن الرابط غلط أو الطلب مش بتاعك.", "track.html", "كل طلباتي", "doc");
+      page.innerHTML = K.emptyState("مش قادرين نحمّل الطلب ده", K.apiErrorText(err, "يمكن الرابط غلط أو الطلب مش بتاعك."), location.pathname + location.search, "إعادة المحاولة", "doc");
     });
   }
 

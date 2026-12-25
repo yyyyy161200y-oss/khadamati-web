@@ -126,7 +126,7 @@
       }).join("") + "</div>";
     }).catch(function(err){
       if (err.status === 401) return location.href = "login.html?next=account.html";
-      pane.innerHTML = K.emptyState("مش قادرين نجيب طلباتك", err.message || "جرّب تحديث الصفحة.", null, null, "doc");
+      pane.innerHTML = K.emptyState("مش قادرين نجيب طلباتك", K.apiErrorText(err, "جرّب تحديث الصفحة."), location.pathname + location.search, "إعادة المحاولة", "doc");
     });
   }
 
@@ -186,7 +186,7 @@
         }).catch(function(){});
       });
     }).catch(function(err){
-      pane.innerHTML = K.emptyState("لا نستطيع جلب حجوزاتك", err.message || "جرّب تحديث الصفحة.", null, null, "wallet");
+      pane.innerHTML = K.emptyState("لا نستطيع جلب حجوزاتك", K.apiErrorText(err, "جرّب تحديث الصفحة."), location.pathname + location.search, "إعادة المحاولة", "wallet");
     });
   }
 

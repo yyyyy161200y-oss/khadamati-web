@@ -132,6 +132,8 @@
     history.replaceState(null, "", url);
   });
 
+  document.getElementById("catsResult").innerHTML = K.skeleton(6, 132);
+  document.getElementById("provResult").innerHTML = K.skeleton(3, 120);
   Promise.all([K.config(), K.api("/providers").catch(function(){ return { data: [] }; })]).then(function(r){
     cfg = r[0]; cats = (cfg.categories || []).filter(function(c){ return c.active !== false; });
     provs = (r[1].data || []).filter(function(p){ return p.status === "approved"; });
@@ -159,7 +161,8 @@
     if (tab === "providers") { document.querySelector('[data-tab="providers"]').click(); }
     renderAll();
   }).catch(function(){
-    document.getElementById("catsResult").innerHTML = K.emptyState("مش قادرين نحمّل البيانات", "اتأكد من الإنترنت وجرّب تحديث الصفحة.", null, null, "search");
+    document.getElementById("catsResult").innerHTML = K.emptyState("مش قادرين نحمّل البيانات", "اتأكد من الإنترنت وجرّب تحديث الصفحة.", null, null, "search") +
+      '<div style="text-align:center;margin-top:14px"><button class="btn btn-primary btn-sm" type="button" onclick="location.reload()">جرّب تاني</button></div>';
   });
 
   function renderAll(){ renderCats(); renderProv(); }

@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var API = window.KH_API_BASE || "https://api-production-9e21781f.up.railway.app/api/v1";
+  var API = window.KH_API_BASE || "https://api-production-e8afb08e.up.railway.app/api/v1";
   var TOKEN_KEY = "khadamati_token";
   var USER_KEY = "khadamati_user";
   var SESS_KEY = "khadamati_session";
@@ -126,10 +126,11 @@
     if (!force) {
       try {
         var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
-        if (cached && cached.at && Date.now() - cached.at < 10 * 60 * 1000) { applyCurrencyInfo(cached.data); return Promise.resolve(cached.data); }
+        if (cached && cached.at && Date.now() - cached.at < 2 * 60 * 1000) { applyCurrencyInfo(cached.data); return Promise.resolve(cached.data); }
       } catch (e) {}
     }
-    return api("/config", { auth: false }).then(function (res) {
+    /* cache-buster عشان مفيش رد قديم متخزن (المحافظات/العملات بتتغير) */
+    return api("/config?_=" + Date.now(), { auth: false }).then(function (res) {
       var data = res && res.data ? res.data : {};
       applyCurrencyInfo(data);
       try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data: data })); } catch (e) {}

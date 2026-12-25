@@ -2,7 +2,6 @@
 @font-face{font-family:Almarai;src:url(fonts/Almarai-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Almarai;src:url(fonts/Almarai-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:PlexArabic;src:url(fonts/IBMPlexSansArabic-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:PlexArabic;src:url(fonts/IBMPlexSansArabic-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:PlexArabic;src:url(fonts/IBMPlexSansArabic-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:PlexArabic;src:url(fonts/IBMPlexSansArabic-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 
@@ -52,7 +51,7 @@ img{max-width:100%;display:block}
 .brand-mark svg{width:21px;height:21px}
 .brand-mark img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
 .nav{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
-.nav a{color:var(--ink-700);font-size:14.5px;padding:9px 13px;border-radius:11px;font-weight:500}
+.nav a{color:var(--ink-700);font-size:14.5px;padding:9px 13px;border-radius:11px;font-weight:400}
 .nav a:hover{background:var(--teal-50);color:var(--teal-700)}
 .nav a.active{background:var(--teal-50);color:var(--teal-700)}
 .head-actions{display:flex;align-items:center;gap:10px;margin-inline-start:14px}
@@ -155,7 +154,7 @@ img{max-width:100%;display:block}
 
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--sand-300);color:var(--ink-700);font-size:13.5px;font-weight:500;cursor:pointer;transition:.15s}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--sand-300);color:var(--ink-700);font-size:13.5px;font-weight:400;cursor:pointer;transition:.15s}
 .chip:hover{border-color:var(--teal-300);color:var(--teal-700)}
 .chip.on{background:var(--teal-700);border-color:var(--teal-700);color:#fff}
 .chip .count{background:rgba(0,0,0,.06);border-radius:999px;padding:0 7px;font-size:11.5px}
@@ -448,3 +447,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .cur-switch .cur-label{display:none}
   .cur-switch select{font-size:12.5px;max-width:104px}
 }
+
+/* احتياطي المساحة قبل ما الهيدر يتركّب بالجافاسكربت (منع layout shift) */
+#siteHeader{min-height:70px;display:block}
+@media (max-width:560px){#siteHeader{min-height:64px}}

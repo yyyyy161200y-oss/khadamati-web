@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#169e9a">
+<meta name="description" content="لوحة مقدم الخدمة في خدماتي: الطلبات المفتوحة في تصنيفاتك ومناطقك، وتقديم عروضك ومتابعتها.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://getkhadamati.com/company-panel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="خدماتي">
+<meta property="og:locale" content="ar_OM">
+<meta property="og:title" content="لوحة مقدم الخدمة | خدماتي">
+<meta property="og:url" content="https://getkhadamati.com/company-panel.html">
+<title>لوحة مقدم الخدمة | خدماتي</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css">
+<style>
+  .pv-wrap{max-width:1040px;margin:0 auto;padding:26px 18px 60px}
+  .pv-tabs{display:flex;gap:8px;margin:18px 0}
+  .pv-tabs button{border:1px solid var(--sand-200);background:#fff;border-radius:12px;padding:9px 16px;font:inherit;font-weight:600;color:var(--ink-500);cursor:pointer}
+  .pv-tabs button.on{background:var(--teal-600);border-color:var(--teal-600);color:#fff}
+  .pv-card{background:#fff;border:1px solid var(--sand-200);border-radius:16px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow-card)}
+  .pv-card h3{margin:0 0 6px;font-size:17px}
+  .pv-meta{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13.5px;color:var(--ink-500)}
+  .pv-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .pv-form{display:grid;gap:12px;margin-top:14px;border-top:1px dashed var(--sand-200);padding-top:14px}
+  .pv-form .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:640px){.pv-form .grid-2{grid-template-columns:1fr}}
+  .pv-note{border-radius:14px;padding:14px 16px;font-size:14px;margin-bottom:14px}
+  .pv-note.warn{background:#fff7e6;border:1px solid #f3d9a4}
+  .pv-note.ok{background:#eafaf8;border:1px solid #bfe9e4}
+  .pv-note.bad{background:#fdecec;border:1px solid #f3c4c4}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div id="siteHeader"></div>
+
+<main id="main" class="pv-wrap">
+  <h1 style="margin:0 0 6px">لوحة مقدم الخدمة</h1>
+  <p class="muted" id="pvSub">جارٍ تحميل بيانات ملفك…</p>
+  <div id="pvBody"></div>
+</main>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var K = window.KH;
+  K.mountChrome("company-panel");
+
+  var body = document.getElementById("pvBody");
+  var sub = document.getElementById("pvSub");
+  var cfg = {}, provider = null, view = "requests";
+
+  if (!K.hasSession()) {
+    body.innerHTML = K.emptyState("سجّل دخولك الأول", "اللوحة دي لحساب الشركة أو مقدم الخدمة.", "login.html?next=company-panel.html", "تسجيل الدخول", "shield-check");
+    return;
+  }
+  if (K.accountType && K.accountType() === "customer") {
+    K.toast("هذه الصفحة مخصّصة لحسابات الشركات ومقدمي الخدمة");
+    setTimeout(function () { location.replace("index.html"); }, 1400);
+    return;
+  }
+
+  function money(minor) {
+    var d = cfg.currencyDecimals || 3;
+    var sym = ({ OMR: "ر.ع", SAR: "ر.س", AED: "د.إ", USD: "$", EUR: "€" })[cfg.currency || cfg.baseCurrency || "OMR"] || "";
+    var n = (Number(minor) || 0) / Math.pow(10, d);
+    return n.toLocaleString("ar-OM", { minimumFractionDigits: d, maximumFractionDigits: d }) + " " + sym;
+  }
+  function dateStr(iso) {
+    if (!iso) return "—";
+    try {
+      return new Date(iso).toLocaleString("ar-OM", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return "—"; }
+  }
+  function catName(id) {
+    var c = (cfg.categories || []).filter(function (x) { return x.id === id; })[0];
+    return c ? c.name : (id || "—");
+  }
+  function statusBadge(st) {
+    var map = { pending: ["قيد المراجعة", "warn"], approved: ["معتمد", "ok"], rejected: ["مرفوض", "bad"] };
+    var m = map[st] || [st || "—", ""];
+    return '<span class="badge ' + m[1] + '">' + K.esc(m[0]) + "</span>";
+  }
+
+  K.config().then(function (c) { cfg = c || {}; return loadProvider(); }).catch(function () { return loadProvider(); });
+
+  function loadProvider() {
+    return K.api("/providers/me").then(function (res) {
+      provider = res && res.data ? res.data : null;
+      render();
+    }).catch(function (err) {
+      sub.textContent = "";
+      body.innerHTML = K.emptyState("تعذّر تحميل ملفك", err.message || "حدّث الصفحة وحاول مرة أخرى.", null, null, "shield-check");
+    });
+  }
+
+  function render() {
+    if (!provider) {
+      sub.textContent = "ما عندك ملف شركة مرتبط بحسابك بعد.";
+      body.innerHTML = '<div class="pv-card"><h3>سجّل شركتك الأول</h3>' +
+        '<p class="small muted">لازم بيانات الشركة والسجل التجاري والرقم الضريبي، وبعد المراجعة تقدر تستلم الطلبات.</p>' +
+        '<div class="pv-actions"><a class="btn btn-primary" href="company.html">تسجيل شركة</a></div></div>';
+      return;
+    }
+    sub.innerHTML = K.esc(provider.name || "ملفك") + " · " + statusBadge(provider.status);
+    if (provider.status !== "approved") {
+      body.innerHTML = '<div class="pv-note ' + (provider.status === "rejected" ? "bad" : "warn") + '">' +
+        (provider.status === "rejected"
+          ? "ملفك مرفوض. راجع بيانات الشركة والمستندات، وعدّلها ثم أرسلها للمراجعة مرة أخرى."
+          : "ملفك قيد المراجعة. أول ما يتم التحقق من السجل التجاري والرقم الضريبي، هتقدر تشوف الطلبات المفتوحة وتقدّم عروضك.") +
+        "</div>" + providerCard();
+      return;
+    }
+    body.innerHTML = '<div class="pv-tabs">' +
+      '<button type="button" data-view="requests" class="' + (view === "requests" ? "on" : "") + '">الطلبات المفتوحة</button>' +
+      '<button type="button" data-view="offers" class="' + (view === "offers" ? "on" : "") + '">عروضي</button>' +
+      '<button type="button" data-view="profile" class="' + (view === "profile" ? "on" : "") + '">ملف الشركة</button>' +
+      "</div><div id=\"pvView\"></div>";
+    body.querySelectorAll(".pv-tabs button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        view = b.getAttribute("data-view");
+        body.querySelectorAll(".pv-tabs button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        paintView();
+      });
+    });
+    paintView();
+  }
+
+  function providerCard() {
+    var c = provider.company || {};
+    var rows = [
+      ["الاسم القانوني", c.legalName], ["النشاط", c.activity], ["المحافظة", c.governorate],
+      ["العنوان", c.address], ["الهاتف", c.phone], ["البريد", c.email],
+      ["الرقم الضريبي", provider.taxNumber], ["السجل التجاري", provider.registrationNumber]
+    ].filter(function (r) { return r[1]; });
+    return '<div class="pv-card"><h3>بيانات الشركة</h3><div class="pv-meta" style="flex-direction:column;gap:8px">' +
+      rows.map(function (r) { return "<span><b>" + K.esc(r[0]) + ":</b> " + K.esc(String(r[1])) + "</span>"; }).join("") +
+      "</div></div>";
+  }
+
+  function paintView() {
+    var host = document.getElementById("pvView");
+    if (view === "profile") { host.innerHTML = providerCard(); return; }
+    if (view === "offers") { loadMyOffers(host); return; }
+    loadRequests(host);
+  }
+
+  function loadRequests(host) {
+    host.innerHTML = '<p class="loading-note">جارٍ تحميل الطلبات…</p>';
+    K.api("/requests").then(function (res) {
+      var list = (res && res.data) || [];
+      if (!list.length) {
+        host.innerHTML = K.emptyState("ما فيه طلبات مفتوحة دلوقتي", "الطلبات الجديدة في تصنيفاتك ومناطقك هتظهر هنا أول ما توصل.", null, null, "search");
+        return;
+      }
+      host.innerHTML = list.map(function (r) {
+        return '<div class="pv-card" data-req="' + r.id + '">' +
+          "<h3>" + K.esc(r.title || ("طلب #" + r.id)) + "</h3>" +
+          '<div class="pv-meta">' +
+            "<span>التصنيف: " + K.esc(catName(r.categoryId)) + "</span>" +
+            "<span>المنطقة: " + K.esc(r.area || r.location || "—") + "</span>" +
+            "<span>الموعد المفضل: " + K.esc(dateStr(r.preferredDate)) + "</span>" +
+            "<span>الميزانية: " + ((r.budgetMin || r.budgetMax) ? (money(r.budgetMin) + " – " + money(r.budgetMax)) : "بدون ميزانية محددة") + "</span>" +
+          "</div>" +
+          '<p class="small" style="margin:10px 0 0">' + K.esc((r.description || "").slice(0, 220)) + "</p>" +
+          '<div class="pv-actions"><button class="btn btn-primary" type="button" data-offer="' + r.id + '">قدّم عرض</button>' +
+          '<button class="btn btn-ghost" type="button" data-detail="' + r.id + '">التفاصيل</button></div>' +
+          '<div class="pv-detail" hidden></div></div>';
+      }).join("");
+      host.querySelectorAll("[data-offer]").forEach(function (b) {
+        b.addEventListener("click", function () { openOfferForm(b.closest(".pv-card"), b.getAttribute("data-offer")); });
+      });
+      host.querySelectorAll("[data-detail]").forEach(function (b) {
+        b.addEventListener("click", function () { showDetail(b.closest(".pv-card"), b.getAttribute("data-detail")); });
+      });
+    }).catch(function (err) {
+      host.innerHTML = K.emptyState("تعذّر تحميل الطلبات", err.message || "حاول تحديث الصفحة.", null, null, "search");
+    });
+  }
+
+  function showDetail(card, id) {
+    var box = card.querySelector(".pv-detail");
+    if (!box.hidden) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = '<p class="loading-note">جارٍ التحميل…</p>';
+    K.api("/requests/" + id).then(function (res) {
+      var d = (res && res.data) || {};
+      var r = d.request || {};
+      var offers = d.offers || [];
+      var mine = offers.filter(function (o) { return o.mine || o.providerId === provider.id; });
+      box.innerHTML = '<div class="pv-meta" style="margin-top:12px">' +
+          "<span>العميل: " + K.esc(r.contactName || "—") + "</span>" +
+          "<span>الهاتف: " + K.esc(r.contactPhone || "—") + "</span>" +
+          "<span>العنوان: " + K.esc(r.address || r.location || "—") + "</span>" +
+        "</div>" +
+        '<p class="small" style="margin-top:10px;white-space:pre-wrap">' + K.esc(r.description || "") + "</p>" +
+        (mine.length ? '<p class="small" style="margin-top:10px"><b>عروضك على الطلب:</b> ' + mine.map(function (o) {
+          return money(o.price) + " · " + K.esc(o.status || "");
+        }).join(" — ") + "</p>" : "");
+    }).catch(function (err) {
+      box.innerHTML = '<p class="small" style="color:#b42318">' + K.esc(err.message || "تعذّر تحميل التفاصيل.") + "</p>";
+    });
+  }
+
+  function openOfferForm(card, id) {
+    var box = card.querySelector(".pv-detail");
+    box.hidden = false;
+    var dec = cfg.currencyDecimals || 3;
+    var soon = new Date(Date.now() + 3 * 864e5);
+    var soonStr = soon.toISOString().slice(0, 10);
+    box.innerHTML = '<form class="pv-form">' +
+      '<div class="grid-2">' +
+        '<div class="field"><label class="field-label" for="of-price-' + id + '">سعرك (' + K.esc(cfg.currency || "OMR") + ')</label>' +
+          '<input type="number" step="0.001" min="0" id="of-price-' + id + '" placeholder="12.500" required><span class="field-error"></span></div>' +
+        '<div class="field"><label class="field-label" for="of-dur-' + id + '">المدة</label>' +
+          '<input type="text" id="of-dur-' + id + '" placeholder="مثال: ساعتين"></div>' +
+      '</div>' +
+      '<div class="grid-2">' +
+        '<div class="field"><label class="field-label" for="of-date-' + id + '">موعد التنفيذ</label>' +
+          '<input type="datetime-local" id="of-date-' + id + '"></div>' +
+        '<div class="field"><label class="field-label" for="of-exp-' + id + '">العرض صالح حتى</label>' +
+          '<input type="date" id="of-exp-' + id + '" value="' + soonStr + '"></div>' +
+      '</div>' +
+      '<div class="field"><label class="field-label" for="of-desc-' + id + '">وصف العرض</label>' +
+        '<textarea id="of-desc-' + id + '" rows="3" placeholder="ايش بيشمله عرضك وايش بيتم في الزيارة"></textarea></div>' +
+      '<div class="grid-2">' +
+        '<div class="field"><label class="field-label" for="of-inc-' + id + '">يشمل</label><input type="text" id="of-inc-' + id + '" placeholder="قطع الغيار، الضمان…"></div>' +
+        '<div class="field"><label class="field-label" for="of-exc-' + id + '">لا يشمل</label><input type="text" id="of-exc-' + id + '" placeholder="أعمال إضافية…"></div>' +
+      '</div>' +
+      '<div class="pv-actions"><button class="btn btn-primary" type="submit">إرسال العرض</button>' +
+      '<button class="btn btn-ghost" type="button" data-close>إلغاء</button></div>' +
+      '<p class="field-error" data-err></p>' +
+    "</form>";
+    box.querySelector("[data-close]").addEventListener("click", function () { box.hidden = true; box.innerHTML = ""; });
+    var form = box.querySelector("form");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var errEl = form.querySelector("[data-err]");
+      errEl.textContent = "";
+      var price = Number(form.querySelector("#of-price-" + id).value);
+      if (!(price > 0)) { errEl.textContent = "اكتب سعرًا أكبر من صفر."; return; }
+      var minor = Math.round(price * Math.pow(10, dec));
+      var payload = { price: minor, description: form.querySelector("#of-desc-" + id).value.trim() || null };
+      var dur = form.querySelector("#of-dur-" + id).value.trim(); if (dur) payload.duration = dur;
+      var inc = form.querySelector("#of-inc-" + id).value.trim(); if (inc) payload.includes = inc;
+      var exc = form.querySelector("#of-exc-" + id).value.trim(); if (exc) payload.excludes = exc;
+      var sd = form.querySelector("#of-date-" + id).value; if (sd) payload.scheduledDate = new Date(sd).toISOString();
+      var ex = form.querySelector("#of-exp-" + id).value; if (ex) payload.expiresAt = new Date(ex + "T23:59:59").toISOString();
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = "جارٍ الإرسال…";
+      K.api("/requests/" + id + "/offers", { body: payload }).then(function () {
+        K.toast("تم إرسال عرضك");
+        box.innerHTML = '<p class="pv-note ok">تم إرسال العرض. تقدر تتابعه من تبويب «عروضي».</p>';
+      }).catch(function (err) {
+        btn.disabled = false; btn.textContent = "إرسال العرض";
+        errEl.textContent = err.message || "تعذّر إرسال العرض.";
+      });
+    });
+  }
+
+  function loadMyOffers(host) {
+    host.innerHTML = '<p class="loading-note">جارٍ تحميل عروضك…</p>';
+    K.api("/offers/mine").then(function (res) {
+      var list = (res && res.data) || [];
+      if (!list.length) {
+        host.innerHTML = K.emptyState("ما قدّمت عروضًا بعد", "افتح تبويب الطلبات المفتوحة وقدّم عرضك الأول.", null, null, "wallet");
+        return;
+      }
+      host.innerHTML = list.map(function (o) {
+        return '<div class="pv-card"><h3>عرض على طلب #' + K.esc(String(o.requestId || "—")) + "</h3>" +
+          '<div class="pv-meta"><span>السعر: <b>' + money(o.price) + "</b></span>" +
+          "<span>الحالة: " + K.esc(o.status || "—") + "</span>" +
+          "<span>أُرسل: " + K.esc(dateStr(o.createdAt)) + "</span></div>" +
+          (o.description ? '<p class="small" style="margin:8px 0 0">' + K.esc(o.description) + "</p>" : "") +
+          "</div>";
+      }).join("");
+    }).catch(function (err) {
+      host.innerHTML = K.emptyState("تعذّر تحميل عروضك", err.message || "حاول تحديث الصفحة.", null, null, "wallet");
+    });
+  }
+})();
+</script>
+</body>
+</html>

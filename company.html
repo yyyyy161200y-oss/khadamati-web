@@ -71,6 +71,11 @@
           <input type="text" id="name" placeholder="مثال: شركة النور للصيانة" autocomplete="organization">
           <span class="field-error" id="nameErr"></span>
         </div>
+        <label class="check-row" style="display:flex;gap:10px;align-items:flex-start;margin:6px 0 14px">
+          <input type="checkbox" id="consent">
+          <span class="small">أوافق على <a href="terms.html" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>، وعلى عمولة المنصة <b class="commission-txt">٥٪</b> على قيمة كل خدمة منفّذة، وبند فضّ النزاعات.</span>
+        </label>
+        <span class="field-error" id="consentErr"></span>
         <button class="btn btn-primary btn-lg btn-block" type="submit" id="sendBtn">ابعتلي كود التحقق</button>
         <p class="tiny muted" style="margin-top:12px">عندك حساب عميل بالفعل؟ <a href="login.html">ادخل من هنا</a>.</p>
       </form>
@@ -138,12 +143,6 @@
           <span class="tiny muted" id="docState"></span>
         </div>
 
-        <label class="check-row" style="display:flex;gap:10px;align-items:flex-start;margin:14px 0">
-          <input type="checkbox" id="terms">
-          <span class="small">أوافق على <a href="terms.html" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>، وأقرّ بعمولة المنصة <b id="commissionTxt">٥٪</b> على قيمة كل خدمة منفّذة، وببند فضّ النزاعات المعتمد.</span>
-        </label>
-        <span class="field-error" id="termsErr"></span>
-
         <button class="btn btn-primary btn-lg btn-block" type="submit" id="submitBtn">إرسال بيانات الشركة للمراجعة</button>
         <p class="tiny muted" style="margin-top:12px">المراجعة بتاخد عادة يوم عمل واحد. هنبلغك على بريدك أول ما تخلص.</p>
       </form>
@@ -152,7 +151,8 @@
       <div id="doneBox" class="hide">
         <div class="form-ok">تم استلام بيانات شركتك.</div>
         <p class="small muted" style="margin-top:10px">حالة الطلب الآن: <b>قيد المراجعة</b>. بنراجع السجل التجاري والرقم الضريبي، وهنبلغك على بريدك أول ما يتم التحقق. بعدها تقدر تشوف الطلبات المفتوحة في محافظتك وتقدّم عروضك.</p>
-        <a class="btn btn-ghost btn-block" href="index.html" style="margin-top:14px">رجوع للرئيسية</a>
+        <a class="btn btn-primary btn-block" href="company-panel.html" style="margin-top:14px">لوحة مقدم الخدمة</a>
+        <a class="btn btn-ghost btn-block" href="index.html" style="margin-top:8px">رجوع للرئيسية</a>
       </div>
     </div>
   </div>
@@ -194,7 +194,7 @@
   }
   function clearMsg() { document.getElementById("msg").textContent = ""; document.getElementById("msg").className = ""; }
   function fieldError(id, t) { var el = document.getElementById(id); if (el) el.textContent = t || ""; }
-  function clearErrors() { ["emailErr","nameErr","codeErr","legalNameErr","activityErr","taxNumberErr","governorateErr","addressErr","contactPhoneErr","categoriesErr","docErr","termsErr"].forEach(function (i) { fieldError(i, ""); }); }
+  function clearErrors() { ["emailErr","nameErr","codeErr","legalNameErr","activityErr","taxNumberErr","governorateErr","addressErr","contactPhoneErr","categoriesErr","docErr",].forEach(function (i) { fieldError(i, ""); }); }
   function step(n) {
     var lis = document.querySelectorAll("#steps li");
     for (var i = 0; i < lis.length; i++) {
@@ -216,7 +216,7 @@
       return '<option value="' + K.esc(c2.id) + '">' + K.esc(c2.name) + "</option>";
     }).join("");
     if (typeof cfg.commissionBps === "number") {
-      document.getElementById("commissionTxt").textContent = (cfg.commissionBps / 100).toLocaleString("ar-OM", { maximumFractionDigits: 2 }) + "٪";
+      Array.prototype.forEach.call(document.querySelectorAll(".commission-txt"), function (el) { el.textContent = (cfg.commissionBps / 100).toLocaleString("ar-OM", { maximumFractionDigits: 2 }) + "٪"; });
     }
   }).catch(function () {});
 
@@ -228,6 +228,7 @@
     var name = document.getElementById("name").value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fieldError("emailErr", "اكتب بريدًا إلكترونيًا صحيحًا."); return; }
     if (name.length < 3) { fieldError("nameErr", "اكتب اسم الشركة."); return; }
+    if (!document.getElementById("consent").checked) { fieldError("consentErr", "لازم توافق على الشروط وسياسة الخصوصية."); return; }
     var btn = document.getElementById("sendBtn");
     btn.classList.add("is-loading"); btn.textContent = "جارٍ الإرسال…";
     K.api("/auth/otp/request", { auth: false, body: { channel: "email", email: email, accountType: "company", purpose: "registration", name: name } })
@@ -276,7 +277,7 @@
     if (code.length !== 6) { fieldError("codeErr", "الكود ٦ أرقام."); return; }
     var btn = document.getElementById("verifyBtn");
     btn.classList.add("is-loading"); btn.textContent = "جارٍ التحقق…";
-    K.api("/auth/otp/verify", { auth: false, body: { challengeId: challengeId, code: code } })
+    K.api("/auth/otp/verify", { auth: false, body: { challengeId: challengeId, code: code, termsAccepted: true } })
       .then(function (res) {
         var d = res.data || {};
         if (d.token) { K.setToken(d.token); token = d.token; }
@@ -326,7 +327,6 @@
     if (address.length < 6) { fieldError("addressErr", "اكتب العنوان بالتفصيل."); bad = true; }
     if (!/^\+?\d{8,15}$/.test(phone.replace(/[\s-]/g, ""))) { fieldError("contactPhoneErr", "اكتب رقم هاتف صحيح."); bad = true; }
     if (!cats.length) { fieldError("categoriesErr", "اختر تصنيفًا واحدًا على الأقل."); bad = true; }
-    if (!document.getElementById("terms").checked) { fieldError("termsErr", "لازم توافق على الشروط وسياسة الخصوصية."); bad = true; }
     if (bad) return;
 
     var body = {

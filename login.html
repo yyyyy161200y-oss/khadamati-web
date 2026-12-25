@@ -63,6 +63,11 @@
           <input type="text" id="name" placeholder="اسمك" autocomplete="name">
           <span class="field-error" id="nameErr"></span>
         </div>
+        <label class="check-row" style="display:flex;gap:10px;align-items:flex-start;margin:6px 0 14px">
+          <input type="checkbox" id="consent">
+          <span class="small">أوافق على <a href="terms.html" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</span>
+        </label>
+        <span class="field-error" id="consentErr"></span>
         <button class="btn btn-primary btn-lg btn-block" type="submit" id="sendBtn">ابعتلي كود التحقق</button>
       </form>
 
@@ -208,6 +213,9 @@
     if (!email) { fieldError("identifierErr", "اكتب بريدك الإلكتروني."); document.getElementById("identifier").focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fieldError("identifierErr", "اكتب بريد إلكتروني صحيح زي name@example.com"); document.getElementById("identifier").focus(); return; }
     if (name && name.length < 3) { fieldError("nameErr", "الاسم قصير جدًا."); return; }
+    var consentEl = document.getElementById("consent");
+    if (consentEl && !consentEl.checked) { fieldError("consentErr", "لازم توافق على الشروط وسياسة الخصوصية."); return; }
+    fieldError("consentErr", "");
 
     var body = { channel: "email", email: email, accountType: "customer", purpose: "registration" };
     if (name) body.name = name;
@@ -288,7 +296,7 @@
     if (code.length !== 6) { fieldError("codeErr", "الكود ٦ أرقام. اتأكد إنك كتبته كامل."); document.getElementById("code").focus(); return; }
     var btn = document.getElementById("verifyBtn");
     btn.classList.add("is-loading"); btn.textContent = "بنأكد…";
-    K.api("/auth/otp/verify", { auth: false, body: { challengeId: challengeId, code: code } }).then(function(res){
+    K.api("/auth/otp/verify", { auth: false, body: { challengeId: challengeId, code: code, termsAccepted: !!(consentEl && consentEl.checked) } }).then(function(res){
       var d = res.data || {};
       if (d.token) K.setToken(d.token);
       K.setSession(true);

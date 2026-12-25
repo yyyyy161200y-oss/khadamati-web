@@ -181,8 +181,13 @@
         "</div>" +
         '<div class="grid-2">' +
         "</div>" +
+        '<label class="check-row" style="display:flex;gap:10px;align-items:flex-start;margin:6px 0 14px">' +
+          '<input type="checkbox" id="consent">' +
+          '<span class="small">أوافق على <a href="terms.html" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>، وعلى مشاركة تفاصيل الطلب مع مقدمي الخدمة المتحقق من بياناتهم في قسمه، وأقرّ بعمولة المنصة <b class="commission-txt">٥٪</b> وببند فضّ النزاعات.</span>' +
+        "</label>" +
+        '<span class="field-error" id="consentErr"></span>' +
         '<button class="btn btn-primary btn-lg btn-block" type="submit" id="submitBtn">ابعت الطلب</button>' +
-        '<p class="tiny muted center" style="margin-top:12px">بإرسالك الطلب بتوافق على مشاركة تفاصيله مع مقدمي خدمة بعد التحقق من بياناتهم في قسمه.</p>' +
+        '<p class="tiny muted center" style="margin-top:12px">تقدر تتابع حالة الطلب والعروض من صفحة «تتبع طلبك» بعد الإرسال.</p>' +
       "</form></div>";
 
     var catSel = document.getElementById("category");
@@ -341,6 +346,15 @@
         budgetMax: 0,
       };
 
+      var consent = document.getElementById("consent");
+      if (!consent || !consent.checked) {
+        var ce = document.getElementById("consentErr");
+        if (ce) ce.textContent = "لازم توافق على الشروط وسياسة الخصوصية قبل إرسال الطلب.";
+        fail("لازم توافق على الشروط وسياسة الخصوصية قبل إرسال الطلب.");
+        return;
+      }
+      var ce2 = document.getElementById("consentErr"); if (ce2) ce2.textContent = "";
+
       saveDraft();
       if (isGuest) {
         msg.innerHTML = '<div class="form-ok">طلبك جاهز ومحفوظ. سجّل دخولك وهنرجّعك هنا بكل البيانات عشان تبعت بضغطة.</div>';
@@ -354,6 +368,7 @@
       K.api("/requests", { body: body }).then(function(res){
         var id = res && res.data && res.data.id;
         try { localStorage.removeItem(DRAFT_KEY); localStorage.removeItem(DRAFT_KEY + "_next"); } catch(e){}
+        try { localStorage.setItem("khadamati_consent", JSON.stringify({ at: new Date().toISOString(), version: "2026-12-25", requestId: id || null })); } catch(e){}
         K.toast("تم إرسال طلبك");
         location.href = "track.html" + (id ? "?id=" + id : "");
       }).catch(function(err){

@@ -10,9 +10,9 @@
   var CUR_KEY = "khadamati_currency";
   var CUR_DEFAULT = "OMR";
   var CUR_SYMBOLS = { EGP: "ج.م", OMR: "ر.ع", SAR: "ر.س", AED: "د.إ", USD: "$", EUR: "€" };
-  var CUR_NAMES = { EGP: "الجنيه المصري", OMR: "الريال العماني", SAR: "الريال السعودي", AED: "الدرهم الإماراتي", USD: "الدولار الأمريكي", EUR: "اليورو" };
+  var CUR_NAMES = { EGP: "الريال العماني", OMR: "الريال العماني", SAR: "الريال السعودي", AED: "الدرهم الإماراتي", USD: "الدولار الأمريكي", EUR: "اليورو" };
   var CUR_FALLBACK_DECIMALS = { EGP: 2, OMR: 3, SAR: 2, AED: 2, USD: 2, EUR: 2 };
-  var CUR_STATE = { currency: "", decimals: 3, rate: null, baseDecimals: 2, rates: null };
+  var CUR_STATE = { currency: "", decimals: 3, rate: null, baseDecimals: 2, baseCurrency: "", rates: null };
 
   /* ---------- icons ---------- */
   var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">';
@@ -198,6 +198,7 @@
     CUR_STATE.currency = p.currency;
     CUR_STATE.decimals = p.decimals != null ? Number(p.decimals) : currencyDecimals(p.currency);
     if (p.rate != null) CUR_STATE.rate = Number(p.rate);
+    if (p.baseCurrency) CUR_STATE.baseCurrency = String(p.baseCurrency);
     if (p.baseDecimals != null) CUR_STATE.baseDecimals = Number(p.baseDecimals);
   }
 
@@ -225,6 +226,7 @@
     if (info.currency && !CUR_STATE.currency) CUR_STATE.currency = info.currency;
     if (info.currencyDecimals != null && info.currency) CUR_STATE.decimals = Number(info.currencyDecimals);
     if (info.baseDecimals != null) CUR_STATE.baseDecimals = Number(info.baseDecimals);
+    if (info.baseCurrency) CUR_STATE.baseCurrency = String(info.baseCurrency);
   }
 
   /* المبالغ بترجع من السيرفر متحوّلة بالفعل ومعاها كتلة pricing.
@@ -286,9 +288,10 @@
 
   /* ---------- chrome ---------- */
   function currencyOptions(selected) {
+    var base = CUR_STATE.baseCurrency || "EGP";
     var list = (CUR_STATE.rates && CUR_STATE.rates.length)
-      ? CUR_STATE.rates
-      : [{ code: "OMR" }, { code: "EGP" }, { code: "SAR" }, { code: "AED" }, { code: "USD" }, { code: "EUR" }];
+      ? CUR_STATE.rates.filter(function (r) { return r && r.code && r.code !== base; })
+      : [{ code: "OMR" }, { code: "SAR" }, { code: "AED" }, { code: "USD" }, { code: "EUR" }];
     return list.map(function (r) {
       var code = r && r.code ? r.code : String(r);
       return '<option value="' + esc(code) + '"' + (code === selected ? " selected" : "") + ">" + esc(code) + " · " + esc(currencySymbol(code)) + "</option>";

@@ -228,6 +228,22 @@
       var lead = raw.match(/^\s*/)[0];
       var trail = raw.match(/\s*$/)[0];
       if (DICT[key]) { node.nodeValue = lead + DICT[key] + trail; continue; }
+      /* قائمة مفصولة بنقطة: «تنظيف وصيانة • تركيب وفك» */
+      if (key.indexOf(" • ") > 0) {
+        var segs = key.split(" • ");
+        var anySeg = segs.some(function (x) { return DICT[x.trim()]; });
+        if (anySeg) {
+          node.nodeValue = lead + segs.map(function (x) { var y = x.trim(); return DICT[y] || y; }).join(" • ") + trail;
+          continue;
+        }
+      }
+      /* رقم + كلمة: «3 خدمة» */
+      var m3 = key.match(/^([\d٠-٩]+)\s+(.{2,})$/) || key.match(/^(.{2,})\s+([\d٠-٩]+)$/);
+      if (m3) {
+        var a = m3[1].trim(), b = m3[2].trim();
+        if (DICT[b]) { node.nodeValue = lead + a + " " + DICT[b] + trail; continue; }
+        if (DICT[a]) { node.nodeValue = lead + DICT[a] + " " + b + trail; continue; }
+      }
       /* جملة مركّبة: «التصنيف: التكييف» — نترجم البادئة فقط */
       var m2 = key.match(/^([^:：]{2,40})([:：]\s*)([\s\S]*)$/);
       if (m2 && DICT[m2[1].trim()]) {

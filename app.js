@@ -81,6 +81,9 @@
   function setSession(on) {
     try { on ? localStorage.setItem(SESS_KEY, "1") : localStorage.removeItem(SESS_KEY); } catch (e) {}
   }
+  function locale() {
+    try { return localStorage.getItem("khadamati_lang") === "en" ? "en-GB" : "ar-OM"; } catch (e) { return "ar-OM"; }
+  }
   function accountType() {
     var u = user();
     return (u && (u.accountType || u.type)) || "customer";
@@ -277,7 +280,8 @@
     if (isNaN(d.getTime())) return String(v);
     var o = { day: "numeric", month: "long", year: "numeric" };
     if (withTime) { o.hour = "2-digit"; o.minute = "2-digit"; }
-    return new Intl.DateTimeFormat("ar-EG-u-nu-latn", o).format(d);
+    var loc = locale() === "en-GB" ? "en-GB" : "ar-EG-u-nu-latn";
+    return new Intl.DateTimeFormat(loc, o).format(d);
   }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -452,7 +456,7 @@
     API: API, api: api, config: config, me: me, token: token, setToken: setToken,
     hasSession: hasSession, setSession: setSession,
     accountType: accountType, isProviderAccount: isProviderAccount, guardCustomerPage: guardCustomerPage,
-    apiErrorText: apiErrorText,
+    apiErrorText: apiErrorText, locale: locale,
     user: user, setUser: setUser, logout: logout,
     money: money, budgetText: budgetText, date: date, esc: esc, initials: initials, qs: qs, icon: icon, catIcon: catIcon, art: art,
     currency: currency, setCurrency: setCurrency, currencyCode: currencyCode,

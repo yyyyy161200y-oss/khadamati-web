@@ -31,7 +31,7 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261225c">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -67,10 +67,12 @@
 </section>
 
 <div id="siteFooter"></div>
-<script src="art.js"></script>
-<script src="i18n.js"></script>
-<script src="i18n-data.js"></script>
-<script src="app.js"></script>
+<script src="art.js?v=20261225c"></script>
+<script src="i18n.js?v=20261225c"></script>
+<script src="i18n-more.js?v=20261225c"></script>
+<script src="i18n-data.js?v=20261225c"></script>
+<script src="i18n-ui.js?v=20261225c"></script>
+<script src="app.js?v=20261225c"></script>
 <script>
 (function(){
   var K = window.KH;
@@ -226,12 +228,13 @@
   function fillDateSelect(){
     var dsel = document.getElementById("preferredDate");
     if (!dsel || dsel.options.length > 1) return;
-    var dfmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", { weekday: "long", day: "numeric", month: "long" });
+    var isEN = (window.KH_I18N && window.KH_I18N.lang && window.KH_I18N.lang() === "en");
+    var dfmt = new Intl.DateTimeFormat(isEN ? "en-GB" : "ar-EG-u-nu-latn", { weekday: "long", day: "numeric", month: "long" });
     var opts = ['<option value="">اختار اليوم</option>'];
     for (var i = 0; i < 30; i++) {
       var dd = new Date(); dd.setHours(12,0,0,0); dd.setDate(dd.getDate() + i);
       var iso = dd.getFullYear() + "-" + String(dd.getMonth()+1).padStart(2,"0") + "-" + String(dd.getDate()).padStart(2,"0");
-      opts.push('<option value="' + iso + '">' + (i === 0 ? "النهارده — " : (i === 1 ? "بكرة — " : "")) + dfmt.format(dd) + "</option>");
+      opts.push('<option value="' + iso + '">' + (i === 0 ? (isEN ? "Today — " : "النهارده — ") : (i === 1 ? (isEN ? "Tomorrow — " : "بكرة — ") : "")) + dfmt.format(dd) + "</option>");
     }
     dsel.innerHTML = opts.join("");
     dsel.value = minDate;

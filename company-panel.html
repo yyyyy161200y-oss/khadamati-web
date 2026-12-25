@@ -17,7 +17,7 @@
 <link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261225c">
 <style>
   .pv-wrap{max-width:1040px;margin:0 auto;padding:26px 18px 60px}
   .pv-tabs{display:flex;gap:8px;margin:18px 0}
@@ -46,10 +46,11 @@
   <div id="pvBody"></div>
 </main>
 
-<script src="app.js"></script>
-<script src="i18n.js"></script>
-<script src="i18n-more.js"></script>
-<script src="i18n-data.js"></script>
+<script src="app.js?v=20261225c"></script>
+<script src="i18n.js?v=20261225c"></script>
+<script src="i18n-more.js?v=20261225c"></script>
+<script src="i18n-data.js?v=20261225c"></script>
+<script src="i18n-ui.js?v=20261225c"></script>
 <script>
 (function () {
   "use strict";
@@ -74,12 +75,12 @@
     var d = cfg.currencyDecimals || 3;
     var sym = ({ OMR: "ر.ع", SAR: "ر.س", AED: "د.إ", USD: "$", EUR: "€" })[cfg.currency || cfg.baseCurrency || "OMR"] || "";
     var n = (Number(minor) || 0) / Math.pow(10, d);
-    return n.toLocaleString("ar-OM", { minimumFractionDigits: d, maximumFractionDigits: d }) + " " + sym;
+    return n.toLocaleString(K.locale ? K.locale() : "ar-OM", { minimumFractionDigits: d, maximumFractionDigits: d }) + " " + sym;
   }
   function dateStr(iso) {
     if (!iso) return "—";
     try {
-      return new Date(iso).toLocaleString("ar-OM", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+      return new Date(iso).toLocaleString(K.locale ? K.locale() : "ar-OM", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
     } catch (e) { return "—"; }
   }
   function catName(id) {

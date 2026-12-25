@@ -73,7 +73,7 @@
   </div>
 </section>
 
-<noscript><div class="wrap" style="padding:24px 16px"><h2>أقسام الخدمات</h2><p>خدماتي منصة خدمات منزلية في مصر: تكييف وسباكة وكهرباء ونجارة وتنظيف ونقل أثاث في كل المحافظات. اختار القسم وابعت طلبك، وهتستلم عروض بأسعار واضحة من مقدمي خدمة بعد التحقق من بياناتهم.</p><ul style="columns:2;line-height:2"><li><a href="service.html?id=ac">التكييف والتبريد</a> — البيت والسكن</li>
+<noscript><div class="wrap" style="padding:24px 16px"><h2>أقسام الخدمات</h2><p>خدماتي منصة خدمات منزلية في مصر: تكييف وسباكة وكهرباء ونجارة وتنظيف ونقل أثاث في كل المحافظات. اختار القسم وابعت طلبك، وهتستلم عروض بأسعار واضحة من مقدمين بيتم التحقق من بياناتهم.</p><ul style="columns:2;line-height:2"><li><a href="service.html?id=ac">التكييف والتبريد</a> — البيت والسكن</li>
 <li><a href="service.html?id=plumbing">السباكة والمياه</a> — البيت والسكن</li>
 <li><a href="service.html?id=electric">الكهرباء والإنارة</a> — البيت والسكن</li>
 <li><a href="service.html?id=paint">الصبغ والترميم والعزل</a> — البيت والسكن</li>
@@ -199,7 +199,7 @@
     var el = document.getElementById("provResult");
     document.getElementById("provCount").textContent = list.length ? list.length + " مقدم خدمة" : "";
     if (!list.length) {
-      el.innerHTML = K.emptyState("لسه مفيش مقدمين في محافظتك", "التسجيل مفتوح لمقدمي الخدمة. كل مقدم بيتم التحقق من هويته ومستنداته قبل ما يظهر على المنصة — وأول ما يتم اعتماده هيظهر هنا.", "https://khadamati-live.surge.sh/provider/onboarding", "سجّل كمقدم خدمة", "user");
+      el.innerHTML = K.emptyState("لسه مفيش مقدمين في محافظتك", "بنفتح باب التسجيل لمقدمي الخدمة. كل مقدم بيتم التحقق من هويته ومستنداته قبل ما يظهر على المنصة — وأول ما يتم اعتماد مقدمين في محافظتك هيظهروا هنا.", "https://khadamati-live.surge.sh/provider/onboarding", "سجّل كمقدم خدمة", "user");
       return;
     }
     el.innerHTML = '<div class="prov-grid">' + list.map(function(p){

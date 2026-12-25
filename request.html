@@ -313,8 +313,8 @@
         area: areaVal,
         address: address,
         preferredDate: when.toISOString(),
-        budgetMin: Math.round(bmin * Math.pow(10, K.currencyDecimals())),
-        budgetMax: Math.round(bmax * Math.pow(10, K.currencyDecimals()))
+        budgetMin: K.toBaseMinor(bmin),
+        budgetMax: K.toBaseMinor(bmax)
       };
 
       saveDraft();

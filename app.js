@@ -12,7 +12,7 @@
   var CUR_SYMBOLS = { EGP: "ج.م", OMR: "ر.ع", SAR: "ر.س", AED: "د.إ", USD: "$", EUR: "€" };
   var CUR_NAMES = { EGP: "الجنيه المصري", OMR: "الريال العماني", SAR: "الريال السعودي", AED: "الدرهم الإماراتي", USD: "الدولار الأمريكي", EUR: "اليورو" };
   var CUR_FALLBACK_DECIMALS = { EGP: 2, OMR: 3, SAR: 2, AED: 2, USD: 2, EUR: 2 };
-  var CUR_STATE = { currency: "", decimals: 3, rates: null };
+  var CUR_STATE = { currency: "", decimals: 3, rate: null, baseDecimals: 2, rates: null };
 
   /* ---------- icons ---------- */
   var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">';
@@ -196,6 +196,26 @@
     if (!p || !p.currency) return;
     CUR_STATE.currency = p.currency;
     CUR_STATE.decimals = p.decimals != null ? Number(p.decimals) : currencyDecimals(p.currency);
+    if (p.rate != null) CUR_STATE.rate = Number(p.rate);
+    if (p.baseDecimals != null) CUR_STATE.baseDecimals = Number(p.baseDecimals);
+  }
+
+  /* السيرفر بيستقبل ميزانية الطلب بالعملة الأساسية (أصغر وحدة)،
+     والمستخدم بيكتب بالعملة المعروضة، فبنحوّل هنا: معروض ÷ rate × ١٠^baseDecimals */
+  function toBaseMinor(amount) {
+    var n = Number(amount);
+    if (!isFinite(n)) return 0;
+    var code = currencyCode();
+    var rate = CUR_STATE.rate;
+    if (CUR_STATE.currency !== code || !rate) {
+      var list = CUR_STATE.rates || [];
+      for (var i = 0; i < list.length; i++) {
+        if (list[i] && list[i].code === code && list[i].rate != null) { rate = Number(list[i].rate); break; }
+      }
+    }
+    if (!rate || !isFinite(rate) || rate <= 0) return Math.round(n * Math.pow(10, currencyDecimals(code)));
+    var baseDec = CUR_STATE.baseDecimals != null ? CUR_STATE.baseDecimals : 2;
+    return Math.round((n / rate) * Math.pow(10, baseDec));
   }
   function applyCurrencyInfo(info) {
     if (!info) return;
@@ -203,6 +223,7 @@
     if (info.defaultCurrency && !CUR_STATE.currency) CUR_STATE.currency = info.defaultCurrency;
     if (info.currency && !CUR_STATE.currency) CUR_STATE.currency = info.currency;
     if (info.currencyDecimals != null && info.currency) CUR_STATE.decimals = Number(info.currencyDecimals);
+    if (info.baseDecimals != null) CUR_STATE.baseDecimals = Number(info.baseDecimals);
   }
 
   /* المبالغ بترجع من السيرفر متحوّلة بالفعل ومعاها كتلة pricing.
@@ -383,7 +404,7 @@
     user: user, setUser: setUser, logout: logout,
     money: money, date: date, esc: esc, initials: initials, qs: qs, icon: icon, catIcon: catIcon, art: art,
     currency: currency, setCurrency: setCurrency, currencyCode: currencyCode,
-    currencySymbol: currencySymbol, currencyName: currencyName, currencyDecimals: currencyDecimals,
+    currencySymbol: currencySymbol, currencyName: currencyName, currencyDecimals: currencyDecimals, toBaseMinor: toBaseMinor,
     applyPricing: applyPricing,
     statusBadge: statusBadge, REQ_STATUS: REQ_STATUS, BOOK_STATUS: BOOK_STATUS,
     mountChrome: mountChrome, toast: toast, skeleton: skeleton, emptyState: emptyState

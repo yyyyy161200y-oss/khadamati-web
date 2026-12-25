@@ -1,0 +1,270 @@
+/* خدماتي — طبقة اللغة: عربي (افتراضي) وإنجليزي. الترجمة بالمطابقة النصية. */
+(function () {
+  "use strict";
+
+  var LANG_KEY = "khadamati_lang";
+
+  var DICT = {
+    /* ===== عام ===== */
+    "تخطَّ إلى المحتوى": "Skip to content",
+    "خدماتي": "Khadamati",
+    "الرئيسية": "Home",
+    "الخدمات": "Services",
+    "مقدمو الخدمة": "Service providers",
+    "تتبع طلبك": "Track your request",
+    "حسابي": "My account",
+    "دخول": "Sign in",
+    "تسجيل الدخول": "Sign in",
+    "اطلب خدمة": "Request a service",
+    "القائمة": "Menu",
+    "العملة": "Currency",
+    "ابحث": "Search",
+    "كل الأقسام": "All categories",
+    "مساعدة": "Help",
+    "إزاي بيشتغل؟": "How it works?",
+    "أسئلة متكررة": "FAQ",
+    "طلباتي وحجوزاتي": "My requests & bookings",
+    "الأسعار بالريال العماني — يمكنك تغيير العملة من أعلى الصفحة": "Prices are in Omani Rial — you can change the currency at the top of the page",
+
+    "خدماتي | خدمات منزلية وصيانة في عُمان — تكييف وسباكة وكهرباء وتنظيف": "Khadamati | Home services and maintenance in Oman — AC, plumbing, electrical and cleaning",
+
+    /* ===== الرئيسية ===== */
+    "خدمات منزلية في محافظتك": "Home services in your governorate",
+    "اطلب أي خدمة لبيتك": "Request any service for your home",
+    "وسيبنا ندور لك على": "and let us find you the",
+    "الأفضل": "best",
+    "صيانة، تنظيف، سباكة، كهرباء، نقل أثاث، مشاوير وأكتر. اكتب اللي محتاجه، استلم عروض بأسعار واضحة، واختار الأنسب ليك.":
+      "Maintenance, cleaning, plumbing, electrical work, furniture moving, errands and more. Describe what you need, receive offers with clear prices, and pick what suits you.",
+    "قسم خدمة": "Service categories",
+    "خدمة متاحة": "Available services",
+    "محافظة": "Governorates",
+    "مقدم خدمة": "Service providers",
+    "طلبك بيتابع معاك": "Your request stays with you",
+    "من الطلب لحد التسليم": "From request to delivery",
+    "تم إرسال الطلب": "Request sent",
+    "وصل لمقدمي الخدمة في قسمك": "Delivered to providers in your category",
+    "وصلتك عروض": "Offers received",
+    "السعر والمدة وكل التفاصيل واضحة": "Price, duration and all details are clear",
+    "تختار العرض": "You choose the offer",
+    "وتبدأ متابعة الحجز خطوة بخطوة": "and follow the booking step by step",
+    "كل اللي بيتك محتاجه في مكان واحد": "Everything your home needs in one place",
+    "اختار القسم اللي يناسبك وابدأ طلبك في دقيقة.": "Pick the category you need and start your request in a minute.",
+    "ثلاث خطوات بسيطة من أول ما تطلب لحد ما الخدمة تخلص.": "Three simple steps from request to completion.",
+    "اطلب": "Request",
+    "اختار القسم واكتب تفاصيل الخدمة، وحدد المحافظة والمنطقة والميزانية اللي في بالك.":
+      "Pick a category, describe the service, and set the governorate, area and preferred date.",
+    "استلم عروض": "Receive offers",
+    "مقدمو خدمة بعد التحقق من بياناتهم في قسمك بيبعتوا عروض فيها السعر والمدة وكل التفاصيل.":
+      "Verified providers in your category send offers with price, duration and full details.",
+    "اختار وتابع": "Choose and follow up",
+    "قارن العروض واختار الأنسب، وتابع حالة الطلب خطوة بخطوة من حسابك.":
+      "Compare offers, choose the best one, and follow your request step by step from your account.",
+    "مقدمو خدمة على المنصة": "Service providers on the platform",
+    "شركات وأفراد بنتحقق من هويتهم ومستنداتهم قبل ما يظهروا على المنصة.":
+      "Companies and individuals whose identity and documents are verified before they appear on the platform.",
+    "الاعتماد معناه: مراجعة بيانات الهوية والسجل التجاري (للشركات)، وإثبات الخبرة في القسم اللي بيقدموا فيه، وتعهد بالجودة.":
+      "Verification means: identity and commercial registration review (for companies), proof of experience in their category, and a quality commitment.",
+    "اعرض الكل": "View all",
+    "أقسام الخدمات": "Service categories",
+    "خدماتي منصة خدمات منزلية في عُمان: تكييف وسباكة وكهرباء ونجارة وتنظيف ونقل أثاث في كل محافظات عُمان. اختار القسم وابعت طلبك، وهتستلم عروض بأسعار واضحة من مقدمين بيتم التحقق من بياناتهم.":
+      "Khadamati is a home services platform in Oman: air conditioning, plumbing, electrical, carpentry, cleaning and furniture moving across all governorates of Oman. Choose a category, send your request, and receive clear offers from verified providers.",
+
+    /* ===== الأقسام (أسماء من الـAPI) ===== */
+    "التكييف والتبريد": "Air conditioning & cooling",
+    "السباكة والمياه": "Plumbing & water",
+    "الكهرباء والإنارة": "Electrical & lighting",
+    "الصبغ والترميم والعزل": "Painting, restoration & insulation",
+    "النجارة": "Carpentry",
+    "المفروشات": "Furnishings",
+    "الحدادة": "Metalwork",
+    "الزجاج": "Glass",
+    "صيانة الأجهزة": "Appliance repair",
+    "التنظيف": "Cleaning",
+    "مكافحة الحشرات": "Pest control",
+    "الأرضيات والترميم": "Flooring & restoration",
+    "الإنترنت والأمان والمنزل الذكي": "Internet, security & smart home",
+    "الحدائق والنخيل": "Gardens & palm trees",
+    "تجهيزات السلامة وكبار السن": "Safety & elderly care equipment",
+    "الخدمات الطبية المنزلية": "Home medical services",
+    "نقل الأثاث": "Furniture moving",
+    "المشاوير المنزلية": "Errands",
+    "توصيل المشتريات": "Shopping delivery",
+    "المناسبات والضيافة": "Events & hospitality",
+    "الهدايا والورد": "Gifts & flowers",
+    "التصوير والمونتاج": "Photography & video",
+    "غسيل وتلميع السيارات": "Car wash & detailing",
+    "صيانة السيارات": "Car maintenance",
+    "سحب ومساعدة مركبات": "Towing & roadside help",
+    "تأجير المعدات": "Equipment rental",
+    "خدمة أخرى": "Other service",
+    "البيت والسكن": "Home & living",
+    "الأمان والحدائق": "Security & gardens",
+    "النقل والمشاوير": "Transport & errands",
+    "السيارات": "Cars",
+    "المناسبات": "Events"
+  };
+
+
+  /* ===== الخدمات / الطلب / الدخول ===== */
+  var MORE = {
+    "كل الخدمات والأقسام | خدماتي": "All services and categories | Khadamati",
+    "اطلب خدمة منزلية | خدماتي": "Request a home service | Khadamati",
+    "تسجيل الدخول | خدماتي": "Sign in | Khadamati",
+    "كل الخدمات في مكان واحد": "All services in one place",
+    "ابحث بالاسم أو اختار القسم، أو اتصفح مقدمي خدمة بعد التحقق من بياناتهم واطلب منهم مباشرة.":
+      "Search by name, pick a category, or browse verified service providers and order from them directly.",
+    "الأقسام": "Categories",
+    "كل المحافظات": "All governorates",
+    "اطلب خدمتك": "Request your service",
+    "بنجهّز النموذج…": "Preparing the form…",
+    "قبل ما تبعت": "Before you send",
+    "اكتب تفاصيل واضحة تساعد مقدم الخدمة يسعّر بدقة.": "Write clear details that help the provider price accurately.",
+    "تستطيع الاتفاق على السعر النهائي من خلال العروض التي تصلك.": "You can agree the final price through the offers you receive.",
+    "مش بتدفع أي حاجة وقت إرسال الطلب.": "You do not pay anything when sending the request.",
+    "بتتابع العروض وحالة الطلب من حسابك.": "You follow offers and request status from your account.",
+    "لو محتاج مساعدة في وصف المشكلة، اكتب اللي بتشوفه أو بتسمعه بالظبط، وأي تفاصيل عن المكان.":
+      "If you need help describing the problem, write exactly what you see or hear, plus any details about the place.",
+    "بتتصفح كزائر — جهّز طلبك عادي. لما تبعت بنسجّلك بكود على بريدك، وكل اللي كتبته بيرجع زي ما هو.":
+      "You are browsing as a guest — prepare your request normally. When you send it we sign you up with a code by email, and everything you wrote comes back as it is.",
+    "سجّل دخول عشان تبعت طلبك": "Sign in to send your request",
+    "عشان نبعت طلبك لمقدمي الخدمة ونرجّعلك العروض، محتاج حساب — كل اللي كتبته محفوظ وهيرجعلك زي ما هو.":
+      "To send your request to providers and receive offers you need an account — everything you wrote is saved and will come back as it is.",
+    "تسجيل الدخول / إنشاء حساب": "Sign in / Create account",
+    "رجوع للفورم": "Back to the form",
+    "القسم": "Category",
+    "نوع الخدمة": "Service type",
+    "عنوان الطلب": "Request title",
+    "تفاصيل الطلب": "Request details",
+    "كل ما كانت التفاصيل أوضح، العروض تبقى أدق.": "The clearer the details, the more accurate the offers.",
+    "المحافظة": "Governorate",
+    "المنطقة / الحي": "Area / district",
+    "العنوان بالتفصيل": "Full address",
+    "التاريخ المفضل": "Preferred date",
+    "اختار اليوم": "Choose the day",
+    "الوقت المفضل": "Preferred time",
+    "9 الصبح": "9 AM",
+    "12 الضهر": "12 PM",
+    "3 العصر": "3 PM",
+    "6 المغرب": "6 PM",
+    "ابعت الطلب": "Send request",
+    "بإرسالك الطلب بتوافق على مشاركة تفاصيله مع مقدمي خدمة بعد التحقق من بياناتهم في قسمه.":
+      "By sending the request you agree to share its details with verified providers in its category.",
+    "استعدنا مسودة طلبك اللي كتبتها قبل الدخول — راجعها وابعت.": "We restored the draft you wrote before signing in — review it and send.",
+    "راجع الحقول المعلّمة بالأحمر قبل ما تبعت.": "Review the fields marked in red before sending.",
+    "طلبك جاهز ومحفوظ. سجّل دخولك وهنرجّعك هنا بكل البيانات عشان تبعت بضغطة.":
+      "Your request is ready and saved. Sign in and we will bring you back here with all the data to send in one click.",
+    "مثال: صيانة تكييف سبليت في غرفة النوم": "Example: Split AC maintenance in the bedroom",
+    "اكتب المشكلة أو الخدمة المطلوبة بالتفصيل، وأي حاجة تساعد مقدم الخدمة.":
+      "Describe the problem or the service you need in detail, and anything that helps the provider.",
+    "مثال: الدقي": "Example: Al Khuwair",
+    "اسم الشارع ورقم العقار والعلامة المميزة": "Street name, building number and a landmark",
+    "ادخل حسابك": "Sign in to your account",
+    "كود التحقق بيتبعت على بريدك الإلكتروني، وبياخد ثانية.": "A verification code is sent to your email — it takes a second.",
+    "بريدك الإلكتروني": "Your email",
+    "كود التحقق": "Verification code",
+    "البريد الإلكتروني": "Email address",
+    "الاسم": "Name",
+    "(لو حسابك جديد)": "(if your account is new)",
+    "ابعتلي كود التحقق": "Send me the verification code",
+    "كود التحقق الخاص بك": "Your verification code",
+    "صالح ١٠ دقايق": "Valid for 10 minutes",
+    "بعتناه على": "Sent to",
+    "اكتب الكود المكوّن من ٦ أرقام": "Enter the 6-digit code",
+    "تأكيد الكود": "Confirm the code",
+    "إعادة إرسال الكود": "Resend the code",
+    "تغيير البريد": "Change the email",
+    "تم تأكيد بريدك. تحب تحدد كلمة مرور للدخول بيها بعد كده؟ (اختياري)":
+      "Your email is confirmed. Would you like to set a password for future sign-ins? (optional)",
+    "كلمة المرور": "Password",
+    "حفظ كلمة المرور والدخول": "Save the password and sign in",
+    "الدخول من غير كلمة مرور": "Sign in without a password",
+    "عندك كلمة مرور؟": "Have a password?",
+    "الدخول بكلمة المرور": "Sign in with a password",
+    "دخول": "Sign in",
+    "باستخدامك خدماتي، بتوافق على شروط الاستخدام وسياسة الخصوصية.": "By using Khadamati you agree to the Terms of Use and Privacy Policy.",
+    "حساب واحد لكل طلبات بيتك": "One account for all your home requests",
+    "تابع كل طلباتك وحجوزاتك في مكان واحد": "Follow all your requests and bookings in one place",
+    "استلم عروض من مقدمين بيتم التحقق من بياناتهم وقارنها": "Receive offers from verified providers and compare them",
+    "اعرف حالة كل طلب خطوة بخطوة": "Know the status of every request step by step",
+    "انت داخل بالفعل": "You are already signed in",
+    "خروج": "Sign out",
+    "اسمك": "Your name",
+    "٦ حروف أو أرقام على الأقل": "At least 6 letters or digits",
+    "بيانات الطلب أو الميزانية غير صالحة": "Request data or budget is invalid",
+    "خدمات منزلية وصيانة ومشاوير من مقدمي خدمة بعد التحقق من بياناتهم في محافظتك، بطلب واحد وعروض واضحة.":
+      "Home services, maintenance and errands from verified providers in your governorate, with one request and clear offers.",
+    "الأسعار بالجنيه المصري": "Prices are in Omani Rial",
+    "الكل": "All",
+    "مقدم خدمة": "Service provider"
+  };
+  Object.keys(MORE).forEach(function (k) { DICT[k] = MORE[k]; });
+
+  var ATTRS = {
+    "ابحث عن خدمة… مثل: صيانة تكييف، سباكة، تنظيف شقة": "Search for a service… e.g. AC maintenance, plumbing, apartment cleaning"
+  };
+
+  function lang() {
+    try { return localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar"; } catch (e) { return "ar"; }
+  }
+  function setLang(l) {
+    try { localStorage.setItem(LANG_KEY, l === "en" ? "en" : "ar"); } catch (e) {}
+  }
+  function t(text) {
+    var key = String(text || "").trim();
+    return DICT[key] || text;
+  }
+  function apply(root) {
+    root = root || document;
+    if (lang() !== "en") return;
+    var doc = document.documentElement;
+    doc.setAttribute("lang", "en");
+    doc.setAttribute("dir", "ltr");
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var node, changed = [];
+    while ((node = walker.nextNode())) {
+      var raw = node.nodeValue;
+      var key = raw ? raw.trim() : "";
+      if (!key || !DICT[key]) continue;
+      var lead = raw.match(/^\s*/)[0];
+      var trail = raw.match(/\s*$/)[0];
+      node.nodeValue = lead + DICT[key] + trail;
+    }
+    if (root === document || root === document.body) {
+      var dt = document.title ? document.title.trim() : "";
+      if (dt && DICT[dt]) document.title = DICT[dt];
+    }
+    var els = root.querySelectorAll ? root.querySelectorAll("[placeholder],[aria-label],[alt],[title]") : [];
+    Array.prototype.forEach.call(els, function (el) {
+      ["placeholder", "aria-label", "alt", "title"].forEach(function (a) {
+        var v = el.getAttribute(a);
+        if (v && ATTRS[v.trim()]) el.setAttribute(a, ATTRS[v.trim()]);
+        else if (v && DICT[v.trim()]) el.setAttribute(a, DICT[v.trim()]);
+      });
+    });
+  }
+
+  /* المحتوى الديناميكي بيترجم أول ما يتضاف للصفحة */
+  function watch() {
+    if (lang() !== "en" || !window.MutationObserver) return;
+    var pending = null;
+    var obs = new MutationObserver(function (list) {
+      var has = list.some(function (m) { return m.addedNodes && m.addedNodes.length; });
+      if (!has) return;
+      clearTimeout(pending);
+      pending = setTimeout(function () { apply(document); }, 40);
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+
+  window.KH_I18N = { lang: lang, setLang: setLang, t: t, apply: apply, DICT: DICT };
+  if (lang() === "en") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch);
+    else watch();
+  }
+  if (lang() === "en") {
+    document.documentElement.setAttribute("lang", "en");
+    document.documentElement.setAttribute("dir", "ltr");
+    if (document.readyState !== "loading") apply(document);
+    else document.addEventListener("DOMContentLoaded", function () { apply(document); });
+  }
+})();

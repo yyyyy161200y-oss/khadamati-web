@@ -451,3 +451,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* احتياطي المساحة قبل ما الهيدر يتركّب بالجافاسكربت (منع layout shift) */
 #siteHeader{min-height:70px;display:block}
 @media (max-width:560px){#siteHeader{min-height:64px}}
+
+/* language switch */
+.lang-switch{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 10px;border-radius:11px;border:1px solid var(--sand-200);background:#fff;color:var(--ink-700);font-weight:700;font-size:14px;cursor:pointer}
+.lang-switch:hover{background:var(--sand-50)}
+@media (max-width:640px){.lang-switch{height:40px;min-width:40px;padding:0 8px;font-size:13.5px}}
+
+/* currency select needs a floor width in LTR */
+.cur-switch select{min-width:74px}
+@media (max-width:640px){.cur-switch select{min-width:66px}}

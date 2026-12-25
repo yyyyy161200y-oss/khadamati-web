@@ -295,14 +295,22 @@
 
   /* ---------- chrome ---------- */
   function currencyOptions(selected) {
-    var base = CUR_STATE.baseCurrency || "EGP";
+    /* مفيش جنيه مصري في المبدّل (السوق عُماني)، وباقي العملات اللي في rates */
     var list = (CUR_STATE.rates && CUR_STATE.rates.length)
-      ? CUR_STATE.rates.filter(function (r) { return r && r.code && r.code !== base; })
+      ? CUR_STATE.rates.filter(function (r) { return r && r.code && r.code !== "EGP"; })
       : [{ code: "OMR" }, { code: "SAR" }, { code: "AED" }, { code: "USD" }, { code: "EUR" }];
     return list.map(function (r) {
       var code = r && r.code ? r.code : String(r);
-      return '<option value="' + esc(code) + '"' + (code === selected ? " selected" : "") + ">" + esc(code) + " · " + esc(currencySymbol(code)) + "</option>";
+      var label = currentLang() === "en" ? code : code + " · " + currencySymbol(code);
+      return '<option value="' + esc(code) + '"' + (code === selected ? " selected" : "") + ">" + esc(label) + "</option>";
     }).join("");
+  }
+  function currentLang() {
+    try { return window.KH_I18N ? KH_I18N.lang() : "ar"; } catch (e) { return "ar"; }
+  }
+  function langSwitch() {
+    var isEn = currentLang() === "en";
+    return '<button class="lang-switch" id="langSwitch" type="button" aria-label="' + (isEn ? "التبديل إلى العربية" : "Switch to English") + '" title="' + (isEn ? "العربية" : "English") + '">' + (isEn ? "ع" : "E") + "</button>";
   }
   function currencySwitch() {
     var cur = currencyCode();
@@ -327,6 +335,7 @@
       link("panel.html", "حسابي", "account") +
       "</nav>" +
       '<div class="head-actions">' +
+      langSwitch() +
       currencySwitch() +
       '<a class="btn btn-primary btn-sm" href="request.html">اطلب خدمة</a>' +
       account +
@@ -365,6 +374,13 @@
     if (burger) burger.addEventListener("click", function () {
       document.getElementById("siteNav").classList.toggle("open");
     });
+    var langBtn = document.getElementById("langSwitch");
+    if (langBtn) langBtn.addEventListener("click", function () {
+      var next = currentLang() === "en" ? "ar" : "en";
+      if (window.KH_I18N) KH_I18N.setLang(next);
+      location.reload();
+    });
+    if (window.KH_I18N) window.KH_I18N.apply(document);
     var sw = document.getElementById("currencySwitch");
     if (sw) {
       sw.addEventListener("change", function () {

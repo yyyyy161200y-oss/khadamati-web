@@ -63,6 +63,29 @@
     if (cls) return svg.replace("<svg ", '<svg class="' + cls + '" ');
     return svg;
   }
+  /* ألوان الأقسام — بالِت هادئ متكامل مع هوية الموقع (تيل أساس) */
+  var CAT_COLOR = {
+    ac: "#0E7C7B", plumbing: "#1D6FA5", electric: "#C08A2E", paint: "#A65A8C",
+    carpentry: "#A9752F", furniture: "#7A6BA8", metal: "#5B6B7C", glass: "#2F8FA8",
+    appliances: "#4C7A4C", cleaning: "#2E9E7E", pest: "#6E7F3A", renovation: "#B0703C",
+    smart: "#3C6FA0", garden: "#4E8A3E", safety: "#B0563C", medical: "#2F8E6E",
+    moving: "#8A6A3C", errands: "#4E7B8A", delivery: "#B07A2B", events: "#A8557A",
+    gifts: "#B04A6A", photo: "#55637F", carwash: "#2F7FA0", carrepair: "#7A4B3C",
+    towing: "#5C6B4A", rental: "#6A5A8A", other: "#5B6B7C"
+  };
+  function tint(hex, amount) {
+    var n = parseInt(String(hex).replace("#", ""), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    function mix(c) { return Math.round(c + (255 - c) * amount); }
+    return "rgb(" + mix(r) + "," + mix(g) + "," + mix(b) + ")";
+  }
+  /* ستايل جاهز للعنصر اللي جواه رسم القسم */
+  function catStyle(id) {
+    var c = CAT_COLOR[id];
+    if (!c) return "";
+    return ' style="color:' + c + ";background:linear-gradient(160deg," + tint(c, 0.92) + ",#fff);border-color:" + tint(c, 0.78) + '"';
+  }
+
   function catIcon(cat) { return icon(cat && cat.icon ? cat.icon : "ellipsis-horizontal-outline"); }
   function art(cat) {
     var id = cat && typeof cat === "object" ? cat.id : cat;
@@ -456,7 +479,7 @@
     API: API, api: api, config: config, me: me, token: token, setToken: setToken,
     hasSession: hasSession, setSession: setSession,
     accountType: accountType, isProviderAccount: isProviderAccount, guardCustomerPage: guardCustomerPage,
-    apiErrorText: apiErrorText, locale: locale,
+    apiErrorText: apiErrorText, locale: locale, catStyle: catStyle, CAT_COLOR: CAT_COLOR,
     user: user, setUser: setUser, logout: logout,
     money: money, budgetText: budgetText, date: date, esc: esc, initials: initials, qs: qs, icon: icon, catIcon: catIcon, art: art,
     currency: currency, setCurrency: setCurrency, currencyCode: currencyCode,

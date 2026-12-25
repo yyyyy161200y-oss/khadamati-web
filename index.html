@@ -31,7 +31,7 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css?v=20261225c">
+<link rel="stylesheet" href="style.css?v=20261225d">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -148,12 +148,12 @@
 <li><a href="service.html?id=rental">تأجير المعدات</a> — خدمة أخرى</li>
 <li><a href="service.html?id=other">خدمة أخرى</a> — خدمة أخرى</li></ul><p><a href="services.html">كل الخدمات</a> · <a href="request.html">اطلب خدمة</a> · <a href="login.html">تسجيل الدخول</a></p></div></noscript>
 <div id="siteFooter"></div>
-<script src="art.js?v=20261225c"></script>
-<script src="i18n.js?v=20261225c"></script>
-<script src="i18n-more.js?v=20261225c"></script>
-<script src="i18n-data.js?v=20261225c"></script>
-<script src="i18n-ui.js?v=20261225c"></script>
-<script src="app.js?v=20261225c"></script>
+<script src="art.js?v=20261225d"></script>
+<script src="i18n.js?v=20261225d"></script>
+<script src="i18n-more.js?v=20261225d"></script>
+<script src="i18n-data.js?v=20261225d"></script>
+<script src="i18n-ui.js?v=20261225d"></script>
+<script src="app.js?v=20261225d"></script>
 <script>
 (function(){
   var K = window.KH;
@@ -219,7 +219,7 @@
     var list = allCats.filter(function(c){ return activeGroup === "الكل" || c.group === activeGroup; });
     document.getElementById("catGrid").innerHTML = list.map(function(c){
       return '<a class="cat-card" href="service.html?id=' + encodeURIComponent(c.id) + '">' +
-        '<span class="art">' + K.art(c.id) + '</span>' +
+        '<span class="art"' + K.catStyle(c.id) + '>' + K.art(c.id) + '</span>' +
         '<b>' + K.esc(c.name) + '</b>' +
         '<span>' + K.esc((c.services || []).join(" • ")) + '</span>' +
         '<span class="go">اطلب الخدمة ' + K.icon("arrow-left") + '</span></a>';

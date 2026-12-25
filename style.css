@@ -442,7 +442,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .cur-switch select{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--ink-700);padding:0;cursor:pointer;max-width:112px}
 .cur-switch select:focus-visible{outline:2px solid var(--teal-600);outline-offset:2px;border-radius:8px}
 @media (max-width:640px){
-  .cur-switch{height:42px;padding:0 4px}
+  /* على الموبايل بنفسح مكان لمبدّل العملة بدل زر «اطلب خدمة» (موجود في القائمة والفوتر) */
+  .head-actions > a.btn-primary{display:none}
+  .cur-switch{height:40px;padding:0 4px}
   .cur-switch .cur-label{display:none}
-  .cur-switch select{font-size:12.5px;max-width:112px}
+  .cur-switch select{font-size:12.5px;max-width:104px}
 }

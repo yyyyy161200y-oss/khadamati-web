@@ -83,6 +83,13 @@
     var c = (cfg.categories || []).filter(function (x) { return x.id === id; })[0];
     return c ? c.name : (id || "—");
   }
+  function reqErr(err, fallback) {
+    if (err && err.status === 404) return "الطلب مش متاح لك — يا إما تصنيفه أو منطقته خارج نطاق شركتك، أو اتقفل.";
+    if (err && err.status === 403) return err.message || "ما عندك صلاحية لهذه الخطوة.";
+    if (err && err.status >= 500) return "خدمة الطلبات مش متاحة دلوقتي. جرّب بعد لحظات.";
+    return (err && err.message) || fallback;
+  }
+
   function statusBadge(st) {
     var map = { pending: ["قيد المراجعة", "warn"], approved: ["معتمد", "ok"], rejected: ["مرفوض", "bad"] };
     var m = map[st] || [st || "—", ""];
@@ -181,7 +188,7 @@
         b.addEventListener("click", function () { showDetail(b.closest(".pv-card"), b.getAttribute("data-detail")); });
       });
     }).catch(function (err) {
-      host.innerHTML = K.emptyState("تعذّر تحميل الطلبات", err.message || "حاول تحديث الصفحة.", null, null, "search");
+      host.innerHTML = K.emptyState("تعذّر تحميل الطلبات", reqErr(err, "حاول تحديث الصفحة."), location.pathname, "إعادة المحاولة", "search");
     });
   }
 
@@ -205,7 +212,7 @@
           return money(o.price) + " · " + K.esc(o.status || "");
         }).join(" — ") + "</p>" : "");
     }).catch(function (err) {
-      box.innerHTML = '<p class="small" style="color:#b42318">' + K.esc(err.message || "تعذّر تحميل التفاصيل.") + "</p>";
+      box.innerHTML = '<p class="small" style="color:#b42318">' + K.esc(reqErr(err, "تعذّر تحميل التفاصيل.")) + "</p>";
     });
   }
 
@@ -260,7 +267,7 @@
         box.innerHTML = '<p class="pv-note ok">تم إرسال العرض. تقدر تتابعه من تبويب «عروضي».</p>';
       }).catch(function (err) {
         btn.disabled = false; btn.textContent = "إرسال العرض";
-        errEl.textContent = err.message || "تعذّر إرسال العرض.";
+        errEl.textContent = reqErr(err, "تعذّر إرسال العرض.");
       });
     });
   }

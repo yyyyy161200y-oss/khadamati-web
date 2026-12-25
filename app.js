@@ -196,7 +196,7 @@
       link("services.html", "الخدمات", "services") +
       link("services.html?tab=providers", "مقدمو الخدمة", "providers") +
       link("track.html", "تتبع طلبك", "track") +
-      link("panel.html", "لوحة العميل", "account") +
+      link("panel.html", "حسابي", "account") +
       "</nav>" +
       '<div class="head-actions">' +
       '<a class="btn btn-primary btn-sm" href="request.html">اطلب خدمة</a>' +
@@ -214,10 +214,10 @@
       '<li><a href="services.html?tab=providers">مقدمو الخدمة</a></li>' +
       '<li><a href="request.html">اطلب خدمة</a></li>' +
       "</ul></div>" +
-      "<div><h4>حسابك</h4><ul>" +
+      "<div><h4>حسابي</h4><ul>" +
       '<li><a href="login.html">تسجيل الدخول</a></li>' +
       '<li><a href="account.html">طلباتي وحجوزاتي</a></li>' +
-      '<li><a href="track.html">تتبع طلب</a></li>' +
+      '<li><a href="track.html">تتبع طلبك</a></li>' +
       "</ul></div>" +
       "<div><h4>مساعدة</h4><ul>" +
       '<li><a href="index.html#how">إزاي بيشتغل؟</a></li>' +

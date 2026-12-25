@@ -1,10 +1,10 @@
-@font-face{font-family:Almarai;src:url(fonts-Almarai-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Almarai;src:url(fonts-Almarai-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Almarai;src:url(fonts-Almarai-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:PlexArabic;src:url(fonts-IBMPlexSansArabic-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:PlexArabic;src:url(fonts-IBMPlexSansArabic-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:PlexArabic;src:url(fonts-IBMPlexSansArabic-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:PlexArabic;src:url(fonts-IBMPlexSansArabic-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Almarai;src:url(fonts/Almarai-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Almarai;src:url(fonts/Almarai-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Almarai;src:url(fonts/Almarai-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:PlexArabic;src:url(fonts/IBMPlexSansArabic-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:PlexArabic;src:url(fonts/IBMPlexSansArabic-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:PlexArabic;src:url(fonts/IBMPlexSansArabic-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:PlexArabic;src:url(fonts/IBMPlexSansArabic-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 
 :root{
   --teal-50:#eaf7f6;--teal-100:#d2efed;--teal-200:#a9e2df;--teal-300:#74cbc7;--teal-400:#3fb3ae;
@@ -425,3 +425,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 .foot a{display:inline-block;padding:4px 0}
 .foot li{margin:2px 0}
+
+/* mobile tap targets: at least 44px on phones */
+@media (max-width:640px){
+  .site-foot .foot-grid ul{gap:0}
+  .site-foot .foot-grid ul a{display:flex;align-items:center;min-height:44px}
+  .site-foot .foot-brand a,.site-foot .foot-brand{min-height:44px}
+  .nav a{display:flex;align-items:center;min-height:44px;padding:11px 13px}
+  .link-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+  .btn-sm{min-height:42px}
+}

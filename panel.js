@@ -153,6 +153,14 @@
   function catObj(id) {
     return (state.cfg.categories || []).filter(function (x) { return x.id === id; })[0] || { id: id };
   }
+  /* الترحيب: أول كلمتين لو الاسم طويل، وإلا الاسم كامل */
+  function greetingName(name) {
+    var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return "بيك";
+    if (parts.length === 1) return parts[0];
+    return parts.slice(0, 2).join(" ");
+  }
+
   function money(v) { return K.money(v); }
   function providerName(id, offer) {
     if (offer && (offer.providerName || offer.provider_name)) return offer.providerName || offer.provider_name;
@@ -292,7 +300,7 @@
       view.innerHTML =
         '<div class="block" style="background:linear-gradient(150deg,#f2fbfa,#fff)"><div class="block-body" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">' +
           '<span class="art art-lg">' + K.art((state.requests[0] && state.requests[0].categoryId) || "other") + "</span>" +
-          '<div style="flex:1;min-width:220px"><h2 style="font-size:19px">أهلاً ' + K.esc((me.name || "").split(" ")[0] || "بيك") + "</h2>" +
+          '<div style="flex:1;min-width:220px"><h2 style="font-size:19px">أهلاً ' + K.esc(greetingName(me.name)) + "</h2>" +
           '<p class="small muted">' + (active.length ? "عندك " + active.length + " طلب شغال دلوقتي." : "مفيش طلبات شغالة — ابدأ طلب جديد في دقيقة.") + "</p></div>" +
           '<a class="btn btn-primary" href="request.html">اطلب خدمة</a>' +
         "</div></div>" +

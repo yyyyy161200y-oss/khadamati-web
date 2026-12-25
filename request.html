@@ -178,9 +178,9 @@
             '<select id="preferredTime"><option value="09:00">9 الصبح</option><option value="12:00">12 الضهر</option><option value="15:00">3 العصر</option><option value="18:00">6 المغرب</option></select></div>' +
         "</div>" +
         '<div class="grid-2">' +
-          '<div class="field"><label class="field-label" for="budgetMin">الميزانية من (ج.م)</label>' +
+          '<div class="field"><label class="field-label" for="budgetMin">الميزانية من (' + K.esc(K.currencySymbol()) + ')</label>' +
             '<input type="number" id="budgetMin" min="1" step="1" inputmode="numeric" placeholder="300" required></div>' +
-          '<div class="field"><label class="field-label" for="budgetMax">إلى (ج.م)</label>' +
+          '<div class="field"><label class="field-label" for="budgetMax">إلى (' + K.esc(K.currencySymbol()) + ')</label>' +
             '<input type="number" id="budgetMax" min="1" step="1" inputmode="numeric" placeholder="600" required>' +
             '<span class="field-error" id="budgetErr"></span></div>' +
         "</div>" +
@@ -293,7 +293,7 @@
       if (!address) bad("addressErr", "address", "اكتب العنوان بالتفصيل.");
       if (!dateVal) bad("dateErr", "preferredDate", "اختار التاريخ المفضل.");
       else if (new Date(dateVal + "T00:00:00").getTime() < new Date(new Date().toDateString()).getTime()) bad("dateErr", "preferredDate", "اختار تاريخ من النهاردة أو بعد كده.");
-      if (!isFinite(bmin) || !isFinite(bmax) || bmin <= 0 || bmax <= 0) bad("budgetErr", "budgetMin", "اكتب ميزانية صحيحة بالجنيه.");
+      if (!isFinite(bmin) || !isFinite(bmax) || bmin <= 0 || bmax <= 0) bad("budgetErr", "budgetMin", "اكتب ميزانية صحيحة ب" + K.currencyName() + ".");
       else if (bmax < bmin) bad("budgetErr", "budgetMax", "أقصى ميزانية لازم تكون أكبر من أو تساوي أقل ميزانية.");
       if (firstBad) {
         msg.innerHTML = '<div class="form-error">راجع الحقول المعلّمة بالأحمر قبل ما تبعت.</div>';
@@ -313,8 +313,8 @@
         area: areaVal,
         address: address,
         preferredDate: when.toISOString(),
-        budgetMin: Math.round(bmin * 100),
-        budgetMax: Math.round(bmax * 100)
+        budgetMin: Math.round(bmin * Math.pow(10, K.currencyDecimals())),
+        budgetMax: Math.round(bmax * Math.pow(10, K.currencyDecimals()))
       };
 
       saveDraft();

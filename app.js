@@ -7,6 +7,12 @@
   var USER_KEY = "khadamati_user";
   var SESS_KEY = "khadamati_session";
   var CACHE_KEY = "khadamati_config_v1";
+  var CUR_KEY = "khadamati_currency";
+  var CUR_DEFAULT = "OMR";
+  var CUR_SYMBOLS = { EGP: "ج.م", OMR: "ر.ع", SAR: "ر.س", AED: "د.إ", USD: "$", EUR: "€" };
+  var CUR_NAMES = { EGP: "الجنيه المصري", OMR: "الريال العماني", SAR: "الريال السعودي", AED: "الدرهم الإماراتي", USD: "الدولار الأمريكي", EUR: "اليورو" };
+  var CUR_FALLBACK_DECIMALS = { EGP: 2, OMR: 3, SAR: 2, AED: 2, USD: 2, EUR: 2 };
+  var CUR_STATE = { currency: "", decimals: 3, rates: null };
 
   /* ---------- icons ---------- */
   var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">';
@@ -85,6 +91,12 @@
   function api(path, opts) {
     opts = opts || {};
     var headers = { "content-type": "application/json" };
+    /* العملة بتتبعت كـ?currency= بس. الهيدر X-Display-Currency بيكسر الـCORS
+       (preflight مرفوض من السيرفر) فمش بنستخدمه. */
+    var displayCurrency = currencyCode();
+    if (displayCurrency && !/[?&]currency=/.test(path)) {
+      path += (path.indexOf("?") >= 0 ? "&" : "?") + "currency=" + encodeURIComponent(displayCurrency);
+    }
     if (opts.auth !== false && token()) headers.authorization = "Bearer " + token();
     var init = { method: opts.method || (opts.body !== undefined ? "POST" : "GET"), headers: headers, credentials: "include" };
     if (opts.body !== undefined) init.body = JSON.stringify(opts.body);
@@ -92,6 +104,8 @@
       return res.text().then(function (raw) {
         var data = null;
         try { data = raw ? JSON.parse(raw) : null; } catch (e) { data = null; }
+        if (data && data.pricing) applyPricing(data.pricing);
+        if (data && data.data && data.data.pricing) applyPricing(data.data.pricing);
         if (!res.ok) {
           var err = new Error((data && (data.error || data.message)) || "تعذر إكمال الطلب، جرّب تاني.");
           err.status = res.status;
@@ -112,11 +126,12 @@
     if (!force) {
       try {
         var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
-        if (cached && cached.at && Date.now() - cached.at < 10 * 60 * 1000) return Promise.resolve(cached.data);
+        if (cached && cached.at && Date.now() - cached.at < 10 * 60 * 1000) { applyCurrencyInfo(cached.data); return Promise.resolve(cached.data); }
       } catch (e) {}
     }
     return api("/config", { auth: false }).then(function (res) {
       var data = res && res.data ? res.data : {};
+      applyCurrencyInfo(data);
       try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data: data })); } catch (e) {}
       return data;
     });
@@ -159,11 +174,48 @@
       return res || true;
     });
   }
-  function money(v) {
+  /* ---------- العملات ---------- */
+  function currency() { try { return localStorage.getItem(CUR_KEY) || ""; } catch (e) { return ""; } }
+  function setCurrency(code) {
+    try { code ? localStorage.setItem(CUR_KEY, code) : localStorage.removeItem(CUR_KEY); } catch (e) {}
+    if (code) CUR_STATE.currency = code;
+  }
+  function currencyCode() { return currency() || CUR_STATE.currency || CUR_DEFAULT; }
+  function currencySymbol(code) { var c = code || currencyCode(); return CUR_SYMBOLS[c] || c; }
+  function currencyName(code) { var c = code || currencyCode(); return CUR_NAMES[c] || currencySymbol(c); }
+  function currencyDecimals(code) {
+    var c = code || currencyCode();
+    if (CUR_STATE.currency === c && CUR_STATE.decimals != null) return Number(CUR_STATE.decimals);
+    var list = CUR_STATE.rates || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].code === c && list[i].decimals != null) return Number(list[i].decimals);
+    }
+    return CUR_FALLBACK_DECIMALS[c] != null ? CUR_FALLBACK_DECIMALS[c] : 2;
+  }
+  function applyPricing(p) {
+    if (!p || !p.currency) return;
+    CUR_STATE.currency = p.currency;
+    CUR_STATE.decimals = p.decimals != null ? Number(p.decimals) : currencyDecimals(p.currency);
+  }
+  function applyCurrencyInfo(info) {
+    if (!info) return;
+    if (info.rates && info.rates.length) CUR_STATE.rates = info.rates;
+    if (info.defaultCurrency && !CUR_STATE.currency) CUR_STATE.currency = info.defaultCurrency;
+    if (info.currency && !CUR_STATE.currency) CUR_STATE.currency = info.currency;
+    if (info.currencyDecimals != null && info.currency) CUR_STATE.decimals = Number(info.currencyDecimals);
+  }
+
+  /* المبالغ بترجع من السيرفر متحوّلة بالفعل ومعاها كتلة pricing.
+     بنقسم على ١٠^decimals (مش على ١٠٠ ثابتة) وبعدها رمز العملة. */
+  function money(v, pricing) {
     var n = Number(v);
     if (!isFinite(n)) return "—";
-    var egp = n / 100; /* الـAPI بيخزّن بالقروش (minor units) */
-    return new Intl.NumberFormat("ar-EG-u-nu-latn", { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(egp) + " ج.م";
+    var p = pricing && pricing.currency ? pricing : CUR_STATE;
+    var code = p.currency || currencyCode();
+    var dec = p.decimals != null ? Number(p.decimals) : currencyDecimals(code);
+    var value = n / Math.pow(10, dec);
+    var txt = new Intl.NumberFormat("ar-EG-u-nu-latn", { minimumFractionDigits: 0, maximumFractionDigits: dec }).format(value);
+    return txt + " " + currencySymbol(code);
   }
   function date(v, withTime) {
     if (!v) return "—";
@@ -211,6 +263,20 @@
   }
 
   /* ---------- chrome ---------- */
+  function currencyOptions(selected) {
+    var list = (CUR_STATE.rates && CUR_STATE.rates.length)
+      ? CUR_STATE.rates
+      : [{ code: "OMR" }, { code: "EGP" }, { code: "SAR" }, { code: "AED" }, { code: "USD" }, { code: "EUR" }];
+    return list.map(function (r) {
+      var code = r && r.code ? r.code : String(r);
+      return '<option value="' + esc(code) + '"' + (code === selected ? " selected" : "") + ">" + esc(code) + " · " + esc(currencySymbol(code)) + "</option>";
+    }).join("");
+  }
+  function currencySwitch() {
+    var cur = currencyCode();
+    return '<label class="cur-switch" title="عملة العرض"><span class="cur-label">العملة</span>' +
+      '<select id="currencySwitch" aria-label="اختر عملة العرض">' + currencyOptions(cur) + "</select></label>";
+  }
   function headHTML(active) {
     var u = user();
     var link = function (href, label, key) {
@@ -229,6 +295,7 @@
       link("panel.html", "حسابي", "account") +
       "</nav>" +
       '<div class="head-actions">' +
+      currencySwitch() +
       '<a class="btn btn-primary btn-sm" href="request.html">اطلب خدمة</a>' +
       account +
       '<button class="burger" id="burger" aria-label="القائمة">' + icon("menu") + "</button>" +
@@ -254,7 +321,7 @@
       '<li><a href="index.html#faq">أسئلة متكررة</a></li>' +
       "</ul></div>" +
       "</div>" +
-      '<div class="foot-note"><span>© ' + new Date().getFullYear() + " خدماتي. كل الحقوق محفوظة.</span><span>الأسعار بالجنيه المصري</span></div>" +
+      '<div class="foot-note"><span>© ' + new Date().getFullYear() + " خدماتي. كل الحقوق محفوظة.</span><span>الأسعار ب" + esc(currencyName()) + " — يمكنك تغيير العملة من أعلى الصفحة</span></div>" +
       "</div></footer>";
   }
   function mountChrome(active) {
@@ -266,6 +333,23 @@
     if (burger) burger.addEventListener("click", function () {
       document.getElementById("siteNav").classList.toggle("open");
     });
+    var sw = document.getElementById("currencySwitch");
+    if (sw) {
+      sw.addEventListener("change", function () {
+        setCurrency(sw.value);
+        location.reload();
+      });
+      if (!CUR_STATE.rates || !CUR_STATE.rates.length) {
+        api("/currencies", { auth: false }).then(function (res) {
+          var d = (res && res.data) || {};
+          applyCurrencyInfo(d);
+          var sel = document.getElementById("currencySwitch");
+          if (!sel) return;
+          sel.innerHTML = currencyOptions(currencyCode());
+          sel.value = currencyCode();
+        }).catch(function () {});
+      }
+    }
   }
 
   function toast(msg) {
@@ -298,6 +382,9 @@
     hasSession: hasSession, setSession: setSession,
     user: user, setUser: setUser, logout: logout,
     money: money, date: date, esc: esc, initials: initials, qs: qs, icon: icon, catIcon: catIcon, art: art,
+    currency: currency, setCurrency: setCurrency, currencyCode: currencyCode,
+    currencySymbol: currencySymbol, currencyName: currencyName, currencyDecimals: currencyDecimals,
+    applyPricing: applyPricing,
     statusBadge: statusBadge, REQ_STATUS: REQ_STATUS, BOOK_STATUS: BOOK_STATUS,
     mountChrome: mountChrome, toast: toast, skeleton: skeleton, emptyState: emptyState
   };

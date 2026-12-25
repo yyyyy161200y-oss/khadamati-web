@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#169e9a">
-<meta name="description" content="املأ تفاصيل طلبك في دقيقة: نوع الخدمة، المحافظة والمنطقة، الموعد والميزانية — لعُمان. طلبك بيوصل لمقدمي خدمة بعد التحقق من بياناتهم، وتستلم عروض تقارنها وتختار منها.">
+<meta name="description" content="املأ تفاصيل طلبك في دقيقة: نوع الخدمة والمحافظة والمنطقة والموعد. طلبك بيوصل لمقدمي خدمة بعد التحقق من بياناتهم، وتستلم عروض تقارنها وتختار منها.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://getkhadamati.com/request.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="خدماتي">
 <meta property="og:locale" content="ar_OM">
 <meta property="og:title" content="اطلب خدمة منزلية | خدماتي">
-<meta property="og:description" content="املأ تفاصيل طلبك في دقيقة: نوع الخدمة، المحافظة والمنطقة، الموعد والميزانية. طلبك بيوصل لمقدمي خدمة بعد التحقق من بياناتهم، وتستلم عروض تقارنها وتختار منها.">
+<meta property="og:description" content="املأ تفاصيل طلبك في دقيقة: نوع الخدمة والمحافظة والمنطقة والموعد. طلبك بيوصل لمقدمي خدمة بعد التحقق من بياناتهم، وتستلم عروض تقارنها وتختار منها.">
 <meta property="og:url" content="https://getkhadamati.com/request.html">
 <meta property="og:image" content="https://getkhadamati.com/og-1200x630.jpg">
 <meta property="og:image:width" content="1200">
@@ -41,7 +41,7 @@
   <div class="wrap">
     <div class="breadcrumb"><a href="index.html">الرئيسية</a> <span>›</span> <span>طلب خدمة</span></div>
     <h1 style="font-size:clamp(24px,3.2vw,34px)">اطلب خدمتك</h1>
-    <p class="muted" style="margin-top:6px;max-width:62ch">اوصف اللي محتاجه بالتفصيل، وحدد الميزانية اللي في بالك. أول ما تبعت الطلب بيوصل لمقدمي خدمة بعد التحقق من بياناتهم في قسمك.</p>
+    <p class="muted" style="margin-top:6px;max-width:62ch">صِف ما تحتاجه بالتفصيل وحدّد الموعد المناسب. عند إرسال الطلب يصل إلى مقدمي الخدمة الذين تم التحقق من بياناتهم في القسم نفسه.</p>
   </div>
 </section>
 
@@ -55,7 +55,7 @@
         <h3 style="margin-bottom:10px">قبل ما تبعت</h3>
         <ul style="margin:0;padding-inline-start:18px;color:var(--ink-500);font-size:13.5px;line-height:2">
           <li>اكتب تفاصيل واضحة تساعد مقدم الخدمة يسعّر بدقة.</li>
-          <li>الميزانية تقديرية، وبتقدر تتفق على السعر النهائي من العروض.</li>
+          <li>تستطيع الاتفاق على السعر النهائي من خلال العروض التي تصلك.</li>
           <li>مش بتدفع أي حاجة وقت إرسال الطلب.</li>
           <li>بتتابع العروض وحالة الطلب من حسابك.</li>
         </ul>
@@ -121,7 +121,7 @@
     if (!document.getElementById("reqForm")) return;
     var d = { title: v("title"), description: v("description"), category: v("category"), service: v("service"),
               location: v("location"), area: v("area"), address: v("address"), date: v("preferredDate"),
-              time: v("preferredTime"), bmin: v("budgetMin"), bmax: v("budgetMax") };
+              time: v("preferredTime") };
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch(e){}
   }
   function v(id){ var el = document.getElementById(id); return el ? el.value : ""; }
@@ -178,11 +178,6 @@
             '<select id="preferredTime"><option value="09:00">9 الصبح</option><option value="12:00">12 الضهر</option><option value="15:00">3 العصر</option><option value="18:00">6 المغرب</option></select></div>' +
         "</div>" +
         '<div class="grid-2">' +
-          '<div class="field"><label class="field-label" for="budgetMin">الميزانية من (' + K.esc(K.currencySymbol()) + ')</label>' +
-            '<input type="number" id="budgetMin" min="1" step="1" inputmode="numeric" placeholder="300" required></div>' +
-          '<div class="field"><label class="field-label" for="budgetMax">إلى (' + K.esc(K.currencySymbol()) + ')</label>' +
-            '<input type="number" id="budgetMax" min="1" step="1" inputmode="numeric" placeholder="600" required>' +
-            '<span class="field-error" id="budgetErr"></span></div>' +
         "</div>" +
         '<button class="btn btn-primary btn-lg btn-block" type="submit" id="submitBtn">ابعت الطلب</button>' +
         '<p class="tiny muted center" style="margin-top:12px">بإرسالك الطلب بتوافق على مشاركة تفاصيله مع مقدمي خدمة بعد التحقق من بياناتهم في قسمه.</p>' +
@@ -226,11 +221,17 @@
     if (draft && (draft.title || draft.description)) {
       if (draft.category) { catSel.value = draft.category; fillServices(); }
       if (draft.service) { svcSel.value = draft.service; }
-      [["title", "title"], ["description", "description"], ["location", "location"], ["area", "area"],
-       ["address", "address"], ["budgetMin", "bmin"], ["budgetMax", "bmax"]].forEach(function(pair){
+      [["title", "title"], ["description", "description"], ["area", "area"],
+       ["address", "address"]].forEach(function(pair){
         var el = document.getElementById(pair[0]);
         if (el && draft[pair[1]]) el.value = draft[pair[1]];
       });
+      /* المحافظة من المسودة تُطبَّق فقط لو لسه موجودة في قائمة المحافظات */
+      if (draft.location) {
+        var locEl = document.getElementById("location");
+        var locOk = locEl && Array.prototype.some.call(locEl.options, function (o) { return o.value === draft.location; });
+        if (locOk) locEl.value = draft.location;
+      }
       if (draft.date) document.getElementById("preferredDate").value = draft.date;
       if (draft.time) document.getElementById("preferredTime").value = draft.time;
       var resumed = false;
@@ -242,11 +243,36 @@
       if (note) note.innerHTML = (resumed ? '<div class="form-ok">استعدنا مسودة طلبك اللي كتبتها قبل الدخول — راجعها وابعت.</div>' : "") + (isGuest ? guestBanner() : "");
     }
 
+    /* تحديد المحافظة تلقائيًا من موقع المتصفح — الافتراضي مسقط، والتغيير اليدوي يمنع التغيير التلقائي */
+    var GOV_CENTERS = [["مسقط", 23.588, 58.383], ["ظفار", 17.015, 54.092], ["مسندم", 26.192, 56.249], ["البريمي", 24.250, 55.783], ["الداخلية", 22.933, 57.533], ["شمال الباطنة", 24.342, 56.709], ["جنوب الباطنة", 23.391, 57.424], ["شمال الشرقية", 22.691, 58.533], ["جنوب الشرقية", 22.567, 59.529], ["الظاهرة", 23.226, 56.516], ["الوسطى", 19.950, 56.283]];
+    function nearestGov(lat, lon) {
+      var best = null, bestD = Infinity;
+      GOV_CENTERS.forEach(function (g) {
+        var d = Math.pow(g[1] - lat, 2) + Math.pow((g[2] - lon) * Math.cos(lat * Math.PI / 180), 2);
+        if (d < bestD) { bestD = d; best = g[0]; }
+      });
+      return best;
+    }
+    function manualGov() { try { return localStorage.getItem("khadamati_gov_manual") === "1"; } catch (e) { return false; } }
+    /* مفيش اختيار صالح => الافتراضي مسقط */
+    if (govSel && !govSel.value && govSel.options.length) govSel.value = govSel.options[0].value;
+    var govSel = document.getElementById("location");
+    if (govSel) govSel.addEventListener("change", function () { try { localStorage.setItem("khadamati_gov_manual", "1"); } catch (e) {} });
+    if (govSel && !manualGov() && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        if (manualGov()) return;
+        var name = nearestGov(pos.coords.latitude, pos.coords.longitude);
+        if (!name) return;
+        var has = Array.prototype.some.call(govSel.options, function (o) { return o.value === name; });
+        if (has) govSel.value = name;
+      }, function () {}, { timeout: 8000, maximumAge: 600000 });
+    }
+
     function clearErrors(){
-      ["titleErr","descErr","areaErr","addressErr","dateErr","budgetErr"].forEach(function(id){
+      ["titleErr","descErr","areaErr","addressErr","dateErr"].forEach(function(id){
         var el = document.getElementById(id); if (el) el.textContent = "";
       });
-      ["title","description","area","address","preferredDate","budgetMin","budgetMax"].forEach(function(id){
+      ["title","description","area","address","preferredDate"].forEach(function(id){
         var el = document.getElementById(id); if (el) el.setAttribute("aria-invalid", "false");
       });
     }
@@ -274,8 +300,6 @@
       var address = document.getElementById("address").value.trim();
       var dateVal = document.getElementById("preferredDate").value;
       var timeVal = document.getElementById("preferredTime").value;
-      var bmin = Number(document.getElementById("budgetMin").value);
-      var bmax = Number(document.getElementById("budgetMax").value);
 
       clearErrors();
       var firstBad = null;
@@ -293,8 +317,6 @@
       if (!address) bad("addressErr", "address", "اكتب العنوان بالتفصيل.");
       if (!dateVal) bad("dateErr", "preferredDate", "اختار التاريخ المفضل.");
       else if (new Date(dateVal + "T00:00:00").getTime() < new Date(new Date().toDateString()).getTime()) bad("dateErr", "preferredDate", "اختار تاريخ من النهاردة أو بعد كده.");
-      if (!isFinite(bmin) || !isFinite(bmax) || bmin <= 0 || bmax <= 0) bad("budgetErr", "budgetMin", "اكتب ميزانية صحيحة ب" + K.currencyName() + ".");
-      else if (bmax < bmin) bad("budgetErr", "budgetMax", "أقصى ميزانية لازم تكون أكبر من أو تساوي أقل ميزانية.");
       if (firstBad) {
         msg.innerHTML = '<div class="form-error">راجع الحقول المعلّمة بالأحمر قبل ما تبعت.</div>';
         firstBad.focus();
@@ -313,8 +335,8 @@
         area: areaVal,
         address: address,
         preferredDate: when.toISOString(),
-        budgetMin: K.toBaseMinor(bmin),
-        budgetMax: K.toBaseMinor(bmax)
+        budgetMin: 0,
+        budgetMax: 0,
       };
 
       saveDraft();

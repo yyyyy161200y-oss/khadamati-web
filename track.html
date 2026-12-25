@@ -92,7 +92,7 @@
           return '<a class="row-card" href="track.html?id=' + r.id + '">' +
             '<span class="avatar" style="width:46px;height:46px;border-radius:14px">' + K.icon("doc") + "</span>" +
             '<div class="main"><h3>' + K.esc(r.title) + '</h3><div class="sub"><span>#' + r.id + '</span><span>' + K.esc(r.location || "") + (r.area ? " — " + K.esc(r.area) : "") + '</span><span>' + K.date(r.createdAt) + "</span></div></div>" +
-            '<div class="end">' + K.statusBadge(K.REQ_STATUS, r.status) + '<span class="tiny muted">' + K.money(r.budgetMin) + " — " + K.money(r.budgetMax) + "</span></div></a>";
+            '<div class="end">' + K.statusBadge(K.REQ_STATUS, r.status) + '<span class="tiny muted">' + K.budgetText(r.budgetMin, r.budgetMax) + "</span></div></a>";
         }).join("") + "</div>";
     }).catch(function(err){
       if (err.status === 401) return location.href = "login.html?next=" + encodeURIComponent(location.pathname);
@@ -172,7 +172,7 @@
           "<dt>المحافظة</dt><dd>" + K.esc(r.location || "—") + "</dd>" +
           "<dt>المنطقة</dt><dd>" + K.esc(r.area || "—") + "</dd>" +
           "<dt>العنوان</dt><dd>" + K.esc(r.address || "—") + "</dd>" +
-          "<dt>الميزانية</dt><dd>" + K.money(r.budgetMin) + " — " + K.money(r.budgetMax) + "</dd>" +
+          "<dt>الميزانية</dt><dd>" + K.budgetText(r.budgetMin, r.budgetMax) + "</dd>" +
         "</dl>" +
         '<div class="divider"></div>' +
         '<h4 style="font-size:14px;margin-bottom:6px">وصف الطلب</h4>' +

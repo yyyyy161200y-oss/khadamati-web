@@ -241,6 +241,13 @@
     var txt = new Intl.NumberFormat("ar-EG-u-nu-latn", { minimumFractionDigits: 0, maximumFractionDigits: dec }).format(value);
     return txt + " " + currencySymbol(code);
   }
+  /* ميزانية اختيارية: لو مفيش ميزانية محددة بنكتب ده بدل أصفار */
+  function budgetText(min, max) {
+    var a = Number(min) || 0, b = Number(max) || 0;
+    if (!a && !b) return "بدون ميزانية محددة";
+    if (a && b && a !== b) return money(a) + " — " + money(b);
+    return money(b || a);
+  }
   function date(v, withTime) {
     if (!v) return "—";
     var d = new Date(v);
@@ -406,7 +413,7 @@
     API: API, api: api, config: config, me: me, token: token, setToken: setToken,
     hasSession: hasSession, setSession: setSession,
     user: user, setUser: setUser, logout: logout,
-    money: money, date: date, esc: esc, initials: initials, qs: qs, icon: icon, catIcon: catIcon, art: art,
+    money: money, budgetText: budgetText, date: date, esc: esc, initials: initials, qs: qs, icon: icon, catIcon: catIcon, art: art,
     currency: currency, setCurrency: setCurrency, currencyCode: currencyCode,
     currencySymbol: currencySymbol, currencyName: currencyName, currencyDecimals: currencyDecimals, toBaseMinor: toBaseMinor,
     applyPricing: applyPricing,

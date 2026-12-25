@@ -335,7 +335,7 @@
       '<span class="ico">' + K.art(r.categoryId) + "</span>" +
       '<div class="main"><b>' + K.esc(r.title) + "</b>" +
       '<div class="sub"><span>#' + r.id + "</span><span>" + K.esc(r.location || "") + (r.area ? " — " + K.esc(r.area) : "") + "</span><span>" + K.date(r.createdAt) + "</span></div></div>" +
-      '<div class="end">' + K.statusBadge(K.REQ_STATUS, r.status) + '<span class="tiny muted">' + money(r.budgetMin) + " — " + money(r.budgetMax) + "</span></div></a>";
+      '<div class="end">' + K.statusBadge(K.REQ_STATUS, r.status) + '<span class="tiny muted">' + K.budgetText(r.budgetMin, r.budgetMax) + "</span></div></a>";
   }
 
   function emptyInline(title, text, href, cta) {
@@ -415,7 +415,7 @@
           '<p class="small muted" style="margin-top:6px">' + K.esc(catName(r.categoryId)) + " • " + K.esc(r.location || "") + (r.area ? " — " + K.esc(r.area) : "") + "</p></div>" +
         "</div>" +
         '<div class="divider"></div>' +
-        '<dl class="kv"><dt>الميزانية</dt><dd>' + money(r.budgetMin) + " — " + money(r.budgetMax) + "</dd>" +
+        '<dl class="kv"><dt>الميزانية</dt><dd>' + K.budgetText(r.budgetMin, r.budgetMax) + "</dd>" +
         "<dt>الموعد المفضل</dt><dd>" + K.date(r.preferredDate, true) + "</dd>" +
         "<dt>العنوان</dt><dd>" + K.esc(r.address || "—") + "</dd>" +
         "<dt>تاريخ الطلب</dt><dd>" + K.date(r.createdAt, true) + "</dd></dl>" +

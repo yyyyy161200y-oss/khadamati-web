@@ -121,7 +121,7 @@
         return '<a class="row-card" href="track.html?id=' + r.id + '">' +
           '<span class="avatar" style="width:46px;height:46px;border-radius:14px">' + K.icon("doc") + "</span>" +
           '<div class="main"><h3>' + K.esc(r.title) + '</h3><div class="sub"><span>#' + r.id + '</span><span>' + K.esc(r.location || "") + (r.area ? " — " + K.esc(r.area) : "") + '</span><span>' + K.date(r.createdAt) + "</span></div></div>" +
-          '<div class="end">' + K.statusBadge(K.REQ_STATUS, r.status) + '<span class="tiny muted">' + K.money(r.budgetMin) + " — " + K.money(r.budgetMax) + "</span></div></a>";
+          '<div class="end">' + K.statusBadge(K.REQ_STATUS, r.status) + '<span class="tiny muted">' + K.budgetText(r.budgetMin, r.budgetMax) + "</span></div></a>";
       }).join("") + "</div>";
     }).catch(function(err){
       if (err.status === 401) return location.href = "login.html?next=account.html";

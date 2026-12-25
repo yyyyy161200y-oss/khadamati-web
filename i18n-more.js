@@ -206,7 +206,11 @@
     "استلم طلبات الخدمة في محافظتك وقدّم عرضك": "Receive service requests in your governorate and submit your offer",
     "ملف شركة موثّق بالسجل التجاري والرقم الضريبي": "A company file verified with the commercial register and tax number",
     "محادثة مع العميل وحالة الحجز في مكان واحد": "Chat with the customer and the booking status in one place",
-    "باستخدامك خدماتي، بتوافق على": "By using Khadamati you agree to the"
+    "باستخدامك خدماتي، بتوافق على": "By using Khadamati you agree to the",
+    "أوافق على": "I agree to the",
+    "وسياسة الخصوصية.": "and the Privacy policy.",
+    "عندك شركة أو مؤسسة؟": "Have a company or business?",
+    "سجّل شركتك في خدماتي": "Register your company on Khadamati"
   };
 
   Object.keys(MORE).forEach(function (k) { I.DICT[k] = MORE[k]; });

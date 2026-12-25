@@ -85,9 +85,9 @@
     var u = user();
     return (u && (u.accountType || u.type)) || "customer";
   }
+  /* القيم المؤكدة من الـAPI: customer | company | worker (config.allowedAccountTypes) */
   function isProviderAccount() {
-    var t = accountType();
-    return t === "company" || t === "worker" || t === "provider";
+    return accountType() !== "customer";
   }
   /* صفحات الزبون (طلب/تتبع/حساب) مش متاحة لحسابات الشركات ومقدمي الخدمة */
   function guardCustomerPage() {

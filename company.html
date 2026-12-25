@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#169e9a">
+<meta name="description" content="سجّل شركتك في خدماتي: بيانات الشركة والسجل التجاري، ومراجعة من الفريق قبل استلام الطلبات.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://getkhadamati.com/company.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="خدماتي">
+<meta property="og:locale" content="ar_OM">
+<meta property="og:title" content="تسجيل شركة | خدماتي">
+<meta property="og:description" content="سجّل شركتك في خدماتي واستلم طلبات الخدمة في محافظتك بعد المراجعة.">
+<meta property="og:url" content="https://getkhadamati.com/company.html">
+<meta property="og:image" content="https://getkhadamati.com/og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="خدماتي — خدمات منزلية موثوقة في عُمان">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تسجيل شركة | خدماتي">
+<meta name="twitter:description" content="سجّل شركتك في خدماتي واستلم طلبات الخدمة في محافظتك بعد المراجعة.">
+<meta name="twitter:image" content="https://getkhadamati.com/og-1200x630.jpg">
+<link rel="preload" href="fonts-Almarai-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts-IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<title>تسجيل شركة | خدماتي</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* الصفحة طويلة: نخلي لوحة الجانب ثابتة وهي بتتمرر */
+  .auth-side{position:sticky;top:70px;height:calc(100vh - 70px);align-self:start}
+  @media (max-width:900px){.auth-side{position:static;height:auto}}
+  #categories{min-height:150px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div id="siteHeader"></div>
+
+<main id="main" class="auth-wrap">
+  <div class="auth-main">
+    <div class="auth-box">
+      <div class="auth-head">
+        <h1>سجّل شركتك</h1>
+        <p class="muted">بعد التحقق من بياناتك والسجل التجاري، تقدر تستلم طلبات الخدمة في محافظتك وتقدّم عروضك.</p>
+      </div>
+
+      <ol class="auth-steps" id="steps">
+        <li class="on" data-step="1"><span>1</span>بريد الشركة</li>
+        <li data-step="2"><span>2</span>كود التحقق</li>
+        <li data-step="3"><span>3</span>بيانات الشركة</li>
+        <li data-step="4"><span>4</span>المراجعة</li>
+      </ol>
+
+      <div id="msg" aria-live="polite"></div>
+
+      <!-- ١ بريد الشركة -->
+      <form id="emailForm" novalidate>
+        <div class="field">
+          <label class="field-label" for="email">البريد الإلكتروني للشركة</label>
+          <input type="email" id="email" placeholder="company@example.com" autocomplete="email" inputmode="email" dir="ltr" style="text-align:left">
+          <span class="field-error" id="emailErr"></span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="name">اسم الشركة التجاري</label>
+          <input type="text" id="name" placeholder="مثال: شركة النور للصيانة" autocomplete="organization">
+          <span class="field-error" id="nameErr"></span>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit" id="sendBtn">ابعتلي كود التحقق</button>
+        <p class="tiny muted" style="margin-top:12px">عندك حساب عميل بالفعل؟ <a href="login.html">ادخل من هنا</a>.</p>
+      </form>
+
+      <!-- ٢ الكود -->
+      <form id="codeForm" class="hide" novalidate>
+        <p class="small muted" style="margin-bottom:14px">بعتناه على <b id="sentTo" dir="ltr" style="display:inline-block"></b></p>
+        <div class="field">
+          <label class="field-label" for="code">اكتب الكود المكوّن من ٦ أرقام</label>
+          <input type="text" id="code" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" dir="ltr" style="letter-spacing:8px;text-align:center;font-size:22px;font-weight:600">
+          <span class="field-error" id="codeErr"></span>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit" id="verifyBtn">تأكيد الكود</button>
+        <div class="auth-row">
+          <button class="link-btn" type="button" id="resendBtn" disabled>إعادة إرسال الكود</button>
+          <button class="link-btn" type="button" id="changeBtn">تغيير البريد</button>
+        </div>
+      </form>
+
+      <!-- ٣ بيانات الشركة -->
+      <form id="coForm" class="hide" novalidate>
+        <div class="field">
+          <label class="field-label" for="legalName">الاسم القانوني للشركة <span class="field-hint" style="display:inline">(مطلوب)</span></label>
+          <input type="text" id="legalName" placeholder="كما هو في السجل التجاري">
+          <span class="field-error" id="legalNameErr"></span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="activity">النشاط <span class="field-hint" style="display:inline">(مطلوب)</span></label>
+          <input type="text" id="activity" placeholder="مثال: صيانة وتكييف">
+          <span class="field-error" id="activityErr"></span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="taxNumber">الرقم الضريبي <span class="field-hint" style="display:inline">(١٠ أرقام)</span></label>
+          <input type="text" id="taxNumber" inputmode="numeric" maxlength="10" dir="ltr" style="text-align:left" placeholder="1234567890">
+          <span class="field-error" id="taxNumberErr"></span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="registrationNumber">رقم السجل التجاري <span class="field-hint" style="display:inline">(اختياري)</span></label>
+          <input type="text" id="registrationNumber" dir="ltr" style="text-align:left" placeholder="1234567">
+        </div>
+        <div class="field">
+          <label class="field-label" for="governorate">المحافظة <span class="field-hint" style="display:inline">(مطلوب)</span></label>
+          <select id="governorate"><option value="">جارٍ التحميل…</option></select>
+          <span class="field-error" id="governorateErr"></span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="address">العنوان <span class="field-hint" style="display:inline">(مطلوب)</span></label>
+          <input type="text" id="address" placeholder="الولاية، الشارع، رقم المبنى">
+          <span class="field-error" id="addressErr"></span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="contactPhone">هاتف التواصل <span class="field-hint" style="display:inline">(مطلوب)</span></label>
+          <input type="tel" id="contactPhone" dir="ltr" style="text-align:left" placeholder="+968 9xxx xxxx">
+          <span class="field-error" id="contactPhoneErr"></span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="categories">التصنيفات <span class="field-hint" style="display:inline">(اختر واحدًا على الأقل)</span></label>
+          <select id="categories" multiple size="6"></select>
+          <span class="field-error" id="categoriesErr"></span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="doc">السجل التجاري <span class="field-hint" style="display:inline">(PDF أو صورة، حتى ٥ ميجا)</span></label>
+          <input type="file" id="doc" accept="application/pdf,image/jpeg,image/png">
+          <span class="field-error" id="docErr"></span>
+          <span class="tiny muted" id="docState"></span>
+        </div>
+
+        <label class="check-row" style="display:flex;gap:10px;align-items:flex-start;margin:14px 0">
+          <input type="checkbox" id="terms">
+          <span class="small">أوافق على <a href="terms.html" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>، وأقرّ بعمولة المنصة <b id="commissionTxt">٥٪</b> على قيمة كل خدمة منفّذة، وببند فضّ النزاعات المعتمد.</span>
+        </label>
+        <span class="field-error" id="termsErr"></span>
+
+        <button class="btn btn-primary btn-lg btn-block" type="submit" id="submitBtn">إرسال بيانات الشركة للمراجعة</button>
+        <p class="tiny muted" style="margin-top:12px">المراجعة بتاخد عادة يوم عمل واحد. هنبلغك على بريدك أول ما تخلص.</p>
+      </form>
+
+      <!-- ٤ المراجعة -->
+      <div id="doneBox" class="hide">
+        <div class="form-ok">تم استلام بيانات شركتك.</div>
+        <p class="small muted" style="margin-top:10px">حالة الطلب الآن: <b>قيد المراجعة</b>. بنراجع السجل التجاري والرقم الضريبي، وهنبلغك على بريدك أول ما يتم التحقق. بعدها تقدر تشوف الطلبات المفتوحة في محافظتك وتقدّم عروضك.</p>
+        <a class="btn btn-ghost btn-block" href="index.html" style="margin-top:14px">رجوع للرئيسية</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-side">
+    <span class="eyebrow" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#fff">خدماتي للأعمال</span>
+    <h2>طلبات جاهزة من عملاء في محافظتك</h2>
+    <div class="auth-arts" id="authArts"></div>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>استلم طلبات الخدمة في محافظتك وقدّم عرضك</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>ملف شركة موثّق بالسجل التجاري والرقم الضريبي</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>محادثة مع العميل وحالة الحجز في مكان واحد</span></li>
+    </ul>
+  </div>
+</main>
+
+<script src="art.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var K = window.KH;
+  K.mountChrome("company");
+  var authArts = document.getElementById("authArts");
+  if (authArts) authArts.innerHTML = ["ac","plumbing","electric","cleaning","carpentry","paint"].map(function (id) {
+    return '<span class="auth-art">' + K.art(id) + "</span>";
+  }).join("");
+
+  var challengeId = null, lastEmail = "", lastCoName = "", token = null, docId = null, cfg = null;
+  var emailForm = document.getElementById("emailForm");
+  var codeForm = document.getElementById("codeForm");
+  var coForm = document.getElementById("coForm");
+  var doneBox = document.getElementById("doneBox");
+
+  function show(t, kind) {
+    var m = document.getElementById("msg");
+    m.className = kind === "ok" ? "form-ok" : "form-err";
+    m.textContent = t;
+  }
+  function clearMsg() { document.getElementById("msg").textContent = ""; document.getElementById("msg").className = ""; }
+  function fieldError(id, t) { var el = document.getElementById(id); if (el) el.textContent = t || ""; }
+  function clearErrors() { ["emailErr","nameErr","codeErr","legalNameErr","activityErr","taxNumberErr","governorateErr","addressErr","contactPhoneErr","categoriesErr","docErr","termsErr"].forEach(function (i) { fieldError(i, ""); }); }
+  function step(n) {
+    var lis = document.querySelectorAll("#steps li");
+    for (var i = 0; i < lis.length; i++) {
+      var s = +lis[i].getAttribute("data-step");
+      lis[i].className = s < n ? "done" : (s === n ? "on" : "");
+    }
+  }
+
+  /* config: المحافظات والتصنيفات والعمولة */
+  K.config().then(function (c) {
+    cfg = c || {};
+    var gov = document.getElementById("governorate");
+    var locs = cfg.locations || [];
+    gov.innerHTML = '<option value="">اختر المحافظة</option>' + locs.map(function (l) {
+      return '<option value="' + K.esc(l) + '">' + K.esc(l) + "</option>";
+    }).join("");
+    var cats = document.getElementById("categories");
+    cats.innerHTML = (cfg.categories || []).filter(function (c2) { return c2.active !== false; }).map(function (c2) {
+      return '<option value="' + K.esc(c2.id) + '">' + K.esc(c2.name) + "</option>";
+    }).join("");
+    if (typeof cfg.commissionBps === "number") {
+      document.getElementById("commissionTxt").textContent = (cfg.commissionBps / 100).toLocaleString("ar-OM", { maximumFractionDigits: 2 }) + "٪";
+    }
+  }).catch(function () {});
+
+  /* ١ — البريد */
+  emailForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    clearMsg(); clearErrors();
+    var email = document.getElementById("email").value.trim();
+    var name = document.getElementById("name").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fieldError("emailErr", "اكتب بريدًا إلكترونيًا صحيحًا."); return; }
+    if (name.length < 3) { fieldError("nameErr", "اكتب اسم الشركة."); return; }
+    var btn = document.getElementById("sendBtn");
+    btn.classList.add("is-loading"); btn.textContent = "جارٍ الإرسال…";
+    K.api("/auth/otp/request", { auth: false, body: { channel: "email", email: email, accountType: "company", purpose: "registration", name: name } })
+      .then(function (res) {
+        var d = res.data || {};
+        challengeId = d.challengeId; lastEmail = email; lastCoName = name;
+        document.getElementById("sentTo").textContent = email;
+        emailForm.classList.add("hide"); codeForm.classList.remove("hide"); step(2);
+        document.getElementById("code").value = ""; document.getElementById("code").focus();
+        show("أرسلنا كودًا من ٦ أرقام على بريد الشركة. لو لم تجده، تحقق من مجلد الرسائل غير المرغوبة.", "ok");
+        startResend(d.resendAfter || 60);
+        btn.classList.remove("is-loading"); btn.textContent = "ابعتلي كود التحقق";
+      })
+      .catch(function (err) {
+        btn.classList.remove("is-loading"); btn.textContent = "ابعتلي كود التحقق";
+        show(err.message || "تعذّر إرسال الكود الآن. حاول مرة أخرى.");
+      });
+  });
+
+  var timer = null;
+  function startResend(sec) {
+    var b = document.getElementById("resendBtn"); var left = sec;
+    b.disabled = true; b.textContent = "إعادة الإرسال بعد " + left + " ثانية";
+    clearInterval(timer);
+    timer = setInterval(function () {
+      left -= 1;
+      if (left <= 0) { clearInterval(timer); b.disabled = false; b.textContent = "إعادة إرسال الكود"; }
+      else b.textContent = "إعادة الإرسال بعد " + left + " ثانية";
+    }, 1000);
+  }
+  document.getElementById("resendBtn").addEventListener("click", function () {
+    if (!lastEmail) return;
+    this.disabled = true;
+    K.api("/auth/otp/request", { auth: false, body: { channel: "email", email: lastEmail, accountType: "company", purpose: "registration", name: lastCoName } })
+      .then(function (res) { challengeId = (res.data || {}).challengeId; startResend((res.data || {}).resendAfter || 60); show("أرسلنا كودًا جديدًا على بريدك.", "ok"); })
+      .catch(function (err) { show(err.message || "تعذّر إرسال كود جديد."); });
+  });
+  document.getElementById("changeBtn").addEventListener("click", function () {
+    codeForm.classList.add("hide"); emailForm.classList.remove("hide"); step(1); clearMsg(); clearErrors();
+  });
+
+  /* ٢ — الكود */
+  codeForm.addEventListener("submit", function (e) {
+    e.preventDefault(); clearMsg(); fieldError("codeErr", "");
+    var code = document.getElementById("code").value.replace(/\D/g, "");
+    if (code.length !== 6) { fieldError("codeErr", "الكود ٦ أرقام."); return; }
+    var btn = document.getElementById("verifyBtn");
+    btn.classList.add("is-loading"); btn.textContent = "جارٍ التحقق…";
+    K.api("/auth/otp/verify", { auth: false, body: { challengeId: challengeId, code: code } })
+      .then(function (res) {
+        var d = res.data || {};
+        if (d.token) { K.setToken(d.token); token = d.token; }
+        K.setSession(true); K.setUser(d.user || null);
+        clearInterval(timer);
+        codeForm.classList.add("hide"); coForm.classList.remove("hide"); step(3);
+        btn.classList.remove("is-loading"); btn.textContent = "تأكيد الكود";
+      })
+      .catch(function (err) {
+        btn.classList.remove("is-loading"); btn.textContent = "تأكيد الكود";
+        fieldError("codeErr", err.message || "الكود غير صحيح.");
+      });
+  });
+
+  /* ٣ — رفع السجل التجاري */
+  document.getElementById("doc").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    var st = document.getElementById("docState");
+    docId = null;
+    if (!f) { st.textContent = ""; return; }
+    var ok = /^(application\/pdf|image\/jpeg|image\/png)$/.test(f.type);
+    if (!ok) { fieldError("docErr", "المسموح PDF أو JPG أو PNG فقط."); this.value = ""; return; }
+    if (f.size > 5 * 1024 * 1024) { fieldError("docErr", "حجم الملف أكبر من ٥ ميجا."); this.value = ""; return; }
+    fieldError("docErr", ""); st.textContent = "جارٍ الرفع…";
+    var reader = new FileReader();
+    reader.onload = function () {
+      var b64 = String(reader.result).split(",")[1] || "";
+      K.api("/providers/me/documents", { body: { kind: "commercial_register", filename: f.name, mimeType: f.type, dataBase64: b64 } })
+        .then(function (res) { docId = (res.data || {}).id; st.textContent = "تم رفع: " + f.name; })
+        .catch(function (err) { st.textContent = ""; fieldError("docErr", err.message || "تعذّر رفع الملف."); });
+    };
+    reader.readAsDataURL(f);
+  });
+
+  /* ٣ — إرسال بيانات الشركة */
+  coForm.addEventListener("submit", function (e) {
+    e.preventDefault(); clearMsg(); clearErrors();
+    var v = function (id) { return (document.getElementById(id).value || "").trim(); };
+    var legalName = v("legalName"), activity = v("activity"), taxNumber = v("taxNumber").replace(/\D/g, ""),
+        governorate = v("governorate"), address = v("address"), phone = v("contactPhone");
+    var cats = Array.prototype.slice.call(document.getElementById("categories").selectedOptions).map(function (o) { return o.value; });
+    var bad = false;
+    if (legalName.length < 3) { fieldError("legalNameErr", "اكتب الاسم القانوني كما في السجل التجاري."); bad = true; }
+    if (activity.length < 2) { fieldError("activityErr", "اكتب النشاط."); bad = true; }
+    if (taxNumber.length !== 10) { fieldError("taxNumberErr", "الرقم الضريبي ١٠ أرقام."); bad = true; }
+    if (!governorate) { fieldError("governorateErr", "اختر المحافظة."); bad = true; }
+    if (address.length < 6) { fieldError("addressErr", "اكتب العنوان بالتفصيل."); bad = true; }
+    if (!/^\+?\d{8,15}$/.test(phone.replace(/[\s-]/g, ""))) { fieldError("contactPhoneErr", "اكتب رقم هاتف صحيح."); bad = true; }
+    if (!cats.length) { fieldError("categoriesErr", "اختر تصنيفًا واحدًا على الأقل."); bad = true; }
+    if (!document.getElementById("terms").checked) { fieldError("termsErr", "لازم توافق على الشروط وسياسة الخصوصية."); bad = true; }
+    if (bad) return;
+
+    var body = {
+      name: lastCoName, legalName: legalName, tradeName: lastCoName, activity: activity,
+      registrationNumber: v("registrationNumber") || null, taxNumber: taxNumber,
+      address: address, governorate: governorate, contactPhone: phone, contactEmail: lastEmail,
+      categories: cats, areas: [governorate]
+    };
+    if (docId) body.documentFileIds = [docId];
+    var btn = document.getElementById("submitBtn");
+    btn.classList.add("is-loading"); btn.textContent = "جارٍ الإرسال…";
+    K.api("/providers/me", { body: body })
+      .then(function () {
+        coForm.classList.add("hide"); doneBox.classList.remove("hide"); step(4);
+        btn.classList.remove("is-loading"); btn.textContent = "إرسال بيانات الشركة للمراجعة";
+      })
+      .catch(function (err) {
+        btn.classList.remove("is-loading"); btn.textContent = "إرسال بيانات الشركة للمراجعة";
+        show(err.message || "تعذّر إرسال البيانات. راجع الحقول وحاول مرة أخرى.");
+      });
+  });
+})();
+</script>
+</body>
+</html>

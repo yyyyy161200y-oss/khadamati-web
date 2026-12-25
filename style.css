@@ -80,7 +80,7 @@ img{max-width:100%;display:block}
 .btn-ghost:hover{background:var(--sand-50);color:var(--ink-900)}
 .btn-dark{background:var(--teal-950);color:#fff}
 .btn-dark:hover{background:var(--teal-900);color:#fff}
-.btn-sm{padding:9px 14px;font-size:13.5px;border-radius:11px}
+.btn-sm{padding:9px 14px;font-size:13.5px;border-radius:11px;min-height:34px}
 .btn-lg{padding:15px 26px;font-size:16.5px;border-radius:16px}
 .btn-block{width:100%}
 .btn[disabled],.btn.is-loading{opacity:.6;pointer-events:none}
@@ -236,7 +236,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3
 .tl.done .pt svg{color:#fff}
 .tl.now .pt{border-color:var(--teal-500);box-shadow:0 0 0 4px var(--teal-50)}
 .tl.now .pt svg{color:var(--teal-600)}
-.tl h4{font-size:14.5px;margin-bottom:2px}
+.tl h4,.tl .tl-t{display:block;font-size:14.5px;font-weight:700;margin-bottom:2px}
 .tl p{font-size:12.5px;color:var(--ink-500)}
 
 /* offer card */
@@ -419,6 +419,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .tl{grid-template-columns:1fr;padding-bottom:0;text-align:right}
   .tl:before{display:none}
   .tl .pt{margin-bottom:8px}
-  .tl h4{font-size:14px}
+  .tl h4,.tl .tl-t{font-size:14px}
   .tl p{font-size:12.5px}
 }
+
+.foot a{display:inline-block;padding:4px 0}
+.foot li{margin:2px 0}

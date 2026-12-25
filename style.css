@@ -410,3 +410,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:3px solid var(--teal-300);outline-offset:2px}
 .searchbar input:focus-visible{outline:none}
+
+/* على التابلت: كارت الهيرو يوزّع المراحل أفقيًا بدل عمود ضيق على اليمين */
+@media (max-width:900px){
+  .hero-art{max-width:100%;margin-inline:0}
+  .hero-card{width:100%}
+  .timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .tl{grid-template-columns:1fr;padding-bottom:0;text-align:right}
+  .tl:before{display:none}
+  .tl .pt{margin-bottom:8px}
+  .tl h4{font-size:14px}
+  .tl p{font-size:12.5px}
+}

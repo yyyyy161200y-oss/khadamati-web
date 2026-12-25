@@ -9,9 +9,9 @@
   var CACHE_KEY = "khadamati_config_v1";
   var CUR_KEY = "khadamati_currency";
   var CUR_DEFAULT = "OMR";
-  var CUR_SYMBOLS = { EGP: "ج.م", OMR: "ر.ع", SAR: "ر.س", AED: "د.إ", USD: "$", EUR: "€" };
+  var CUR_SYMBOLS = { OMR: "ر.ع", SAR: "ر.س", AED: "د.إ", USD: "$", EUR: "€" };
   var CUR_NAMES = { EGP: "الريال العماني", OMR: "الريال العماني", SAR: "الريال السعودي", AED: "الدرهم الإماراتي", USD: "الدولار الأمريكي", EUR: "اليورو" };
-  var CUR_FALLBACK_DECIMALS = { EGP: 2, OMR: 3, SAR: 2, AED: 2, USD: 2, EUR: 2 };
+  var CUR_FALLBACK_DECIMALS = { OMR: 3, SAR: 2, AED: 2, USD: 2, EUR: 2 };
   var CUR_STATE = { currency: "", decimals: 3, rate: null, baseDecimals: 2, baseCurrency: "", rates: null };
 
   /* ---------- icons ---------- */

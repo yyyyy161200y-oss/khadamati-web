@@ -131,6 +131,13 @@
   K.config().then(function(c){
     cfg = c;
     render(c);
+    (function prefillContact(){
+      var u = K.user && K.user();
+      if (!u) return;
+      var n = document.getElementById("contactName"), ph = document.getElementById("contactPhone");
+      if (n && !n.value && u.name) n.value = u.name;
+      if (ph && !ph.value && u.phone) ph.value = u.phone;
+    })();
     if (!isGuest) {
       K.me().then(function(u){ if (!u) { isGuest = true; var n = document.getElementById("guestNote"); if (n) n.innerHTML = guestBanner(); } }).catch(function(){});
     }
@@ -172,6 +179,14 @@
         '<div class="field"><label class="field-label" for="address">العنوان بالتفصيل</label>' +
           '<input type="text" id="address" placeholder="اسم الشارع ورقم العقار والعلامة المميزة" required>' +
           '<span class="field-error" id="addressErr"></span></div>' +
+        '<div class="grid-2">' +
+          '<div class="field"><label class="field-label" for="contactName">اسم صاحب الطلب</label>' +
+            '<input type="text" id="contactName" placeholder="الاسم اللي يتواصل بيه مقدم الخدمة" required>' +
+            '<span class="field-error" id="contactNameErr"></span></div>' +
+          '<div class="field"><label class="field-label" for="contactPhone">رقم التواصل</label>' +
+            '<input type="tel" id="contactPhone" dir="ltr" style="text-align:left" placeholder="+968 9xxx xxxx" required>' +
+            '<span class="field-error" id="contactPhoneErr"></span></div>' +
+        "</div>" +
         '<div class="grid-2">' +
           '<div class="field"><label class="field-label" for="preferredDate">التاريخ المفضل</label>' +
             '<select id="preferredDate" required><option value="">اختار اليوم</option></select>' +
@@ -334,9 +349,16 @@
       var when = new Date(dateVal + "T" + timeVal + ":00");
       if (isNaN(when.getTime())) return fail("التاريخ أو الوقت مش صحيح.");
 
+      var cName = (document.getElementById("contactName").value || "").trim();
+      var cPhone = (document.getElementById("contactPhone").value || "").replace(/[\s-]/g, "");
+      if (cName.length < 3) return fail("اكتب اسم صاحب الطلب.");
+      if (!/^\+?\d{8,15}$/.test(cPhone)) return fail("اكتب رقم تواصل صحيح (مثال +968 9xxx xxxx).");
+
       var body = {
         title: title,
         description: description,
+        contactName: cName,
+        contactPhone: cPhone,
         categoryId: catSel.value,
         location: document.getElementById("location").value,
         area: areaVal,

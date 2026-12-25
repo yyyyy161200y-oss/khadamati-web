@@ -226,7 +226,7 @@
       '<div class="grid-2">' +
         '<div class="field"><label class="field-label" for="of-price-' + id + '">سعرك (' + K.esc(cfg.currency || "OMR") + ')</label>' +
           '<input type="number" step="0.001" min="0" id="of-price-' + id + '" placeholder="12.500" required><span class="field-error"></span></div>' +
-        '<div class="field"><label class="field-label" for="of-dur-' + id + '">المدة</label>' +
+        '<div class="field"><label class="field-label" for="of-dur-' + id + '">المدة <span class="field-hint" style="display:inline">(مطلوبة)</span></label>' +
           '<input type="text" id="of-dur-' + id + '" placeholder="مثال: ساعتين"></div>' +
       '</div>' +
       '<div class="grid-2">' +
@@ -235,7 +235,7 @@
         '<div class="field"><label class="field-label" for="of-exp-' + id + '">العرض صالح حتى</label>' +
           '<input type="date" id="of-exp-' + id + '" value="' + soonStr + '"></div>' +
       '</div>' +
-      '<div class="field"><label class="field-label" for="of-desc-' + id + '">وصف العرض</label>' +
+      '<div class="field"><label class="field-label" for="of-desc-' + id + '">وصف العرض <span class="field-hint" style="display:inline">(مطلوب)</span></label>' +
         '<textarea id="of-desc-' + id + '" rows="3" placeholder="ايش بيشمله عرضك وايش بيتم في الزيارة"></textarea></div>' +
       '<div class="grid-2">' +
         '<div class="field"><label class="field-label" for="of-inc-' + id + '">يشمل</label><input type="text" id="of-inc-' + id + '" placeholder="قطع الغيار، الضمان…"></div>' +
@@ -253,9 +253,12 @@
       errEl.textContent = "";
       var price = Number(form.querySelector("#of-price-" + id).value);
       if (!(price > 0)) { errEl.textContent = "اكتب سعرًا أكبر من صفر."; return; }
+      var desc = form.querySelector("#of-desc-" + id).value.trim();
+      var dur = form.querySelector("#of-dur-" + id).value.trim();
+      if (desc.length < 5) { errEl.textContent = "اكتب وصفًا للعرض (٥ حروف على الأقل)."; return; }
+      if (!dur) { errEl.textContent = "اكتب مدة التنفيذ."; return; }
       var minor = Math.round(price * Math.pow(10, dec));
-      var payload = { price: minor, description: form.querySelector("#of-desc-" + id).value.trim() || null };
-      var dur = form.querySelector("#of-dur-" + id).value.trim(); if (dur) payload.duration = dur;
+      var payload = { price: minor, description: desc, duration: dur };
       var inc = form.querySelector("#of-inc-" + id).value.trim(); if (inc) payload.includes = inc;
       var exc = form.querySelector("#of-exc-" + id).value.trim(); if (exc) payload.excludes = exc;
       var sd = form.querySelector("#of-date-" + id).value; if (sd) payload.scheduledDate = new Date(sd).toISOString();

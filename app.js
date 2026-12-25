@@ -208,7 +208,7 @@
     return '<footer class="site-foot"><div class="wrap">' +
       '<div class="foot-grid">' +
       '<div><div class="foot-brand"><span class="brand-mark">' + '<img src="icon-192.png" alt="" width="38" height="38">' + "</span>خدماتي</div>" +
-      '<p class="small" style="color:#a8ccca;max-width:34ch">خدمات منزلية وصيانة ومشاوير من مقدمي خدمة معتمدين في محافظتك، بطلب واحد وعروض واضحة.</p></div>' +
+      '<p class="small" style="color:#a8ccca;max-width:34ch">خدمات منزلية وصيانة ومشاوير من مقدمي خدمة بعد التحقق من بياناتهم في محافظتك، بطلب واحد وعروض واضحة.</p></div>' +
       "<div><h4>الخدمات</h4><ul>" +
       '<li><a href="services.html">كل الأقسام</a></li>' +
       '<li><a href="services.html?tab=providers">مقدمو الخدمة</a></li>' +

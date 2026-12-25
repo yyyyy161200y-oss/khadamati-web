@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://yyyyy161200y-oss.github.io/khadamati-web/og-1200x630.png">
 <link rel="preload" href="fonts-Almarai-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts-IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://yyyyy161200y-oss.github.io/khadamati-web/#org","name":"خدماتي","url":"https://yyyyy161200y-oss.github.io/khadamati-web/","logo":"https://yyyyy161200y-oss.github.io/khadamati-web/icon-512.png","image":"https://yyyyy161200y-oss.github.io/khadamati-web/og-1200x630.png","description":"منصة خدمات منزلية في مصر تربط العميل بمقدمي خدمة معتمدين: تكييف، سباكة، كهرباء، نجارة، تنظيف وأكثر.","areaServed":{"@type":"Country","name":"مصر"},"knowsLanguage":"ar","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","availableLanguage":["ar"],"url":"https://yyyyy161200y-oss.github.io/khadamati-web/index.html#faq"}]},{"@type":"WebSite","@id":"https://yyyyy161200y-oss.github.io/khadamati-web/#website","name":"خدماتي","url":"https://yyyyy161200y-oss.github.io/khadamati-web/","inLanguage":"ar","publisher":{"@id":"https://yyyyy161200y-oss.github.io/khadamati-web/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://yyyyy161200y-oss.github.io/khadamati-web/services.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://yyyyy161200y-oss.github.io/khadamati-web/#org","name":"خدماتي","url":"https://yyyyy161200y-oss.github.io/khadamati-web/","logo":"https://yyyyy161200y-oss.github.io/khadamati-web/icon-512.png","image":"https://yyyyy161200y-oss.github.io/khadamati-web/og-1200x630.png","description":"منصة خدمات منزلية في مصر بتوصلك بمقدمي خدمة بعد التحقق من بياناتهم: تكييف، سباكة، كهرباء، نجارة، تنظيف وأكثر.","areaServed":{"@type":"Country","name":"مصر"},"knowsLanguage":"ar","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","availableLanguage":["ar"],"url":"https://yyyyy161200y-oss.github.io/khadamati-web/index.html#faq"}]},{"@type":"WebSite","@id":"https://yyyyy161200y-oss.github.io/khadamati-web/#website","name":"خدماتي","url":"https://yyyyy161200y-oss.github.io/khadamati-web/","inLanguage":"ar","publisher":{"@id":"https://yyyyy161200y-oss.github.io/khadamati-web/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://yyyyy161200y-oss.github.io/khadamati-web/services.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 <title>تتبع طلبك | خدماتي</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
@@ -100,8 +100,22 @@
     });
   }
 
-  function load(rid){
-    page.innerHTML = '<div class="loading-note"><span class="spinner"></span> بنحمّل الطلب…</div>';
+  var statusTimer = null;
+  function watchStatus(r){
+    if (statusTimer) clearInterval(statusTimer);
+    var done = ["completed", "cancelled", "rejected"];
+    statusTimer = setInterval(function(){
+      if (document.visibilityState !== "visible") return;
+      if (done.indexOf(r.status) >= 0) { clearInterval(statusTimer); return; }
+      K.api("/requests/" + encodeURIComponent(r.id)).then(function(res){
+        var cur = ((res.data || {}).request || {}).status;
+        if (cur && cur !== r.status) { clearInterval(statusTimer); load(r.id, true); }
+      }).catch(function(){});
+    }, 60000);
+  }
+
+  function load(rid, silent){
+    if (!silent) page.innerHTML = '<div class="loading-note"><span class="spinner"></span> بنحمّل الطلب…</div>';
     K.api("/requests/" + encodeURIComponent(rid)).then(function(res){
       var d = res.data || {};
       var r = d.request || {};
@@ -118,6 +132,7 @@
     var accepted = offers.filter(function(o){ return o.status === "accepted"; })[0];
     var paid = booking && booking.paymentStatus === "success";
     var gatewayOn = !!(cfg.paymentGateway && cfg.paymentGateway.configured);
+    watchStatus(r);
 
     page.innerHTML =
       '<div class="section-head" style="margin-bottom:16px">' +
@@ -143,7 +158,7 @@
           (r.status === "open" ? '<span class="badge info">الطلب مفتوح لمقدمي الخدمة</span>' : "") + "</div>" +
           (offers.length ? offers.map(function(o){ return offerCard(o, accepted, r); }).join("")
             : '<div class="empty" style="padding:26px"><div class="ico">' + K.icon("clock") + "</div>" +
-              "<h3>لسه مفيش عروض</h3><p>مقدمو الخدمة المعتمدون في قسمك بيشوفوا طلبك دلوقتي. أول ما يوصل عرض هتلاقيه هنا، وهنبعتلك إشعار.</p></div>") +
+              "<h3>لسه مفيش عروض</h3><p>مقدمو خدمة بعد التحقق من بياناتهم في قسمك بيشوفوا طلبك دلوقتي. أول ما يوصل عرض هتلاقيه هنا، وهنبعتلك إشعار.</p></div>") +
         "</div>" +
 
         (booking ? bookingCard(booking, accepted, gatewayOn, paid) : "") +
@@ -168,6 +183,26 @@
       var cat = (c.categories || []).filter(function(x){ return x.id === r.categoryId; })[0];
       var el = document.getElementById("catName");
       if (el) el.textContent = cat ? cat.name : (r.categoryId || "—");
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pay]"), function(btn){
+      btn.addEventListener("click", function(){
+        btn.classList.add("is-loading");
+        K.payBooking(btn.getAttribute("data-pay")).then(function(r){
+          btn.classList.remove("is-loading");
+          if (r) location.reload();
+        }).catch(function(err){ btn.classList.remove("is-loading"); K.toast(err.message || "تعذر الدفع"); });
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-complete]"), function(btn){
+      btn.addEventListener("click", function(){
+        btn.classList.add("is-loading");
+        K.completeBooking(btn.getAttribute("data-complete")).then(function(r){
+          btn.classList.remove("is-loading");
+          if (r) location.reload();
+        }).catch(function(err){ btn.classList.remove("is-loading"); K.toast(err.message || "تعذر تأكيد الإتمام"); });
+      });
     });
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-select-offer]"), function(b){
@@ -203,18 +238,26 @@
 
   function bookingCard(b, offer, gatewayOn, paid){
     var st = K.BOOK_STATUS[b.status] ? b.status : (b.status || "payment_pending");
+    var payable = b.customerTotal || b.amount;
+    var commission = (b.customerTotal && b.customerTotal !== b.amount) ? (b.customerTotal - b.amount) : 0;
     return '<div class="panel" style="padding:22px">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">' +
       '<h3 style="font-size:17px">الحجز #' + b.id + "</h3>" + K.statusBadge(K.BOOK_STATUS, st) + "</div>" +
-      '<dl class="kv"><dt>المبلغ</dt><dd>' + K.money(b.amount) + "</dd>" +
+      '<dl class="kv"><dt>قيمة الخدمة</dt><dd>' + K.money(b.amount) + "</dd>" +
+      (commission ? "<dt>عمولة المنصة</dt><dd>" + K.money(commission) + "</dd><dt>الإجمالي المطلوب</dt><dd><b>" + K.money(payable) + "</b></dd>" : "") +
       "<dt>الموعد</dt><dd>" + K.date(b.scheduledDate || (offer && offer.scheduledDate), true) + "</dd>" +
-      "<dt>حالة الدفع</dt><dd>" + (paid ? "تم الدفع" : "لم يتم الدفع") + "</dd>" +
-      "<dt>تاريخ الإنشاء</dt><dd>" + K.date(b.createdAt, true) + "</dd></dl>" +
-      (paid || !gatewayOn
-        ? '<div class="divider"></div><p class="small muted">' + (paid
-            ? "تم تحصيل قيمة الحجز، ومقدم الخدمة هيتواصل معاك لتأكيد الموعد."
-            : "مش هيتم تحصيل أي مبلغ من خلال الموقع. مقدم الخدمة هيتواصل معاك لتأكيد الموعد وطريقة السداد.") + "</p>"
+      "<dt>حالة الدفع</dt><dd>" + (paid ? "تم الدفع" : "لم يتم الدفع") + "</dd></dl>" +
+      (!paid
+        ? '<div class="divider"></div><button class="btn btn-primary btn-block" data-pay="' + b.id + '">ادفع ' + K.money(payable) + "</button>"
         : "") +
+      (paid && K.COMPLETE_ROUTE && b.status === "completion_pending"
+        ? '<div class="divider"></div><button class="btn btn-primary btn-block" data-complete="' + b.id + '">تأكيد إتمام الخدمة</button>'
+        : "") +
+      '<div class="divider"></div><p class="small muted">' + (b.status === "completed"
+        ? "الخدمة اتأكدت كمكتملة، والمبلغ اتحرّر لمقدم الخدمة."
+        : paid
+          ? "المبلغ محتجز لدى المنصة، وبيتحرّر لمقدم الخدمة بعد ما تأكد إتمام الخدمة."
+          : "الدفع بيتم من محفظتك على المنصة، والمبلغ بيفضل محتجز لحد ما تأكد إتمام الخدمة.") + "</p>" +
       "</div>";
   }
 
@@ -230,12 +273,13 @@
     var idx = 0;
     if (r.status === "pending" || r.status === "draft") idx = 0;
     else if (r.status === "open") idx = 1;
-    else if (r.status === "payment_pending") idx = 2;
+    else if (r.status === "payment_pending") idx = 3;
     else if (r.status === "confirmed") idx = 3;
     else if (r.status === "in_progress") idx = 4;
     else if (r.status === "completion_pending") idx = 5;
     else if (r.status === "completed") idx = 6;
     if (booking) {
+      if (booking.status === "payment_pending" && idx < 3) idx = 3;
       if (booking.status === "confirmed" && idx < 3) idx = 3;
       if (booking.status === "in_progress" && idx < 4) idx = 4;
       if (booking.status === "completion_pending" && idx < 5) idx = 5;

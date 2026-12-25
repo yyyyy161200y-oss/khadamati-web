@@ -433,10 +433,16 @@
       "</div></div>" +
 
       (booking ? '<div class="block"><div class="block-head"><h2>الحجز #' + booking.id + "</h2><div class=\"end\">" + K.statusBadge(K.BOOK_STATUS, booking.status || "payment_pending") + "</div></div>" +
-        '<div class="block-body"><dl class="kv"><dt>المبلغ</dt><dd>' + money(booking.amount) + "</dd>" +
+        '<div class="block-body"><dl class="kv"><dt>قيمة الخدمة</dt><dd>' + money(booking.amount) + "</dd>" +
+        (booking.customerTotal && booking.customerTotal !== booking.amount ? "<dt>عمولة المنصة</dt><dd>" + money(booking.customerTotal - booking.amount) + "</dd><dt>الإجمالي المطلوب</dt><dd><b>" + money(booking.customerTotal) + "</b></dd>" : "") +
         "<dt>حالة الدفع</dt><dd>" + (booking.paymentStatus === "success" ? "تم الدفع" : "لم يتم الدفع") + "</dd>" +
         "<dt>حالة الضمان</dt><dd>" + escrowLabel(booking.escrowStatus) + "</dd>" +
-        "<dt>التاريخ</dt><dd>" + K.date(booking.createdAt, true) + "</dd></dl></div></div>" : "");
+        "<dt>الموعد</dt><dd>" + K.date(booking.scheduledDate, true) + "</dd></dl>" +
+        (booking.paymentStatus === "success" ? "" : '<button class="btn btn-primary btn-block" data-pay="' + booking.id + '">ادفع ' + money(booking.customerTotal || booking.amount) + "</button>") +
+        (booking.paymentStatus === "success" && K.COMPLETE_ROUTE && booking.status === "completion_pending" ? '<button class="btn btn-primary btn-block" data-complete="' + booking.id + '">تأكيد إتمام الخدمة</button>' : "") +
+        "</div></div>" : "");
+
+    bindPay();
 
     var cancel = document.getElementById("cancelReq");
     if (cancel) cancel.addEventListener("click", function () {
@@ -585,6 +591,32 @@
       '<span class="t">' + K.esc(who) + " • " + K.date(m.createdAt || m.created_at, true) + "</span></div>";
   }
 
+  var payBound = false;
+  function bindPay() {
+    if (payBound) return;
+    payBound = true;
+    document.addEventListener("click", function (ev) {
+      var cbtn = ev.target && ev.target.closest ? ev.target.closest("[data-complete]") : null;
+      if (cbtn) {
+        ev.preventDefault(); ev.stopPropagation();
+        cbtn.classList.add("is-loading");
+        K.completeBooking(cbtn.getAttribute("data-complete")).then(function (r) {
+          cbtn.classList.remove("is-loading");
+          if (r) location.reload();
+        }).catch(function (err) { cbtn.classList.remove("is-loading"); toast(err.message || "تعذر تأكيد الإتمام"); });
+        return;
+      }
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-pay]") : null;
+      if (!btn) return;
+      ev.preventDefault(); ev.stopPropagation();
+      btn.classList.add("is-loading");
+      K.payBooking(btn.getAttribute("data-pay")).then(function (r) {
+        btn.classList.remove("is-loading");
+        if (r) location.reload();
+      }).catch(function (err) { btn.classList.remove("is-loading"); toast(err.message || "تعذر الدفع"); });
+    }, true);
+  }
+
   /* ---------- wallet ---------- */
   function renderWallet() {
     markNav("wallet");
@@ -633,14 +665,15 @@
             state.bookings.map(function (b) {
               return '<tr class="row-link" onclick="location.hash=\'#/requests/' + b.requestId + '\'">' +
                 '<td data-l="الحجز">#' + b.id + "</td>" +
-                '<td data-l="المبلغ" class="num">' + money(b.amount) + "</td>" +
+                '<td data-l="المبلغ" class="num">' + money(b.customerTotal || b.amount) + "</td>" +
                 '<td data-l="الحالة">' + K.statusBadge(K.BOOK_STATUS, b.status || "payment_pending") + "</td>" +
-                '<td data-l="الدفع">' + (b.paymentStatus === "success" ? "مدفوع" : "غير مدفوع") + "</td>" +
-                '<td data-l="التاريخ">' + K.date(b.createdAt) + "</td></tr>";
+                '<td data-l="الدفع">' + (b.paymentStatus === "success" ? "مدفوع" : '<button class="btn btn-primary btn-sm" data-pay="' + b.id + '">ادفع ' + money(b.customerTotal || b.amount) + "</button>") + "</td>" +
+                '<td data-l="التاريخ">' + K.date(b.createdAt || b.scheduledDate) + "</td></tr>";
             }).join("") + "</tbody></table></div>"
             : '<div class="block-body"><p class="small muted">مفيش حجوزات لسه.</p></div>') +
         "</div></div>";
     }).catch(function (err) { failBlock(err, renderWallet); });
+    bindPay();
   }
 
   /* ---------- profile ---------- */

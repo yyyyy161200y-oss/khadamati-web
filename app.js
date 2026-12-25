@@ -129,6 +129,36 @@
   }
 
   /* ---------- format ---------- */
+  /* المسار الحقيقي للدفع — مكان واحد بس (عقد الباك إند) */
+  var PAY_ROUTE = "/bookings/:id/mock-pay";
+  function payBooking(bookingId, outcome) {
+    return api(PAY_ROUTE.replace(":id", encodeURIComponent(bookingId)), {
+      method: "POST",
+      body: { outcome: outcome || "success" }
+    }).then(function (res) {
+      var d = (res && res.data) || {};
+      var b = d.booking || d;
+      if (b && b.paymentStatus && b.paymentStatus !== "success") {
+        var e = new Error("الدفع ما تمّش. تقدر تجرّب تاني.");
+        e.retry = true;
+        throw e;
+      }
+      toast("تم الدفع، والمبلغ محتجز لحد إتمام الخدمة.");
+      return res || true;
+    });
+  }
+  /* مسار تأكيد الإتمام — مستني العقد من الباك إند. أول ما يتحدد الزرار هيظهر لوحده. */
+  var COMPLETE_ROUTE = "/bookings/:id/action";
+  function completeBooking(bookingId) {
+    if (!COMPLETE_ROUTE) {
+      toast("تأكيد الإتمام مش متاح دلوقتي.");
+      return Promise.resolve(null);
+    }
+    return api(COMPLETE_ROUTE.replace(":id", encodeURIComponent(bookingId)), { method: "POST", body: { action: "complete" } }).then(function (res) {
+      toast("تم تأكيد إتمام الخدمة. شكرًا!");
+      return res || true;
+    });
+  }
   function money(v) {
     var n = Number(v);
     if (!isFinite(n)) return "—";
@@ -259,6 +289,11 @@
   }
 
   window.KH = {
+    /* مكان واحد بس لمسار الدفع. لسه مش متوصل — مستني عقد المسار من الباك إند. */
+    PAY_ROUTE: PAY_ROUTE,
+    COMPLETE_ROUTE: COMPLETE_ROUTE,
+    completeBooking: completeBooking,
+    payBooking: payBooking,
     API: API, api: api, config: config, me: me, token: token, setToken: setToken,
     hasSession: hasSession, setSession: setSession,
     user: user, setUser: setUser, logout: logout,

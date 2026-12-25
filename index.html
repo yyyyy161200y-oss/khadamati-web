@@ -173,7 +173,8 @@
     var svcTotal = 0;
     allCats.forEach(function(c){ svcTotal += (c.services || []).length; });
     document.getElementById("statSvc").textContent = svcTotal;
-    var provCount = Number(cfg.approvedProviders || 0);
+    provCount = Number(cfg.approvedProviders || 0);
+    if (window.KH_REFRESH_FAQ) window.KH_REFRESH_FAQ();
     if (provCount > 0) {
       document.getElementById("statProvN").textContent = provCount;
       // صيغة الجمع العربية الصحيحة حسب العدد
@@ -241,16 +242,28 @@
     if (sec) sec.style.display = "none";
   });
 
+  /* جواب السؤال بيتغيّر مع الواقع: صفر مقدمين = دعوة للتسجيل، وفيه مقدمين = عدد حقيقي */
+  function providerFaqAnswer(){
+    var n = provCount;
+    if (!n) return "مقدمون بيتم التحقق من هويتهم وسجلهم وإثبات خبرتهم قبل ما يظهروا على المنصة. التسجيل مفتوح دلوقتي، وأول ما يتم اعتماد مقدمين في محافظتك هيظهروا هنا.";
+    return "مقدمون بيتم التحقق من هويتهم وسجلهم وإثبات خبرتهم قبل ما يظهروا على المنصة. عندنا دلوقتي " + n + " مقدم خدمة على المنصة، وتقدر تشوف بياناتهم وتقييمهم قبل ما تختار.";
+  }
+  var provCount = 0;
+
   var faqs = [
     ["إزاي أطلب خدمة؟", "اختار القسم أو اكتب اسم الخدمة في البحث، واملأ تفاصيل الطلب: الوصف، المحافظة والمنطقة، والميزانية التقريبية. أول ما تبعت الطلب بيوصلك عروض من مقدمين بيتم التحقق من بياناتهم."],
     ["هل الأسعار نهائية؟", "السعر اللي بيوصلك في العرض هو سعر الخدمة زي ما مقدم الخدمة حدده، وبتشوف تفاصيله (اللي شامل واللي مش شامل والمدة) قبل ما تختار."],
-    ["مين اللي بيقدم الخدمة؟", "مقدمون بيتم التحقق من هويتهم وسجلهم وإثبات خبرتهم قبل ما يظهروا على المنصة. التسجيل مفتوح دلوقتي، وأول ما يتم اعتماد مقدمين في محافظتك هيظهروا هنا."],
+    ["مين اللي بيقدم الخدمة؟", providerFaqAnswer()],
     ["أقدر أتابع طلبي؟", "أيوه، من صفحة «تتبع طلبك» أو من حسابك بتشوف حالة الطلب والعروض اللي وصلتك وكل خطوة في الحجز."],
     ["التسجيل إجباري؟", "تقدر تتصفح كل الخدمات والأقسام ومقدمي الخدمة من غير تسجيل. التسجيل بكود تحقق مطلوب بس لما تبعت طلب أو تتابعه."]
   ];
-  document.getElementById("faqList").innerHTML = faqs.map(function(f,i){
-    return '<details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:600;font-size:16.5px;font-family:var(--font-display);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center">' + K.esc(f[0]) + '<span style="color:var(--teal-600);font-size:20px;line-height:1">+</span></summary><p class="small muted" style="margin-top:10px">' + K.esc(f[1]) + '</p></details>';
-  }).join("");
+  function renderFaqs(){
+    document.getElementById("faqList").innerHTML = faqs.map(function(f,i){
+      return '<details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:600;font-size:16.5px;font-family:var(--font-display);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center">' + K.esc(f[0]) + '<span style="color:var(--teal-600);font-size:20px;line-height:1">+</span></summary><p class="small muted" style="margin-top:10px">' + K.esc(f[1]) + '</p></details>';
+    }).join("");
+  }
+  renderFaqs();
+  window.KH_REFRESH_FAQ = function(){ faqs[2][1] = providerFaqAnswer(); renderFaqs(); };
 })();
 </script>
 </body>

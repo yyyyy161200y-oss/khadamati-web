@@ -141,7 +141,9 @@
     "مثال: صيانة وتكييف": "e.g. Maintenance and AC",
     "٦ حروف أو أرقام على الأقل": "At least 6 characters or digits",
     "التبديل إلى العربية": "Switch to Arabic",
-    "اختر عملة العرض": "Choose the display currency"
+    "اختر عملة العرض": "Choose the display currency",
+    "العربية": "Arabic",
+    "عملة العرض": "Display currency"
   };
   Object.keys(ATTRS).forEach(function (k) { I.DICT[k] = ATTRS[k]; });
   Object.keys(UI).forEach(function (k) { I.DICT[k] = UI[k]; });

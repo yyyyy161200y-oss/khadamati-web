@@ -221,7 +221,10 @@
 
     if (presetService) {
       var cat = cats.filter(function(x){ return x.id === catSel.value; })[0];
-      document.getElementById("title").value = presetService + (cat ? " — " + cat.name : "");
+      var tr = function (x) {
+        try { return (window.KH_I18N && window.KH_I18N.lang && window.KH_I18N.lang() === "en") ? (window.KH_I18N.t(x) || x) : x; } catch (e) { return x; }
+      };
+      document.getElementById("title").value = tr(presetService) + (cat ? " — " + tr(cat.name) : "");
     }
 
   /* قائمة التواريخ بصيغة عربية موحّدة بدل حقل التاريخ الأصلي */

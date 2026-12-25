@@ -224,10 +224,16 @@
     while ((node = walker.nextNode())) {
       var raw = node.nodeValue;
       var key = raw ? raw.trim() : "";
-      if (!key || !DICT[key]) continue;
+      if (!key) continue;
       var lead = raw.match(/^\s*/)[0];
       var trail = raw.match(/\s*$/)[0];
-      node.nodeValue = lead + DICT[key] + trail;
+      if (DICT[key]) { node.nodeValue = lead + DICT[key] + trail; continue; }
+      /* جملة مركّبة: «التصنيف: التكييف» — نترجم البادئة فقط */
+      var m2 = key.match(/^([^:：]{2,40})([:：]\s*)([\s\S]*)$/);
+      if (m2 && DICT[m2[1].trim()]) {
+        node.nodeValue = lead + DICT[m2[1].trim()] + m2[2] + m2[3] + trail;
+        continue;
+      }
     }
     if (root === document || root === document.body) {
       var dt = document.title ? document.title.trim() : "";

@@ -183,9 +183,11 @@
   /* ---------- guest views ---------- */
   function catsBlock(title) {
     var cats = (state.cfg.categories || []).filter(function (c) { return c.active !== false; });
+    var total = cats.length;
+    var shown = cats.slice(0, 10);
     return '<div class="block"><div class="block-head"><h2>' + K.esc(title || "الأقسام") + '</h2>' +
-      '<div class="end"><a class="btn btn-ghost btn-sm" href="services.html">كل الخدمات</a></div></div>' +
-      '<div class="block-body"><div class="cat-grid">' + cats.slice(0, 10).map(function (c) {
+      '<div class="end"><span class="tiny muted">عرض ' + shown.length + ' من ' + total + ' قسم</span> <a class="btn btn-ghost btn-sm" href="services.html">كل الخدمات</a></div></div>' +
+      '<div class="block-body"><div class="cat-grid">' + shown.map(function (c) {
         return '<a class="cat-card" href="service.html?id=' + encodeURIComponent(c.id) + '">' +
           '<span class="art">' + K.art(c.id) + "</span><b>" + K.esc(c.name) + "</b>" +
           "<span>" + (c.services || []).length + " خدمة</span>" +

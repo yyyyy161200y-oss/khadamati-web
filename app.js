@@ -312,8 +312,14 @@
     });
   }
   function initials(name) {
-    var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
-    return (parts[0] ? parts[0][0] : "خ") + (parts[1] ? parts[1][0] : "");
+    var raw = String(name || "").trim();
+    var arabicOnly = raw.replace(/[^\u0621-\u064A\s]/g, " ").trim();
+    var parts = (arabicOnly || raw).split(/\s+/).filter(Boolean);
+    var first = parts[0] ? parts[0][0] : "";
+    if (!/[\u0621-\u064A]/.test(first)) first = "ح";
+    var second = parts[1] ? parts[1][0] : "";
+    if (second && !/[\u0621-\u064A]/.test(second)) second = "";
+    return first + second;
   }
   function qs(name) { return new URLSearchParams(location.search).get(name); }
 
@@ -351,7 +357,7 @@
       : [{ code: "OMR" }, { code: "SAR" }, { code: "AED" }, { code: "USD" }, { code: "EUR" }];
     return list.map(function (r) {
       var code = r && r.code ? r.code : String(r);
-      var label = currentLang() === "en" ? code : code + " · " + currencySymbol(code);
+      var label = currentLang() === "en" ? currencySymbol(code) + " — " + code : currencySymbol(code);
       return '<option value="' + esc(code) + '"' + (code === selected ? " selected" : "") + ">" + esc(label) + "</option>";
     }).join("");
   }
@@ -364,7 +370,7 @@
   }
   function currencySwitch() {
     var cur = currencyCode();
-    return '<label class="cur-switch" title="عملة العرض"><span class="cur-label">العملة</span>' +
+    return '<label class="cur-switch" title="عملة العرض"><span class="cur-label">' + (currentLang() === "en" ? "Currency:" : "العملة:") + "</span>" +
       '<select id="currencySwitch" aria-label="اختر عملة العرض">' + currencyOptions(cur) + "</select></label>";
   }
   function headHTML(active) {

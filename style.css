@@ -470,3 +470,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .opt-row .ico,.opt-row .avatar{order:3}
 .chip .ico,.chip svg{order:3}
 .nav-item .ico{order:3}
+
+/* شريط البحث: [الأيقونة على الشمال] [النص يمين] [الزر على اليمين] في العربي، والعكس في الإنجليزي */
+.searchbar{padding:6px 8px;gap:10px}
+.searchbar svg{order:3;margin-inline-start:8px;margin-inline-end:0}
+.searchbar input{order:2;text-align:start;padding:10px 6px}
+.searchbar button{order:1;flex:none;height:42px;padding:0 22px;border-radius:14px}

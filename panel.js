@@ -21,12 +21,12 @@
     return "login.html?next=" + encodeURIComponent(n);
   }
   var GATE = {
-    request: ["سجّل دخول عشان تبعت طلبك", "الطلب بيتحفظ على حسابك عشان تتابع العروض والمواعيد والدفع. التسجيل بكود على بريدك وبياخد دقيقة."],
-    requests: ["سجّل دخول عشان تشوف طلباتك", "طلباتك وحالتها لحظة بلحظة بتظهر هنا بعد الدخول."],
-    messages: ["سجّل دخول عشان تكلّم مقدم الخدمة", "المحادثات مربوطة بطلباتك وعلى حسابك انت بس."],
-    wallet: ["سجّل دخول عشان تشوف محفظتك", "الأرصدة والمدفوعات والحجوزات خاصة بحسابك."],
-    profile: ["سجّل دخول عشان تعدّل بياناتك", "بياناتك وأمان حسابك بيتظبطوا من هنا بعد الدخول."],
-    "default": ["سجّل دخول عشان تكمل", "الخطوة دي محتاجة حساب على خدماتي."]
+    request: ["سجّل الدخول لإرسال طلبك", "يُحفظ الطلب على حسابك لمتابعة العروض والمواعيد والدفع. التسجيل بكود على بريدك لا يستغرق سوى دقيقة."],
+    requests: ["سجّل الدخول للاطلاع على طلباتك", "طلباتك وحالتها لحظة بلحظة بتظهر هنا بعد الدخول."],
+    messages: ["سجّل الدخول للتواصل مع مقدّم الخدمة", "المحادثات مربوطة بطلباتك وعلى حسابك انت فقط."],
+    wallet: ["سجّل الدخول للاطلاع على محفظتك", "الأرصدة والمدفوعات والحجوزات خاصة بحسابك."],
+    profile: ["سجّل الدخول لتعديل بياناتك", "بياناتك وأمان حسابك تُدار من هنا بعد الدخول."],
+    "default": ["سجّل الدخول للمتابعة", "هذه الخطوة تتطلب حسابًا على خدماتي."]
   };
 
   function gateModal(kind, nextHash) {
@@ -44,7 +44,7 @@
           '<a class="btn btn-primary btn-block" href="' + loginHref(nextHash) + '">تسجيل الدخول / إنشاء حساب</a>' +
           '<button class="btn btn-ghost btn-block" type="button" data-x>كمّل كزيارة</button>' +
         "</div>" +
-        '<p class="tiny muted" style="margin-top:10px">التصفح من غير حساب عادي — الخطوة دي بس محتاجة تسجيل.</p>' +
+        '<p class="tiny muted" style="margin-top:10px">التصفح دون حساب أمر معتاد — هذه الخطوة فقط تتطلب التسجيل.</p>' +
       "</div>";
     document.body.appendChild(d);
     Array.prototype.forEach.call(d.querySelectorAll("[data-x]"), function (b) {
@@ -83,7 +83,7 @@
     if (isGuest()) {
       el.classList.add("guest");
       el.innerHTML = '<span class="avatar">ز</span>' +
-        "<div><b>زائر</b><span class=\"guest-sub\">بتتصفح كزائر</span></div>" +
+        "<div><b>زائر</b><span class=\"guest-sub\">أنت تتصفح كزائر</span></div>" +
         '<a class="btn btn-primary btn-sm side-login" href="' + loginHref() + '">دخول</a>';
       return;
     }
@@ -109,7 +109,7 @@
   }
 
   function loading(text) {
-    view.innerHTML = '<div class="block"><div class="block-body"><div class="loading-note"><span class="spinner"></span> ' + K.esc(text || "بنحمّل…") + "</div></div></div>";
+    view.innerHTML = '<div class="block"><div class="block-body"><div class="loading-note"><span class="spinner"></span> ' + K.esc(text || "جارٍ التحميل…") + "</div></div></div>";
   }
 
   function failBlock(err, retry) {
@@ -117,7 +117,7 @@
       try { K.setToken(""); K.setUser(""); K.setSession(false); } catch (e) {}
       state.me = null;
       renderSideUser();
-      K.toast("انتهت الجلسة — سجّل دخول تاني.");
+      K.toast("انتهت الجلسة — سجّل الدخول تاني.");
       return route();
     }
     view.innerHTML = '<div class="block"><div class="block-body">' +
@@ -212,7 +212,7 @@
 
   function renderGuestHome() {
     markNav("overview");
-    setTitle("نظرة عامة", "بتتصفح كزائر — تقدر تدخل في أي وقت");
+    setTitle("نظرة عامة", "أنت تتصفح كزائر — يمكنك الدخول في أي وقت");
     loading();
     loadPublic().then(function () {
       var cats = (state.cfg.categories || []).filter(function (c) { return c.active !== false; });
@@ -222,9 +222,9 @@
       var provCount = Number((state.cfg && state.cfg.approvedProviders) || provs.length || 0);
       view.innerHTML =
         '<div class="guest-hero">' +
-          '<div class="gh-txt"><span class="tag teal">بتتصفح كزائر</span>' +
-            "<h2>أهلاً بيك في خدماتي</h2>" +
-            "<p>اتفرج على الأقسام والخدمات كلها من غير حساب. لما تحب تطلب أو تتابع طلبك، بنطلب منك تسجّل — بكود على بريدك، دقيقة واحدة.</p>" +
+          '<div class="gh-txt"><span class="tag teal">أنت تتصفح كزائر</span>' +
+            "<h2>أهلاً بك في خدماتي</h2>" +
+            "<p>تصفّح الأقسام والخدمات كلها دون حساب. وعند رغبتك في الطلب أو متابعة طلبك نطلب منك التسجيل — بكود على بريدك، في دقيقة واحدة.</p>" +
             '<div class="gate-actions">' +
               '<a class="btn btn-primary" href="' + loginHref() + '">تسجيل الدخول / إنشاء حساب</a>' +
               '<a class="btn btn-ghost" href="services.html">تصفح الخدمات</a>' +
@@ -233,18 +233,18 @@
           '<span class="gh-art">' + K.art((cats[0] && cats[0].id) || "other") + "</span>" +
         "</div>" +
         '<div class="stat-grid">' +
-          stat("doc", "أقسام الخدمات", cats.length, "كلها متاحة للتصفح من غير حساب") +
-          stat("star", "خدمات جاهزة", svcCount, "اختار الخدمة وابعت طلبك") +
+          stat("doc", "أقسام الخدمات", cats.length, "كلها متاحة للتصفح دون حساب") +
+          stat("star", "خدمات جاهزة", svcCount, "اختر الخدمة وأرسل طلبك") +
           (provCount > 0
             ? stat("user", "مقدمو خدمة", provCount, "بعد التحقق من بياناتهم")
-            : stat("shield-check", "ضمان الدفع", "محمي", "المبلغ بيتحجز لحد التسليم")) +
+            : stat("shield-check", "ضمان الدفع", "محمي", "المبلغ يُحتجز حتى التسليم")) +
         "</div>" +
         catsBlock("الأقسام — دوس على أي قسم") +
-        '<div class="block"><div class="block-head"><h2>إزاي بيمشي طلبك</h2></div><div class="block-body"><div class="steps">' +
-          [["1", "ابعت طلبك", "اختار القسم واكتب تفاصيل الخدمة وميزانيتك."],
-           ["2", "استلم عروض", "مقدمو الخدمة بيبعتوا عروضهم وأسعارهم على طلبك."],
-           ["3", "اختار وادفع بأمان", "المبلغ بيتحجز في الضمان لحد ما الخدمة تخلص."],
-           ["4", "تابع وقيّم", "تابع الحالة والرسائل، وبعد التنفيذ بيتحرر المبلغ لمقدم الخدمة."]].map(function (st) {
+        '<div class="block"><div class="block-head"><h2>كيف يسير طلبك</h2></div><div class="block-body"><div class="steps">' +
+          [["1", "أرسل طلبك", "اختر القسم واكتب تفاصيل الخدمة وميزانيتك."],
+           ["2", "استلم عروضًا", "مقدمو الخدمة يرسلوا عروضهم وأسعارهم على طلبك."],
+           ["3", "اختر وادفع بأمان", "يُحتجز المبلغ في الضمان حتى إتمام الخدمة."],
+           ["4", "تابع وقيّم", "تابع الحالة والرسائل، وبعد التنفيذ يُحرَّر المبلغ لمقدّم الخدمة."]].map(function (st) {
             return '<div class="step"><span class="n">' + st[0] + "</span><h3>" + K.esc(st[1]) + "</h3><p>" + K.esc(st[2]) + "</p></div>";
           }).join("") +
         "</div></div></div>" +
@@ -268,7 +268,7 @@
     var t = titles[kind] || ["نظرة عامة", ""];
     setTitle(t[0], t[1]);
     var points = {
-      requests: ["حالة كل طلب لحظة بلحظة", "العروض اللي بتوصل على طلبك", "إلغاء أو متابعة الطلب في أي وقت"],
+      requests: ["حالة كل طلب لحظة بلحظة", "العروض التي تصل على طلبك", "إلغاء أو متابعة الطلب في أي وقت"],
       messages: ["محادثة لكل طلب", "تتفق على التفاصيل قبل التنفيذ", "كل الرسائل محفوظة على حسابك"],
       wallet: ["المحتجز في الضمان والرصيد المتاح", "كل حركة على حسابك", "حجوزاتك وحالة الدفع"],
       profile: ["اسمك وبياناتك", "كلمة المرور وأمان الحساب", "تسجيل الخروج من أي جهاز"]
@@ -293,7 +293,7 @@
   /* ---------- overview ---------- */
   function renderOverview() {
     markNav("overview");
-    setTitle("نظرة عامة", "كل اللي بيحصل في طلباتك من مكان واحد");
+    setTitle("نظرة عامة", "كل ما يحدث في طلباتك من مكان واحد");
     loading();
     loadAll().then(function () {
       var me = state.me || {};
@@ -308,19 +308,19 @@
         '<div class="block" style="background:linear-gradient(150deg,#f2fbfa,#fff)"><div class="block-body" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">' +
           '<span class="art art-lg">' + K.art((state.requests[0] && state.requests[0].categoryId) || "other") + "</span>" +
           '<div style="flex:1;min-width:220px"><h2 style="font-size:19px">أهلاً ' + K.esc(greetingName(me.name)) + "</h2>" +
-          '<p class="small muted">' + (active.length ? "عندك " + active.length + " طلب شغال دلوقتي." : "مفيش طلبات شغالة — ابدأ طلب جديد في دقيقة.") + "</p></div>" +
+          '<p class="small muted">' + (active.length ? "عندك " + active.length + " طلب جارٍ الآن." : "لا توجد طلبات جارية — ابدأ طلبًا جديدًا في دقيقة.") + "</p></div>" +
           '<a class="btn btn-primary" href="request.html">اطلب خدمة</a>' +
         "</div></div>" +
 
         '<div class="stat-grid">' +
           stat("doc", "طلبات شغالة", active.length, "من إجمالي " + state.requests.length + " طلب", true) +
-          stat("bell", "حجوزات بانتظار الدفع", openOffers, openOffers ? "افتح المحفظة أو الطلب" : "مفيش مستحقات") +
-          stat("wallet", "محتجز في المحفظة", money(held), state.wallet ? "الرصيد المتاح: " + money(state.wallet.balance || 0) : "المحفظة مش متاحة") +
+          stat("bell", "حجوزات بانتظار الدفع", openOffers, openOffers ? "افتح المحفظة أو الطلب" : "لا توجد مستحقات") +
+          stat("wallet", "محتجز في المحفظة", money(held), state.wallet ? "الرصيد المتاح: " + money(state.wallet.balance || 0) : "المحفظة غير متاحة") +
           stat("star", "إجمالي المدفوع", money(state.wallet ? state.wallet.paid || 0 : 0), "على كل حجوزاتك") +
         "</div>" +
 
         '<div class="block"><div class="block-head"><h2>آخر طلباتك</h2><div class="end"><a class="btn btn-ghost btn-sm" href="#/requests">كل الطلبات</a></div></div>' +
-          '<div class="block-body flush">' + (last.length ? last.map(reqRow).join("") : emptyInline("مفيش طلبات لسه", "ابعت أول طلب وهتلاقيه هنا.", "request.html", "اطلب خدمة")) + "</div></div>" +
+          '<div class="block-body flush">' + (last.length ? last.map(reqRow).join("") : emptyInline("لا توجد طلبات بعد", "أرسل أول طلب وستجده هنا.", "request.html", "اطلب خدمة")) + "</div></div>" +
 
         '<div class="block"><div class="block-head"><h2>آخر الإشعارات</h2></div>' +
           '<div class="block-body">' + (notifs.length ? notifs.map(function (n) {
@@ -328,7 +328,7 @@
             var body = n.body || n.message || n.text || "";
             return '<div class="kv-row"><div><b style="display:block;font-size:13.5px">' + K.esc(title) + "</b>" +
               (body ? '<span class="small muted">' + K.esc(body) + "</span>" : "") + '</div><span class="tiny">' + K.date(n.createdAt || n.created_at, true) + "</span></div>";
-          }).join("") : '<p class="small muted">مفيش إشعارات دلوقتي.</p>') + "</div></div>";
+          }).join("") : '<p class="small muted">لا توجد إشعارات حاليًا.</p>') + "</div></div>";
     }).catch(function (err) { failBlock(err, renderOverview); });
   }
 
@@ -368,7 +368,7 @@
         '<div class="block-body" style="border-bottom:1px solid var(--sand-200)"><div class="chips">' +
           filters.map(function (f) { return '<button class="chip' + (reqFilter === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + K.esc(f[1]) + ' <span class="count">' + f[2] + "</span></button>"; }).join("") +
         "</div></div>" +
-        '<div class="block-body flush">' + (list.length ? list.map(reqRow).join("") : emptyInline("مفيش طلبات في الفلتر ده", "جرّب فلتر تاني أو ابعت طلب جديد.", "request.html", "اطلب خدمة")) + "</div></div>";
+        '<div class="block-body flush">' + (list.length ? list.map(reqRow).join("") : emptyInline("لا توجد طلبات في هذا التصنيف", "جرّب فلتر تاني أو أرسل طلب جديد.", "request.html", "اطلب خدمة")) + "</div></div>";
 
       Array.prototype.forEach.call(view.querySelectorAll("[data-f]"), function (b) {
         b.addEventListener("click", function () { reqFilter = b.getAttribute("data-f"); renderRequests(); });
@@ -436,7 +436,7 @@
       '<div class="block"><div class="block-head"><h2>حالة الطلب</h2></div><div class="block-body">' + timeline(r, booking) + "</div></div>" +
 
       '<div class="block"><div class="block-head"><h2>العروض (' + offers.length + ")</h2></div><div class=\"block-body\">" +
-        (offers.length ? offers.map(function (o) { return offerCard(o, accepted); }).join("") : '<p class="small muted">لسه مفيش عروض — أول ما يوصل عرض هيظهر هنا.</p>') +
+        (offers.length ? offers.map(function (o) { return offerCard(o, accepted); }).join("") : '<p class="small muted">لا توجد عروض بعد — فور وصول عرض سيظهر هنا.</p>') +
       "</div></div>" +
 
       (booking ? '<div class="block"><div class="block-head"><h2>الحجز #' + booking.id + "</h2><div class=\"end\">" + K.statusBadge(K.BOOK_STATUS, booking.status || "payment_pending") + "</div></div>" +
@@ -462,7 +462,7 @@
         loadAll().then(renderRequests);
       }).catch(function (err) {
         cancel.classList.remove("is-loading"); cancel.textContent = "إلغاء الطلب";
-        K.toast(err.message || "مش قادرين نلغي الطلب دلوقتي.");
+        K.toast(err.message || "تعذّر إلغاء الطلب حاليًا.");
       });
     });
   }
@@ -484,8 +484,8 @@
   }
 
   function timeline(r, booking) {
-    var steps = [["تم إرسال الطلب", "وصل طلبك للمنصة"], ["الطلب مفتوح لمقدمي الخدمة", "بيشوفوه ويبعتوا عروضهم"],
-                 ["اختيار العرض", "بتختار العرض الأنسب ليك"], ["تأكيد الحجز", "الموعد بيتحدد مع مقدم الخدمة"],
+    var steps = [["تم إرسال الطلب", "وصل طلبك للمنصة"], ["الطلب مفتوح لمقدمي الخدمة", "يرونه ويرسلون عروضهم"],
+                 ["اختيار العرض", "بتختار العرض الأنسب ليك"], ["تأكيد الحجز", "يُحدَّد الموعد مع مقدّم الخدمة"],
                  ["تنفيذ الخدمة", "مقدم الخدمة بيوصل في الموعد"], ["إتمام الخدمة", "بتأكد إن الخدمة تمت"]];
     var idx = { pending: 0, draft: 0, open: 1, payment_pending: 2, confirmed: 3, in_progress: 4, completion_pending: 5, completed: 6 }[r.status] || 0;
     if (booking) {
@@ -517,7 +517,7 @@
             '<span class="ico art art-sm">' + K.art(r.categoryId) + "</span>" +
             '<div class="main"><b>' + K.esc(r.title) + '</b><div class="prev">' + K.esc(catName(r.categoryId)) + " • " + K.date(r.createdAt) + "</div></div>" +
             '<div class="end">' + K.statusBadge(K.REQ_STATUS, r.status) + "</div></a>";
-        }).join("") : emptyInline("مفيش محادثات لسه", "المحادثات بتفتح مع مقدمي الخدمة على طلباتك.", "request.html", "اطلب خدمة")) + "</div></div>";
+        }).join("") : emptyInline("لا توجد محادثات بعد", "المحادثات بتفتح مع مقدمي الخدمة على طلباتك.", "request.html", "اطلب خدمة")) + "</div></div>";
     }).catch(function (err) { failBlock(err, renderMessages); });
   }
 
@@ -547,7 +547,7 @@
           (r ? '<a class="btn btn-soft btn-sm" href="#/requests/' + requestId + '">تفاصيل الطلب</a>' : "") + "</div></div>" +
           '<div class="block-body"><div class="msg-thread" id="thread">' +
             (msgs.length ? msgs.map(function (m) { return bubble(m, meId); }).join("") : '<p class="small muted">' +
-              (providerIds.length ? "مفيش رسائل في المحادثة دي لسه — اكتب أول رسالة." : "المحادثة بتفتح لما يوصل عرض من مقدم خدمة على الطلب.") + "</p>") +
+              (providerIds.length ? "لا توجد رسائل في هذه المحادثة بعد — اكتب أول رسالة." : "المحادثة بتفتح لما يوصل عرض من مقدم خدمة على الطلب.") + "</p>") +
           "</div>" +
           (providerIds.length
             ? (providerIds.length > 1
@@ -558,7 +558,7 @@
               '<form class="composer" id="msgForm"><textarea id="msgBody" placeholder="اكتب رسالتك لمقدم الخدمة…" rows="1"></textarea>' +
               '<button class="btn btn-primary" type="submit" id="sendMsg">إرسال</button></form>' +
               '<p class="tiny muted" style="margin-top:8px">الرسائل بتوصل لمقدم الخدمة المسؤول عن طلبك.</p>'
-            : '<div class="form-ok" style="margin-top:12px">لسه مفيش مقدم خدمة مرتبط بالطلب، فمفيش محادثة تبدأها. أول ما يوصل عرض، المحادثة بتفتح تلقائي.</div>') +
+            : '<div class="form-ok" style="margin-top:12px">لا يوجد مقدّم خدمة مرتبط بالطلب بعد، لذا لا توجد محادثة تبدأها. فور وصول عرض تُفتح المحادثة تلقائيًا.</div>') +
           "</div></div>";
 
       var thread = document.getElementById("thread");
@@ -575,14 +575,14 @@
         var btn = document.getElementById("sendMsg");
         var sel = document.getElementById("msgProvider");
         var pid = sel ? Number(sel.value) : defaultProvider;
-        btn.classList.add("is-loading"); btn.textContent = "بنبعت…";
+        btn.classList.add("is-loading"); btn.textContent = "جارٍ الإرسال…";
         K.api("/requests/" + requestId + "/messages", { body: { body: text, providerId: pid } }).then(function () {
           box.value = "";
           btn.classList.remove("is-loading"); btn.textContent = "إرسال";
           renderThread(requestId);
         }).catch(function (err) {
           btn.classList.remove("is-loading"); btn.textContent = "إرسال";
-          K.toast(err.message || "مش قادرين نبعت الرسالة دلوقتي.");
+          K.toast(err.message || "تعذّر إرسال الرسالة حاليًا.");
         });
       });
     }).catch(function (err) { failBlock(err, function () { renderThread(requestId); }); });
@@ -632,7 +632,7 @@
     loadAll().then(function () {
       var w = state.wallet;
       if (!w) {
-        view.innerHTML = '<div class="block"><div class="block-body">' + emptyInline("المحفظة مش متاحة دلوقتي", "جرّب تحديث الصفحة بعد شوية.", null, null) + "</div></div>";
+        view.innerHTML = '<div class="block"><div class="block-body">' + emptyInline("المحفظة غير متاحة حاليًا", "جرّب تحديث الصفحة بعد شوية.", null, null) + "</div></div>";
         return;
       }
       var entries = w.entries || [];
@@ -664,7 +664,7 @@
               '<td data-l="التاريخ">' + K.date(e.createdAt, true) + "</td>" +
               '<td data-l="الطلب">' + (e.requestId ? '<a href="#/requests/' + e.requestId + '">#' + e.requestId + "</a>" : "—") + "</td></tr>";
           }).join("") + "</tbody></table></div>"
-          : '<div class="block-body"><p class="small muted">مفيش حركات على المحفظة لسه. أول ما تحجز خدمة هتلاقي الحركة هنا.</p></div>') +
+          : '<div class="block-body"><p class="small muted">لا توجد حركات على المحفظة بعد. بمجرد حجز خدمة ستجد الحركة هنا.</p></div>') +
         "</div></div>" +
 
         '<div class="block"><div class="block-head"><h2>حجوزاتك</h2></div><div class="block-body flush">' +
@@ -677,7 +677,7 @@
                 '<td data-l="الدفع">' + (b.paymentStatus === "success" ? "مدفوع" : '<button class="btn btn-primary btn-sm" data-pay="' + b.id + '">ادفع ' + money(b.customerTotal || b.amount) + "</button>") + "</td>" +
                 '<td data-l="التاريخ">' + K.date(b.createdAt || b.scheduledDate) + "</td></tr>";
             }).join("") + "</tbody></table></div>"
-            : '<div class="block-body"><p class="small muted">مفيش حجوزات لسه.</p></div>') +
+            : '<div class="block-body"><p class="small muted">لا توجد حجوزات بعد.</p></div>') +
         "</div></div>";
     }).catch(function (err) { failBlock(err, renderWallet); });
     bindPay();
@@ -696,7 +696,7 @@
           '<input type="text" id="pName" value="' + K.esc(u.name || "") + '" autocomplete="name"><span class="field-error" id="pNameErr"></span></div>' +
           '<div class="field"><label class="field-label" for="pEmail">البريد الإلكتروني</label>' +
           '<input type="email" id="pEmail" value="' + K.esc(u.email || "") + '" dir="ltr" style="text-align:left" disabled>' +
-          '<span class="field-hint">البريد مربوط بحسابك وبيتأكد بكود التحقق.</span></div>' +
+          '<span class="field-hint">البريد مرتبط بحسابك ويُؤكَّد بكود التحقق.</span></div>' +
           (u.phone ? '<div class="field"><label class="field-label">الموبايل</label><input type="text" value="' + K.esc(u.phone) + '" dir="ltr" style="text-align:left" disabled></div>' : "") +
         "</div>" +
         '<button class="btn btn-primary" type="submit" id="saveProfile">حفظ التعديلات</button></form>' +
@@ -713,13 +713,13 @@
           '<span class="field-error" id="newPw2Err"></span></div>' +
         "</div>" +
         '<button class="btn btn-ghost" type="submit" id="savePw">تحديث كلمة المرور</button>' +
-        '<p class="tiny muted" style="margin-top:10px">لو حسابك بيتدخل بكود التحقق بس، تقدر تحدد كلمة مرور من هنا وتستخدمها بعد كده.</p>' +
+        '<p class="tiny muted" style="margin-top:10px">إذا كان دخولك بكود التحقق فقط، يمكنك تعيين كلمة مرور من هنا واستخدامها بعد ذلك.</p>' +
       "</div></div>" +
 
       '<div class="block"><div class="block-head"><h2>الحساب</h2></div><div class="block-body">' +
         '<div class="kv-row"><span>نوع الحساب</span><b>' + (u.accountType === "company" ? "شركة" : u.accountType === "worker" ? "مقدم خدمة" : "عميل") + "</b></div>" +
         '<div class="kv-row"><span>حالة البريد</span><b>' + (u.emailVerified ? "متأكد ✓" : "غير متأكد") + "</b></div>" +
-        '<div class="kv-row"><span>الجلسة</span><b>مفتوحة على الجهاز ده</b></div>' +
+        '<div class="kv-row"><span>الجلسة</span><b>مفتوحة على الجهاز هذا</b></div>' +
         '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">' +
           '<a class="btn btn-ghost" href="account.html">النسخة المبسّطة من حسابي</a>' +
           '<button class="btn btn-ghost" id="logoutBtn" type="button" style="color:var(--danger);border-color:#f3cdc6">تسجيل الخروج</button>' +
@@ -736,7 +736,7 @@
       errEl.textContent = "";
       if (name.length < 3) { errEl.textContent = "اكتب اسمك (٣ حروف على الأقل)."; return; }
       var btn = document.getElementById("saveProfile");
-      btn.classList.add("is-loading"); btn.textContent = "بنحفظ…";
+      btn.classList.add("is-loading"); btn.textContent = "جارٍ الحفظ…";
       K.api("/auth/profile", { body: { name: name } }).then(function (res) {
         state.me = res.data || state.me;
         K.setUser(state.me);
@@ -746,7 +746,7 @@
         K.toast("تم حفظ التعديلات");
       }).catch(function (err) {
         btn.classList.remove("is-loading"); btn.textContent = "حفظ التعديلات";
-        document.getElementById("profileMsg").innerHTML = '<div class="form-error">' + K.esc(err.message || "مش قادرين نحفظ دلوقتي.") + "</div>";
+        document.getElementById("profileMsg").innerHTML = '<div class="form-error">' + K.esc(err.message || "تعذّر الحفظ حاليًا.") + "</div>";
       });
     });
 
@@ -757,7 +757,7 @@
       document.getElementById("newPwErr").textContent = "";
       document.getElementById("newPw2Err").textContent = "";
       if (pw.length < 6) { document.getElementById("newPwErr").textContent = "٦ حروف أو أرقام على الأقل."; return; }
-      if (pw !== pw2) { document.getElementById("newPw2Err").textContent = "كلمتا المرور مش متطابقتين."; return; }
+      if (pw !== pw2) { document.getElementById("newPw2Err").textContent = "كلمتا المرور غير متطابقتين."; return; }
       var btn = document.getElementById("savePw");
       btn.classList.add("is-loading"); btn.textContent = "بنحدّث…";
       K.api("/auth/password/set", { body: { password: pw } }).then(function () {
@@ -767,7 +767,7 @@
         K.toast("تم تحديث كلمة المرور");
       }).catch(function (err) {
         btn.classList.remove("is-loading"); btn.textContent = "تحديث كلمة المرور";
-        document.getElementById("pwMsg").innerHTML = '<div class="form-error">' + K.esc(err.message || "مش قادرين نحدّث كلمة المرور.") + "</div>";
+        document.getElementById("pwMsg").innerHTML = '<div class="form-error">' + K.esc(err.message || "تعذّر تحديث كلمة المرور.") + "</div>";
       });
     });
   }

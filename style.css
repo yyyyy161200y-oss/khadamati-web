@@ -460,3 +460,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* currency select needs a floor width in LTR */
 .cur-switch select{min-width:74px}
 @media (max-width:640px){.cur-switch select{min-width:66px}}
+
+/* ===== اتجاه العناصر: الأيقونة على الشمال والنص على اليمين في العربي، والعكس في الإنجليزي ===== */
+/* في RTL ترتيب الفليكس يبدأ من اليمين، فآخر عنصر يقع على الشمال — والعكس في LTR */
+.searchbar svg{order:3;margin-inline-start:0;margin-inline-end:6px}
+.row-card .avatar,.row-card .ico,.row-card .art{order:3}
+.row-card .end{order:2}
+.list-row .ico,.list-row .avatar{order:3}
+.opt-row .ico,.opt-row .avatar{order:3}
+.chip .ico,.chip svg{order:3}
+.nav-item .ico{order:3}

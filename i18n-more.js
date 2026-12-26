@@ -26,8 +26,8 @@
     "طلباتي": "My requests",
     "حجوزاتي": "My bookings",
     "الإشعارات": "Notifications",
-    "بنحمّل…": "Loading…",
-    "بنحمّل حسابك…": "Loading your account…",
+    "جارٍ التحميل…": "Loading…",
+    "جارٍ تحميل حسابك…": "Loading your account…",
     "قيد العمل": "In progress",
     "حجوزات أخرى": "Other bookings",
     "جارٍ تحميل التفاصيل…": "Loading details…",
@@ -39,21 +39,21 @@
     "العرض المختار": "Selected offer",
     "خدماتي — خدمات منزلية موثوقة في عُمان": "Khadamati — trusted home services in Oman",
     "عُمان": "Oman",
-    "حسابك محتاج تشغيل الجافاسكريبت": "Your account needs JavaScript",
-    "صفحة الحساب بتعرض طلباتك وبياناتك، وكلها بتتحمّل بالجافاسكريبت. شغّله أو افتح الموقع من متصفح حديث.":
+    "حسابك يحتاج تشغيل الجافاسكريبت": "Your account needs JavaScript",
+    "صفحة الحساب تعرض طلباتك وبياناتك، وكلها تُحمَّل بالجافاسكريبت. شغّله أو افتح الموقع من متصفح حديث.":
       "The account page shows your requests and details and is loaded with JavaScript. Enable it or open the site in a modern browser.",
 
     /* ===== account.html ===== */
     "حسابي | خدماتي": "My account | Khadamati",
     "طلباتك، حجوزاتك، وإشعاراتك في خدماتي.": "Your requests, bookings and notifications on Khadamati.",
-    "ادخل حسابك عشان تشوف طلباتك وحجوزاتك.": "Sign in to see your requests and bookings.",
-    "ادخل حسابك تشوف طلباتك": "Sign in to see your requests",
-    "الدخول بكود على بريدك الإلكتروني وبياخد ثانية — ولو لسه جديد، التسجيل نفس الخطوة.":
+    "ادخل إلى حسابك للاطلاع على طلباتك وحجوزاتك.": "Sign in to see your requests and bookings.",
+    "ادخل إلى حسابك للاطلاع على طلباتك": "Sign in to see your requests",
+    "الدخول بكود على بريدك الإلكتروني لا يستغرق سوى ثانية — وإن كنت جديدًا فالتسجيل هو نفس الخطوة.":
       "Sign in with a code sent to your email; it takes a second, and signing up is the same step.",
     "لا توجد حجوزات حتى الآن": "No bookings yet",
     "عند اختيارك عرضًا من عروض طلبك سيظهر الحجز هنا.": "Once you choose an offer on your request, the booking appears here.",
     "لا نستطيع جلب حجوزاتك": "We can't load your bookings",
-    "مش قادرين نجيب طلباتك": "We can't load your requests",
+    "تعذّر جلب طلباتك": "We can't load your requests",
     "تعذّر تحميل الإشعارات": "Couldn't load notifications",
 
     /* ===== panel.html ===== */
@@ -66,30 +66,30 @@
     "بياناتي": "My details",
     "الموقع": "Location",
     "+ طلب خدمة جديدة": "+ New service request",
-    "بنحمّل لوحتك…": "Loading your panel…",
-    "لوحة حسابك محتاجة تشغيل الجافاسكريبت": "Your panel needs JavaScript",
-    "اللوحة بتعرض طلباتك ورسايلك ومحفظتك، وكلها بتتحمّل بالجافاسكريبت. شغّله أو افتح الموقع من متصفح حديث.":
+    "جارٍ تحميل لوحتك…": "Loading your panel…",
+    "لوحة حسابك تحتاج تشغيل الجافاسكريبت": "Your panel needs JavaScript",
+    "اللوحة تعرض طلباتك ورسائلك ومحفظتك، وكلها تُحمَّل بالجافاسكريبت. شغّله أو افتح الموقع من متصفح حديث.":
       "The panel shows your requests, messages and wallet, and is loaded with JavaScript. Enable it or open the site in a modern browser.",
 
     /* ===== track.html ===== */
     "تتبع طلبك | خدماتي": "Track your request | Khadamati",
-    "شوف العروض اللي وصلتك، اختار الأنسب، وتابع حالة الحجز خطوة بخطوة.":
+    "اطّلع على العروض التي وصلتك، واختر الأنسب، وتابع حالة الحجز خطوة بخطوة.":
       "See the offers you received, pick the best one, and follow the booking step by step.",
-    "تابع طلبك في خدماتي: العروض اللي وصلتك، وحالة الحجز خطوة بخطوة.":
+    "تابع طلبك في خدماتي: العروض التي وصلتك، وحالة الحجز خطوة بخطوة.":
       "Track your request on Khadamati: the offers you received and the booking status step by step.",
-    "بنحمّل بيانات طلبك…": "Loading your request…",
-    "بنجيب طلباتك…": "Loading your requests…",
-    "بنحمّل الطلب…": "Loading the request…",
+    "جارٍ تحميل بيانات طلبك…": "Loading your request…",
+    "جارٍ جلب طلباتك…": "Loading your requests…",
+    "جارٍ تحميل الطلب…": "Loading the request…",
     "تتابع طلبك من حسابك": "Track your request from your account",
-    "طلباتك والعروض اللي وصلتك مربوطة بحسابك. الدخول بكود على بريدك وبياخد ثانية.":
+    "طلباتك والعروض التي وصلتك مربوطة بحسابك. الدخول بكود على بريدك وبياخد ثانية.":
       "Your requests and offers are tied to your account. Sign in with a code sent to your email; it takes a second.",
-    "مفيش طلبات لسه": "No requests yet",
-    "ابعت طلبك الأول، وهتلاقي العروض اللي توصلك هنا.": "Send your first request and the offers you receive will appear here.",
+    "لا توجد طلبات بعد": "No requests yet",
+    "أرسل طلبك الأول، وستجد العروض التي تصلك هنا.": "Send your first request and the offers you receive will appear here.",
     "طلب جديد": "New request",
     "حالة الطلب": "Request status",
     "الطلب مفتوح لمقدمي الخدمة": "Request open to providers",
-    "لسه مفيش عروض": "No offers yet",
-    "مقدمو خدمة بعد التحقق من بياناتهم في قسمك بيشوفوا طلبك دلوقتي. أول ما يوصل عرض هتلاقيه هنا، وهنبعتلك إشعار.":
+    "لا توجد عروض بعد": "No offers yet",
+    "مقدّمو خدمة بعد التحقق من بياناتهم في قسمك يرون طلبك الآن. فور وصول عرض ستجده هنا، وسنرسل إليك إشعارًا.":
       "Verified providers in your category can see your request now. The first offer will appear here and we will notify you.",
     "تفاصيل الطلب": "Request details",
     "رقم الطلب": "Request number",
@@ -103,23 +103,23 @@
     "شامل": "Includes",
     "غير شامل": "Excludes",
     "العرض ساري لحد": "Offer valid until",
-    "اختار العرض ده": "Choose this offer",
+    "اختر هذا العرض": "Choose this offer",
     "قيمة الخدمة": "Service amount",
     "عمولة المنصة": "Platform commission",
     "الإجمالي المطلوب": "Total due",
     "الموعد": "Appointment",
     "حالة الدفع": "Payment status",
     "تأكيد إتمام الخدمة": "Confirm service completion",
-    "تتبع الطلب محتاج تشغيل الجافاسكريبت": "Tracking needs JavaScript",
-    "صفحة التتبع بتجيب حالة طلبك من حسابك بالجافاسكريبت. شغّله أو افتح الموقع من متصفح حديث.":
+    "تتبّع الطلب يحتاج تشغيل الجافاسكريبت": "Tracking needs JavaScript",
+    "صفحة التتبّع تجلب حالة طلبك من حسابك بالجافاسكريبت. شغّله أو افتح الموقع من متصفح حديث.":
       "The tracking page loads your request status with JavaScript. Enable it or open the site in a modern browser.",
-    "مش قادرين نحمّل الطلب ده": "We can't load this request",
-    "يمكن الرابط غلط أو الطلب مش بتاعك.": "The link may be wrong or the request isn't yours.",
+    "تعذّر تحميل هذا الطلب": "We can't load this request",
+    "قد يكون الرابط غير صحيح أو الطلب ليس لك.": "The link may be wrong or the request isn't yours.",
 
     /* ===== company.html ===== */
     "تسجيل شركة | خدماتي": "Company registration | Khadamati",
     "سجّل شركتك": "Register your company",
-    "بعد التحقق من بياناتك والسجل التجاري، تقدر تستلم طلبات الخدمة في محافظتك وتقدّم عروضك.":
+    "بعد التحقق من بياناتك والسجل التجاري، يمكنك استلام طلبات الخدمة في محافظتك وتقديم عروضك.":
       "After your details and commercial register are verified, you can receive service requests in your governorate and submit offers.",
     "بريد الشركة": "Company email",
     "كود التحقق": "Verification code",
@@ -132,7 +132,7 @@
     "سياسة الخصوصية": "Privacy policy",
     "، وعلى عمولة المنصة": ", and to the platform commission of",
     "على قيمة كل خدمة منفّذة، وبند فضّ النزاعات.": "on every completed service, and to the disputes clause.",
-    "ابعتلي كود التحقق": "Send me the verification code",
+    "أرسل لي كود التحقق": "Send me the verification code",
     "عندك حساب عميل بالفعل؟": "Already have a customer account?",
     "ادخل من هنا": "Sign in here",
     "بعتناه على": "We sent it to",
@@ -175,7 +175,7 @@
     "ملفك قيد المراجعة": "Your file is under review",
     "سجّل شركتك الأول": "Register your company first",
     "تسجيل شركة": "Register a company",
-    "ما فيه طلبات مفتوحة دلوقتي": "No open requests right now",
+    "لا توجد طلبات مفتوحة حاليًا": "No open requests right now",
     "ما قدّمت عروضًا بعد": "You haven't submitted any offers yet",
     "جارٍ تحميل الطلبات…": "Loading requests…",
     "جارٍ تحميل عروضك…": "Loading your offers…",
@@ -206,7 +206,7 @@
     "استلم طلبات الخدمة في محافظتك وقدّم عرضك": "Receive service requests in your governorate and submit your offer",
     "ملف شركة موثّق بالسجل التجاري والرقم الضريبي": "A company file verified with the commercial register and tax number",
     "محادثة مع العميل وحالة الحجز في مكان واحد": "Chat with the customer and the booking status in one place",
-    "باستخدامك خدماتي، بتوافق على": "By using Khadamati you agree to the",
+    "باستخدامك خدماتي، توافق على": "By using Khadamati you agree to the",
     "أوافق على": "I agree to the",
     "وسياسة الخصوصية.": "and the Privacy policy.",
     "عندك شركة أو مؤسسة؟": "Have a company or business?",

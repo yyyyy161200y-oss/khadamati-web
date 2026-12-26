@@ -14,82 +14,82 @@
     "زائر": "Guest",
     "محمي": "Protected",
     "ضمان الدفع": "Payment protection",
-    "أهلاً بيك في خدماتي": "Welcome to Khadamati",
+    "أهلاً بك في خدماتي": "Welcome to Khadamati",
     "أو كمّل من الموقع:": "Or continue on the site:",
     "عندك حساب بالفعل؟": "Already have an account?",
     "عندك شركة أو مؤسسة؟": "Have a company or business?",
     "سجّل شركتك في خدماتي": "Register your company on Khadamati",
     "سجّل كمقدم خدمة": "Register as a service provider",
-    "سجّل دخولك الأول": "Sign in first",
+    "سجّل الدخولك الأول": "Sign in first",
     "شروط الاستخدام": "Terms of use",
     "سياسة الخصوصية": "Privacy policy",
     "أوافق على": "I agree to the",
     "وببند فضّ النزاعات.": "and to the disputes clause.",
-    "باستخدامك خدماتي، بتوافق على": "By using Khadamati you agree to the",
+    "باستخدامك خدماتي، توافق على": "By using Khadamati you agree to the",
     "٥٪": "5%",
 
     /* ===== الرئيسية ===== */
-    "إزاي بيمشي طلبك": "How your request works",
-    "اختار الخدمة وابعت طلبك": "Pick the service and send your request",
-    "اختار القسم أو اكتب اسم الخدمة في البحث، واملأ تفاصيل الطلب: الوصف، المحافظة والمنطقة، والميزانية التقريبية. أول ما تبعت الطلب بيوصلك عروض من مقدمين بيتم التحقق من بياناتهم.":
+    "كيف يسير طلبك": "How your request works",
+    "اختر الخدمة وأرسل طلبك": "Pick the service and send your request",
+    "اختر القسم أو اكتب اسم الخدمة في البحث، وأكمل تفاصيل الطلب: الوصف، والمحافظة والمنطقة، والميزانية التقريبية. وفور إرسال الطلب تصلك عروض من مقدّمين يتم التحقق من بياناتهم.":
       "Pick a category or search for the service, then fill in the request: description, governorate and area, and the approximate budget. As soon as you send it, verified providers send you offers.",
-    "مقدمو الخدمة بيبعتوا عروضهم وأسعارهم على طلبك.": "Service providers send their offers and prices on your request.",
-    "اختار وادفع بأمان": "Choose and pay safely",
-    "المبلغ بيتحجز في الضمان لحد ما الخدمة تخلص.": "The amount is held in escrow until the service is completed.",
+    "مقدمو الخدمة يرسلوا عروضهم وأسعارهم على طلبك.": "Service providers send their offers and prices on your request.",
+    "اختر وادفع بأمان": "Choose and pay safely",
+    "يُحتجز المبلغ في الضمان حتى إتمام الخدمة.": "The amount is held in escrow until the service is completed.",
     "تابع وقيّم": "Follow up and rate",
-    "تابع الحالة والرسائل، وبعد التنفيذ بيتحرر المبلغ لمقدم الخدمة.":
+    "تابع الحالة والرسائل، وبعد التنفيذ يُحرَّر المبلغ لمقدّم الخدمة.":
       "Follow the status and messages; after completion the amount is released to the provider.",
     "الأقسام — دوس على أي قسم": "Categories — tap any category",
     "عرض 10 من 27 قسم": "Showing 10 of 27 categories",
-    "كلها متاحة للتصفح من غير حساب": "All of it can be browsed without an account",
-    "اتفرج على الأقسام والخدمات كلها من غير حساب. لما تحب تطلب أو تتابع طلبك، بنطلب منك تسجّل — بكود على بريدك، دقيقة واحدة.":
+    "كلها متاحة للتصفح دون حساب": "All of it can be browsed without an account",
+    "تصفّح الأقسام والخدمات كلها دون حساب. وعند رغبتك في الطلب أو متابعة طلبك نطلب منك التسجيل — بكود على بريدك، في دقيقة واحدة.":
       "Browse all categories and services without an account. When you want to request or track a request, we ask you to sign in — with a code sent to your email, one minute.",
-    "الاعتماد معناه: مراجعة بيانات الهوية والسجل التجاري (للشركات)، وإثبات الخبرة في القسم اللي بيقدموا فيه، وتعهد بمواعيد الرد على الطلبات. الاعتماد بيتحدّث كل سنة.":
+    "الاعتماد يعني: مراجعة بيانات الهوية والسجل التجاري (للشركات)، وإثبات الخبرة في القسم الذي يعملون فيه، وتعهد بمواعيد الرد على الطلبات. ويُجدَّد الاعتماد سنويًا.":
       "Verification means: a review of identity details and the commercial register (for companies), proof of experience in the category they serve, and a commitment to response times. Verification is renewed every year.",
-    "مين اللي بيقدم الخدمة؟": "Who provides the service?",
-    "مقدمون بيتم التحقق من هويتهم وسجلهم وإثبات خبرتهم قبل ما يظهروا على المنصة. التسجيل مفتوح دلوقتي، وأول ما يتم اعتماد مقدمين في محافظتك هيظهروا هنا.":
+    "من يقدّم الخدمة؟": "Who provides the service?",
+    "مقدّمون يتم التحقق من هويتهم وسجلهم وإثبات خبرتهم قبل ظهورهم على المنصة. التسجيل مفتوح الآن، وفور اعتماد مقدّمين في محافظتك سيظهرون هنا.":
       "Providers are verified for identity, record and experience before they appear on the platform. Registration is open now, and once providers in your governorate are approved they will appear here.",
     "هل الأسعار نهائية؟": "Are the prices final?",
-    "السعر اللي بيوصلك في العرض هو سعر الخدمة زي ما مقدم الخدمة حدده، وبتشوف تفاصيله (اللي شامل واللي مش شامل والمدة) قبل ما تختار.":
+    "السعر الوارد في العرض هو سعر الخدمة كما حدده مقدّم الخدمة، وتطّلع على تفاصيله (ما يشمل وما لا يشمل والمدة) قبل الاختيار.":
       "The price in an offer is the service price as set by the provider, and you see its details (what is included, what is excluded and the duration) before you choose.",
     "التسجيل إجباري؟": "Is registration required?",
-    "تقدر تتصفح كل الخدمات والأقسام ومقدمي الخدمة من غير تسجيل. التسجيل بكود تحقق مطلوب بس لما تبعت طلب أو تتابعه.":
+    "يمكنك تصفح كل الخدمات والأقسام ومقدمي الخدمة دون تسجيل. التسجيل بكود تحقق مطلوب فقط عند إرسال طلب أو متابعته.":
       "You can browse all services, categories and providers without registering. Registration with a verification code is needed only when you send or track a request.",
     "أقدر أتابع طلبي؟": "Can I track my request?",
-    "أيوه، من صفحة «تتبع طلبك» أو من حسابك بتشوف حالة الطلب والعروض اللي وصلتك وكل خطوة في الحجز.":
+    "نعم، من صفحة «تتبع طلبك» أو من حسابك تستطيع رؤية حالة الطلب والعروض التي وصلتك وكل خطوة في الحجز.":
       "Yes — from the Track your request page or your account you see the request status, the offers you received and every step of the booking.",
-    "إزاي أطلب خدمة؟": "How do I request a service?",
-    "اختار القسم واكتب تفاصيل الخدمة وميزانيتك.": "Pick a category and describe the service you need.",
-    "ابعت طلبك": "Send your request",
-    "المبلغ بيتحجز لحد التسليم": "The amount is held until delivery",
-    "لسه مفيش مقدمين في محافظتك": "No providers in your governorate yet",
-    "بنفتح باب التسجيل لمقدمي الخدمة. كل مقدم بيتم التحقق من هويته ومستنداته قبل ما يظهر على المنصة — وأول ما يتم اعتماد مقدمين في محافظتك هيظهروا هنا.":
+    "كيف أطلب خدمة؟": "How do I request a service?",
+    "اختر القسم واكتب تفاصيل الخدمة وميزانيتك.": "Pick a category and describe the service you need.",
+    "أرسل طلبك": "Send your request",
+    "المبلغ يُحتجز حتى التسليم": "The amount is held until delivery",
+    "لا يوجد مقدّمو خدمة في محافظتك بعد": "No providers in your governorate yet",
+    "باب التسجيل مفتوح لمقدّمي الخدمة. يتم التحقق من هوية كل مقدّم ومستنداته قبل ظهوره على المنصة — وفور اعتماد مقدّمين في محافظتك سيظهرون هنا.":
       "Registration is open for service providers. Every provider is verified for identity and documents before appearing on the platform — and once providers in your governorate are approved they will appear here.",
-    "بتتصفح كزائر": "You are browsing as a guest",
-    "بتتصفح كزائر — تقدر تدخل في أي وقت": "You are browsing as a guest — you can sign in at any time",
+    "أنت تتصفح كزائر": "You are browsing as a guest",
+    "أنت تتصفح كزائر — يمكنك الدخول في أي وقت": "You are browsing as a guest — you can sign in at any time",
 
     /* ===== الخدمات / الأقسام ===== */
-    "القسم ده مش موجود": "This category doesn't exist",
-    "يمكن الرابط قديم أو القسم اتغير. اتصفح كل الأقسام واختار اللي يناسبك.":
+    "هذا القسم غير موجود": "This category doesn't exist",
+    "قد يكون الرابط قديمًا أو تغيّر القسم. تصفّح كل الأقسام واختر ما يناسبك.":
       "The link may be old or the category changed. Browse all categories and pick what suits you.",
-    "مقدم الخدمة ده مش متاح": "This provider isn't available",
-    "يمكن الرابط قديم أو الحساب مش منشور دلوقتي. اتصفح مقدمي خدمة بعد التحقق من بياناتهم واختار من بينهم.":
+    "مقدّم الخدمة هذا غير متاح": "This provider isn't available",
+    "قد يكون الرابط قديمًا أو الحساب غير منشور حاليًا. تصفّح مقدّمي خدمة بعد التحقق من بياناتهم واختر من بينهم.":
       "The link may be old or the account isn't listed right now. Browse verified providers and pick one.",
     "اطلب الخدمة": "Request the service",
     "3 خدمة": "3 services",
 
     /* ===== صفحة الطلب ===== */
-    "صِف ما تحتاجه بالتفصيل وحدّد الموعد المناسب. عند إرسال الطلب يصل إلى مقدمي الخدمة الذين تم التحقق من بياناتهم في القسم نفسه.":
+    "صِف ما تحتاجه بالتفصيل وحدّد الموعد المناسب. عند إرسال الطلب يصل إلى مقدّمي الخدمة الذين تم التحقق من بياناتهم في القسم نفسه.":
       "Describe what you need in detail and pick a suitable date. When you send it, the request reaches verified providers in the same category.",
     "اسم صاحب الطلب": "Requester name",
     "رقم التواصل": "Contact number",
     "هاتف التواصل": "Contact phone",
     "اختر المحافظة": "Choose the governorate",
-    "تقدر تتابع حالة الطلب والعروض من صفحة «تتبع طلبك» بعد الإرسال.":
+    "يمكنك تتابع حالة الطلب والعروض من صفحة «تتبع طلبك» بعد الإرسال.":
       "You can follow the request status and offers from the Track your request page after sending.",
 
     /* ===== لوحة مقدم الخدمة ===== */
-    "اللوحة دي لحساب الشركة أو مقدم الخدمة.": "This panel is for a company or service-provider account.",
+    "هذه اللوحة مخصّصة لحساب الشركة أو مقدّم الخدمة.": "This panel is for a company or service-provider account.",
     "جارٍ تحميل بيانات ملفك…": "Loading your file…",
     "حالة الطلب الآن:": "Request status now:",
     "قيد المراجعة": "Under review",
@@ -101,12 +101,12 @@
     "(١٠ أرقام)": "(10 digits)",
     "(اختر واحدًا على الأقل)": "(choose at least one)",
     "(PDF أو صورة، حتى ٥ ميجا)": "(PDF or image, up to 5 MB)",
-    ". بنراجع السجل التجاري والرقم الضريبي، وهنبلغك على بريدك أول ما يتم التحقق. بعدها تقدر تشوف الطلبات المفتوحة في محافظتك وتقدّم عروضك.":
+    ". نراجع السجل التجاري والرقم الضريبي، وسنبلغك على بريدك فور التحقق. بعد ذلك يمكنك الاطلاع على الطلبات المفتوحة في محافظتك وتقديم عروضك.":
       ". We review the commercial register and tax number and notify you by email once verified. After that you can see open requests in your governorate and submit your offers.",
-    "المراجعة بتاخد عادة يوم عمل واحد. هنبلغك على بريدك أول ما تخلص.":
+    "تستغرق المراجعة عادة يوم عمل واحد، وسنبلغك على بريدك فور الانتهاء.":
       "Review usually takes one business day. We will notify you by email once it is done.",
-    "الصفحة اللي بتدور عليها مش موجودة": "The page you are looking for doesn't exist",
-    "يمكن الرابط اتغيّر أو الخدمة اتشالت. ابحث عن اللي محتاجه، أو اختار قسم من الأقسام اللي تحت.":
+    "الصفحة التي تبحث عنها غير موجودة": "The page you are looking for doesn't exist",
+    "قد يكون الرابط قد تغيّر أو أُزيلت الخدمة. ابحث عمّا تحتاجه، أو اختر قسمًا من الأقسام أدناه.":
       "The link may have changed or the service was removed. Search for what you need, or pick a category below.",
     "الرجوع للرئيسية": "Back to home",
     "، وعلى مشاركة تفاصيل الطلب مع مقدمي الخدمة المتحقق من بياناتهم في قسمه، وأقرّ بعمولة المنصة":
@@ -124,12 +124,12 @@
     "ابحث عن خدمة… مثل: صيانة تكييف، سباكة، تنظيف شقة": "Search for a service… e.g. AC maintenance, plumbing, apartment cleaning",
     "اسم الشارع ورقم العقار والعلامة المميزة": "Street name, building number and a landmark",
     "اسمك": "Your name",
-    "اكتب المشكلة أو الخدمة المطلوبة بالتفصيل، وأي حاجة تساعد مقدم الخدمة.":
+    "اكتب المشكلة أو الخدمة المطلوبة بالتفصيل، وأي معلومات تساعد مقدّم الخدمة.":
       "Describe the problem or the service you need in detail, and anything that helps the provider.",
-    "الاسم اللي يتواصل بيه مقدم الخدمة": "The name the provider will use to contact you",
+    "الاسم الذي يتواصل بيه مقدم الخدمة": "The name the provider will use to contact you",
     "القائمة": "Menu",
     "الولاية، الشارع، رقم المبنى": "Wilayat, street, building number",
-    "ايش بيشمله عرضك وايش بيتم في الزيارة": "What your offer includes and what happens on the visit",
+    "ما يشملها عرضك وما يتم في الزيارة": "What your offer includes and what happens on the visit",
     "فلترة مقدمي الخدمة بالقسم": "Filter providers by category",
     "فلترة مقدمي الخدمة بالمحافظة": "Filter providers by governorate",
     "قطع الغيار، الضمان…": "Spare parts, warranty…",
@@ -149,7 +149,7 @@
     "اسحب كل الرصيد": "Withdraw the full balance",
     "بيانات الاستلام": "Payout details",
     "إرسال طلب السحب": "Send the withdrawal request",
-    "الطلب بيتراجع من فريق خدماتي، والمبلغ بيتحوّل بعد الاعتماد.":
+    "يُراجع الطلب من فريق خدماتي، ويُحوَّل المبلغ بعد الاعتماد.":
       "The request is reviewed by the Khadamati team and the amount is transferred after approval.",
     "الحالة:": "Status:",
     "قيد المراجعة": "Pending review",

@@ -17,7 +17,7 @@
 <link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css?v=20261226a">
+<link rel="stylesheet" href="style.css?v=20261226d">
 <style>
   .pv-wrap{max-width:1040px;margin:0 auto;padding:26px 18px 60px}
   .pv-tabs{display:flex;gap:8px;margin:18px 0}
@@ -46,11 +46,11 @@
   <div id="pvBody"></div>
 </main>
 
-<script src="app.js?v=20261226a"></script>
-<script src="i18n.js?v=20261226a"></script>
-<script src="i18n-more.js?v=20261226a"></script>
-<script src="i18n-data.js?v=20261226a"></script>
-<script src="i18n-ui.js?v=20261226a"></script>
+<script src="app.js?v=20261226d"></script>
+<script src="i18n.js?v=20261226d"></script>
+<script src="i18n-more.js?v=20261226d"></script>
+<script src="i18n-data.js?v=20261226d"></script>
+<script src="i18n-ui.js?v=20261226d"></script>
 <script>
 (function () {
   "use strict";
@@ -62,7 +62,7 @@
   var cfg = {}, provider = null, view = "requests";
 
   if (!K.hasSession()) {
-    body.innerHTML = K.emptyState("سجّل دخولك الأول", "اللوحة دي لحساب الشركة أو مقدم الخدمة.", "login.html?next=company-panel.html", "تسجيل الدخول", "shield-check");
+    body.innerHTML = K.emptyState("سجّل الدخولك الأول", "هذه اللوحة مخصّصة لحساب الشركة أو مقدّم الخدمة.", "login.html?next=company-panel.html", "تسجيل الدخول", "shield-check");
     return;
   }
   if (K.accountType && K.accountType() === "customer") {
@@ -88,9 +88,9 @@
     return c ? c.name : (id || "—");
   }
   function reqErr(err, fallback) {
-    if (err && err.status === 404) return "الطلب مش متاح لك — يا إما تصنيفه أو منطقته خارج نطاق شركتك، أو اتقفل.";
+    if (err && err.status === 404) return "الطلب غير متاح لك — إمّا أن تصنيفه أو منطقته خارج نطاق شركتك، أو أنه أُغلق.";
     if (err && err.status === 403) return err.message || "ما عندك صلاحية لهذه الخطوة.";
-    if (err && err.status >= 500) return "خدمة الطلبات مش متاحة دلوقتي. جرّب بعد لحظات.";
+    if (err && err.status >= 500) return "خدمة الطلبات غير متاحة حاليًا. حاول بعد لحظات.";
     return (err && err.message) || fallback;
   }
 
@@ -116,7 +116,7 @@
     if (!provider) {
       sub.textContent = "ما عندك ملف شركة مرتبط بحسابك بعد.";
       body.innerHTML = '<div class="pv-card"><h3>سجّل شركتك الأول</h3>' +
-        '<p class="small muted">لازم بيانات الشركة والسجل التجاري والرقم الضريبي، وبعد المراجعة تقدر تستلم الطلبات.</p>' +
+        '<p class="small muted">تتطلب بيانات الشركة والسجل التجاري والرقم الضريبي، وبعد المراجعة يمكنك استلام الطلبات.</p>' +
         '<div class="pv-actions"><a class="btn btn-primary" href="company.html">تسجيل شركة</a></div></div>';
       return;
     }
@@ -125,7 +125,7 @@
       body.innerHTML = '<div class="pv-note ' + (provider.status === "rejected" ? "bad" : "warn") + '">' +
         (provider.status === "rejected"
           ? "ملفك مرفوض. راجع بيانات الشركة والمستندات، وعدّلها ثم أرسلها للمراجعة مرة أخرى."
-          : "ملفك قيد المراجعة. أول ما يتم التحقق من السجل التجاري والرقم الضريبي، هتقدر تشوف الطلبات المفتوحة وتقدّم عروضك.") +
+          : "ملفك قيد المراجعة. فور التحقق من السجل التجاري والرقم الضريبي يمكنك الاطلاع على الطلبات المفتوحة وتقديم عروضك.") +
         "</div>" + providerCard();
       return;
     }
@@ -170,7 +170,7 @@
     K.api("/requests").then(function (res) {
       var list = (res && res.data) || [];
       if (!list.length) {
-        host.innerHTML = K.emptyState("ما فيه طلبات مفتوحة دلوقتي", "الطلبات الجديدة في تصنيفاتك ومناطقك هتظهر هنا أول ما توصل.", null, null, "search");
+        host.innerHTML = K.emptyState("لا توجد طلبات مفتوحة حاليًا", "الطلبات الجديدة في تصنيفاتك ومناطقك ستظهر هنا أول ما توصل.", null, null, "search");
         return;
       }
       host.innerHTML = list.map(function (r) {
@@ -242,7 +242,7 @@
           '<input type="date" id="of-exp-' + id + '" value="' + soonStr + '"></div>' +
       '</div>' +
       '<div class="field"><label class="field-label" for="of-desc-' + id + '">وصف العرض <span class="field-hint" style="display:inline">(مطلوب)</span></label>' +
-        '<textarea id="of-desc-' + id + '" rows="3" placeholder="ايش بيشمله عرضك وايش بيتم في الزيارة"></textarea></div>' +
+        '<textarea id="of-desc-' + id + '" rows="3" placeholder="ما يشملها عرضك وما يتم في الزيارة"></textarea></div>' +
       '<div class="grid-2">' +
         '<div class="field"><label class="field-label" for="of-inc-' + id + '">يشمل</label><input type="text" id="of-inc-' + id + '" placeholder="قطع الغيار، الضمان…"></div>' +
         '<div class="field"><label class="field-label" for="of-exc-' + id + '">لا يشمل</label><input type="text" id="of-exc-' + id + '" placeholder="أعمال إضافية…"></div>' +
@@ -273,7 +273,7 @@
       btn.disabled = true; btn.textContent = "جارٍ الإرسال…";
       K.api("/requests/" + id + "/offers", { body: payload }).then(function () {
         K.toast("تم إرسال عرضك");
-        box.innerHTML = '<p class="pv-note ok">تم إرسال العرض. تقدر تتابعه من تبويب «عروضي».</p>';
+        box.innerHTML = '<p class="pv-note ok">تم إرسال العرض. يمكنك تتابعه من تبويب «عروضي».</p>';
       }).catch(function (err) {
         btn.disabled = false; btn.textContent = "إرسال العرض";
         errEl.textContent = reqErr(err, "تعذّر إرسال العرض.");
@@ -312,11 +312,11 @@
             "</div>" +
             '<div class="field"><label class="field-label" for="wdNote">بيانات الاستلام <span class="field-hint" style="display:inline">(اختياري)</span></label>' +
               '<textarea id="wdNote" rows="2" placeholder="مثال: رقم محفظة إلكترونية أو اسم صاحب الحساب"></textarea>' +
-              '<span class="field-hint">اكتب بيانات الاستلام لو مختلف عن المسجل عندنا، والفريق بيتواصل معاك قبل التحويل.</span></div>' +
+              '<span class="field-hint">اكتب بيانات الاستلام إن اختلفت عمّا هو مسجّل لدينا، وسيتواصل معك الفريق قبل التحويل.</span></div>' +
             '<div class="pv-actions"><button class="btn btn-primary" type="submit" id="wdSubmit">إرسال طلب السحب</button></div>' +
             '<div id="wdMsg" aria-live="polite"></div>' +
           "</form>" +
-          '<p class="tiny muted" style="margin-top:10px">الطلب بيتراجع من فريق خدماتي، والمبلغ بيتحوّل بعد الاعتماد.</p>' +
+          '<p class="tiny muted" style="margin-top:10px">يُراجع الطلب من فريق خدماتي، ويُحوَّل المبلغ بعد الاعتماد.</p>' +
         "</div>";
 
       var form = document.getElementById("wdForm");
@@ -347,7 +347,7 @@
           var st = d.status || "pending";
           msg.innerHTML = '<div class="pv-note ok" style="margin-top:12px">تم إرسال طلب السحب' +
             (d.id ? " برقم #" + K.esc(String(d.id)) : "") + " بمبلغ " + money(minor) + "." +
-            '<br><span class="tiny">الحالة: ' + K.esc(statusAr(st)) + ". تقدر تتابع حالته مع فريق خدماتي.</span></div>";
+            '<br><span class="tiny">الحالة: ' + K.esc(statusAr(st)) + ". يمكنك تتابع حالته مع فريق خدماتي.</span></div>";
           btn.disabled = false; btn.textContent = "إرسال طلب السحب";
           form.reset();
         }).catch(function (err) {
@@ -366,10 +366,10 @@
 
   function payoutErr(err) {
     if (!err) return "تعذّر إرسال الطلب. جرّب تاني.";
-    if (err.status === 401) return "جلسة الدخول انتهت. سجّل دخول من جديد وكمّل.";
+    if (err.status === 401) return "جلسة الدخول انتهت. سجّل الدخول من جديد وكمّل.";
     if (err.status === 403) return err.message || "ما عندك صلاحية للسحب — الملف لازم يكون معتمد.";
     if (err.status === 400 || err.status === 422) return err.message || "بيانات الطلب غير صحيحة. راجع المبلغ.";
-    if (err.status >= 500) return "خدمة السحب مش متاحة دلوقتي. جرّب بعد شوية.";
+    if (err.status >= 500) return "خدمة السحب غير متاحة حاليًا. حاول بعد قليل.";
     return err.message || "تعذّر إرسال الطلب. جرّب تاني.";
   }
 

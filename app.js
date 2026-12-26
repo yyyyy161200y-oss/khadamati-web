@@ -79,7 +79,7 @@
     function mix(c) { return Math.round(c + (255 - c) * amount); }
     return "rgb(" + mix(r) + "," + mix(g) + "," + mix(b) + ")";
   }
-  /* ستايل جاهز للعنصر اللي جواه رسم القسم */
+  /* ستايل جاهز للعنصر الذي جواه رسم القسم */
   function catStyle(id) {
     var c = CAT_COLOR[id];
     if (!c) return "";
@@ -132,7 +132,7 @@
   function api(path, opts) {
     opts = opts || {};
     var headers = { "content-type": "application/json" };
-    /* العملة بتتبعت كـ?currency= بس. الهيدر X-Display-Currency بيكسر الـCORS
+    /* العملة بتتبعت كـ?currency= فقط. الهيدر X-Display-Currency بيكسر الـCORS
        (preflight مرفوض من السيرفر) فمش بنستخدمه. */
     var displayCurrency = currencyCode();
     if (displayCurrency && !/[?&]currency=/.test(path)) {
@@ -157,7 +157,7 @@
         return data;
       });
     }, function () {
-      var err = new Error("مش قادرين نوصل للسيرفر. اتأكد من الإنترنت وجرّب تاني.");
+      var err = new Error("تعذّر الوصول إلى الخادم. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.");
       err.status = 0;
       throw err;
     });
@@ -166,8 +166,8 @@
   /* رسالة مفهومة لما السيرفر يقع أو يرجع 5xx — مش نص الخطأ الخام */
   function apiErrorText(err, fallback) {
     if (!err) return fallback || "حصلت مشكلة غير متوقعة.";
-    if (err.status === 0) return "مش قادرين نوصل للسيرفر. اتأكد من الإنترنت وجرّب تاني.";
-    if (err.status >= 500) return "خدمة الطلبات مش متاحة دلوقتي. جرّب تحديث الصفحة بعد لحظات.";
+    if (err.status === 0) return "تعذّر الوصول إلى الخادم. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.";
+    if (err.status >= 500) return "خدمة الطلبات غير متاحة حاليًا. حدّث الصفحة بعد لحظات.";
     return err.message || fallback || "حصلت مشكلة غير متوقعة.";
   }
 
@@ -178,7 +178,7 @@
         if (cached && cached.at && Date.now() - cached.at < 2 * 60 * 1000) { applyCurrencyInfo(cached.data); return Promise.resolve(cached.data); }
       } catch (e) {}
     }
-    /* cache-buster عشان مفيش رد قديم متخزن (المحافظات/العملات بتتغير) */
+    /* cache-buster من أجل لا توجد رد قديم متخزن (المحافظات/العملات بتتغير) */
     return api("/config?_=" + Date.now(), { auth: false }).then(function (res) {
       var data = res && res.data ? res.data : {};
       applyCurrencyInfo(data);
@@ -194,7 +194,7 @@
   }
 
   /* ---------- format ---------- */
-  /* المسار الحقيقي للدفع — مكان واحد بس (عقد الباك إند) */
+  /* المسار الحقيقي للدفع — مكان واحد فقط (عقد الباك إند) */
   var PAY_ROUTE = "/bookings/:id/mock-pay";
   function payBooking(bookingId, outcome) {
     return api(PAY_ROUTE.replace(":id", encodeURIComponent(bookingId)), {
@@ -204,7 +204,7 @@
       var d = (res && res.data) || {};
       var b = d.booking || d;
       if (b && b.paymentStatus && b.paymentStatus !== "success") {
-        var e = new Error("الدفع ما تمّش. تقدر تجرّب تاني.");
+        var e = new Error("الدفع ما تمّش. يمكنك تجرّب تاني.");
         e.retry = true;
         throw e;
       }
@@ -212,11 +212,11 @@
       return res || true;
     });
   }
-  /* مسار تأكيد الإتمام — مستني العقد من الباك إند. أول ما يتحدد الزرار هيظهر لوحده. */
+  /* مسار تأكيد الإتمام — بانتظار العقد من الباك إند. أول ما يتحدد الزرار سيظهر لوحده. */
   var COMPLETE_ROUTE = "/bookings/:id/action";
   function completeBooking(bookingId) {
     if (!COMPLETE_ROUTE) {
-      toast("تأكيد الإتمام مش متاح دلوقتي.");
+      toast("تأكيد الإتمام غير متاح حاليًا.");
       return Promise.resolve(null);
     }
     return api(COMPLETE_ROUTE.replace(":id", encodeURIComponent(bookingId)), { method: "POST", body: { action: "complete" } }).then(function (res) {
@@ -290,7 +290,7 @@
     var txt = new Intl.NumberFormat("ar-EG-u-nu-latn", { minimumFractionDigits: 0, maximumFractionDigits: dec }).format(value);
     return txt + " " + currencySymbol(code);
   }
-  /* ميزانية اختيارية: لو مفيش ميزانية محددة بنكتب ده بدل أصفار */
+  /* ميزانية اختيارية: عند عدم تحديد ميزانية نعرض هذه العبارة بدل الأصفار */
   function budgetText(min, max) {
     var a = Number(min) || 0, b = Number(max) || 0;
     if (!a && !b) return "بدون ميزانية محددة";
@@ -345,7 +345,7 @@
 
   /* ---------- chrome ---------- */
   function currencyOptions(selected) {
-    /* مفيش جنيه مصري في المبدّل (السوق عُماني)، وباقي العملات اللي في rates */
+    /* لا توجد جنيه مصري في المبدّل (السوق عُماني)، وباقي العملات الذي في rates */
     var list = (CUR_STATE.rates && CUR_STATE.rates.length)
       ? CUR_STATE.rates.filter(function (r) { return r && r.code && r.code !== "EGP"; })
       : [{ code: "OMR" }, { code: "SAR" }, { code: "AED" }, { code: "USD" }, { code: "EUR" }];
@@ -408,7 +408,7 @@
       '<li><a href="track.html">تتبع طلبك</a></li>' +
       "</ul></div>" +
       "<div><h4>مساعدة</h4><ul>" +
-      '<li><a href="index.html#how">إزاي بيشتغل؟</a></li>' +
+      '<li><a href="index.html#how">كيف يعمل؟</a></li>' +
       '<li><a href="index.html#faq">أسئلة متكررة</a></li>' +
       "</ul></div>" +
       "</div>" +
@@ -471,7 +471,7 @@
   }
 
   window.KH = {
-    /* مكان واحد بس لمسار الدفع. لسه مش متوصل — مستني عقد المسار من الباك إند. */
+    /* مكان واحد فقط لمسار الدفع. لم غير موصول — بانتظار عقد المسار من الباك إند. */
     PAY_ROUTE: PAY_ROUTE,
     COMPLETE_ROUTE: COMPLETE_ROUTE,
     completeBooking: completeBooking,

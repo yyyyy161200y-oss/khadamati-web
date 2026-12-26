@@ -21,7 +21,7 @@
     "ابحث": "Search",
     "كل الأقسام": "All categories",
     "مساعدة": "Help",
-    "إزاي بيشتغل؟": "How it works?",
+    "كيف يعمل؟": "How it works?",
     "أسئلة متكررة": "FAQ",
     "طلباتي وحجوزاتي": "My requests & bookings",
     "الأسعار بالريال العماني — يمكنك تغيير العملة من أعلى الصفحة": "Prices are in Omani Rial — you can change the currency at the top of the page",
@@ -30,16 +30,16 @@
 
     /* ===== الرئيسية ===== */
     "خدمات منزلية في محافظتك": "Home services in your governorate",
-    "اطلب أي خدمة لبيتك": "Request any service for your home",
-    "وسيبنا ندور لك على": "and let us find you the",
+    "اطلب أي خدمة لمنزلك": "Request any service for your home",
+    "ودعنا نجد لك": "and let us find you the",
     "الأفضل": "best",
-    "صيانة، تنظيف، سباكة، كهرباء، نقل أثاث، مشاوير وأكتر. اكتب اللي محتاجه، استلم عروض بأسعار واضحة، واختار الأنسب ليك.":
+    "صيانة، تنظيف، سباكة، كهرباء، نقل أثاث ومشاوير وغيرها. اكتب ما تحتاجه، واستلم عروضًا بأسعار واضحة، واختر الأنسب لك.":
       "Maintenance, cleaning, plumbing, electrical work, furniture moving, errands and more. Describe what you need, receive offers with clear prices, and pick what suits you.",
     "قسم خدمة": "Service categories",
     "خدمة متاحة": "Available services",
     "محافظة": "Governorates",
     "مقدم خدمة": "Service providers",
-    "طلبك بيتابع معاك": "Your request stays with you",
+    "طلبك يُتابع معك": "Your request stays with you",
     "من الطلب لحد التسليم": "From request to delivery",
     "تم إرسال الطلب": "Request sent",
     "وصل لمقدمي الخدمة في قسمك": "Delivered to providers in your category",
@@ -47,26 +47,26 @@
     "السعر والمدة وكل التفاصيل واضحة": "Price, duration and all details are clear",
     "تختار العرض": "You choose the offer",
     "وتبدأ متابعة الحجز خطوة بخطوة": "and follow the booking step by step",
-    "كل اللي بيتك محتاجه في مكان واحد": "Everything your home needs in one place",
-    "اختار القسم اللي يناسبك وابدأ طلبك في دقيقة.": "Pick the category you need and start your request in a minute.",
+    "كل ما يحتاجه منزلك في مكان واحد": "Everything your home needs in one place",
+    "اختر القسم المناسب وابدأ طلبك في دقيقة.": "Pick the category you need and start your request in a minute.",
     "ثلاث خطوات بسيطة من أول ما تطلب لحد ما الخدمة تخلص.": "Three simple steps from request to completion.",
     "اطلب": "Request",
-    "اختار القسم واكتب تفاصيل الخدمة، وحدد المحافظة والمنطقة والميزانية اللي في بالك.":
+    "اختر القسم واكتب تفاصيل الخدمة، وحدد المحافظة والمنطقة والميزانية المتوقعة.":
       "Pick a category, describe the service, and set the governorate, area and preferred date.",
-    "استلم عروض": "Receive offers",
-    "مقدمو خدمة بعد التحقق من بياناتهم في قسمك بيبعتوا عروض فيها السعر والمدة وكل التفاصيل.":
+    "استلم عروضًا": "Receive offers",
+    "مقدّمو خدمة بعد التحقق من بياناتهم في قسمك يرسلون عروضًا تتضمن السعر والمدة وكل التفاصيل.":
       "Verified providers in your category send offers with price, duration and full details.",
-    "اختار وتابع": "Choose and follow up",
-    "قارن العروض واختار الأنسب، وتابع حالة الطلب خطوة بخطوة من حسابك.":
+    "اختر وتابع": "Choose and follow up",
+    "قارن العروض واختر الأنسب، وتابع حالة الطلب خطوة بخطوة من حسابك.":
       "Compare offers, choose the best one, and follow your request step by step from your account.",
     "مقدمو خدمة على المنصة": "Service providers on the platform",
-    "شركات وأفراد بنتحقق من هويتهم ومستنداتهم قبل ما يظهروا على المنصة.":
+    "شركات وأفراد نتحقق من هويتهم ومستنداتهم قبل ظهورهم على المنصة.":
       "Companies and individuals whose identity and documents are verified before they appear on the platform.",
-    "الاعتماد معناه: مراجعة بيانات الهوية والسجل التجاري (للشركات)، وإثبات الخبرة في القسم اللي بيقدموا فيه، وتعهد بالجودة.":
+    "الاعتماد يعني: مراجعة بيانات الهوية والسجل التجاري (للشركات)، وإثبات الخبرة في القسم الذي يعملون فيه، وتعهدًا بالجودة.":
       "Verification means: identity and commercial registration review (for companies), proof of experience in their category, and a quality commitment.",
     "اعرض الكل": "View all",
     "أقسام الخدمات": "Service categories",
-    "خدماتي منصة خدمات منزلية في عُمان: تكييف وسباكة وكهرباء ونجارة وتنظيف ونقل أثاث في كل محافظات عُمان. اختار القسم وابعت طلبك، وهتستلم عروض بأسعار واضحة من مقدمين بيتم التحقق من بياناتهم.":
+    "خدماتي منصة خدمات منزلية في عُمان: تكييف وسباكة وكهرباء ونجارة وتنظيف ونقل أثاث في كل محافظات عُمان. اختر القسم وأرسل طلبك، وستستلم عروضًا بأسعار واضحة من مقدّمين يتم التحقق من بياناتهم.":
       "Khadamati is a home services platform in Oman: air conditioning, plumbing, electrical, carpentry, cleaning and furniture moving across all governorates of Oman. Choose a category, send your request, and receive clear offers from verified providers.",
 
     /* ===== الأقسام (أسماء من الـAPI) ===== */
@@ -111,7 +111,7 @@
     "اطلب خدمة منزلية | خدماتي": "Request a home service | Khadamati",
     "تسجيل الدخول | خدماتي": "Sign in | Khadamati",
     "كل الخدمات في مكان واحد": "All services in one place",
-    "ابحث بالاسم أو اختار القسم، أو اتصفح مقدمي خدمة بعد التحقق من بياناتهم واطلب منهم مباشرة.":
+    "ابحث بالاسم أو اختر القسم، أو تصفّح مقدّمي خدمة بعد التحقق من بياناتهم واطلب منهم مباشرة.":
       "Search by name, pick a category, or browse verified service providers and order from them directly.",
     "الأقسام": "Categories",
     "كل المحافظات": "All governorates",
@@ -120,14 +120,14 @@
     "قبل ما تبعت": "Before you send",
     "اكتب تفاصيل واضحة تساعد مقدم الخدمة يسعّر بدقة.": "Write clear details that help the provider price accurately.",
     "تستطيع الاتفاق على السعر النهائي من خلال العروض التي تصلك.": "You can agree the final price through the offers you receive.",
-    "مش بتدفع أي حاجة وقت إرسال الطلب.": "You do not pay anything when sending the request.",
+    "لا تدفع أي مبلغ عند إرسال الطلب.": "You do not pay anything when sending the request.",
     "بتتابع العروض وحالة الطلب من حسابك.": "You follow offers and request status from your account.",
-    "لو محتاج مساعدة في وصف المشكلة، اكتب اللي بتشوفه أو بتسمعه بالظبط، وأي تفاصيل عن المكان.":
+    "إن احتجت مساعدة في وصف المشكلة، اكتب ما تراه أو تسمعه بدقة، وأي تفاصيل عن المكان.":
       "If you need help describing the problem, write exactly what you see or hear, plus any details about the place.",
-    "بتتصفح كزائر — جهّز طلبك عادي. لما تبعت بنسجّلك بكود على بريدك، وكل اللي كتبته بيرجع زي ما هو.":
+    "أنت تتصفح كزائر — جهّز طلبك بشكل معتاد. عند الإرسال نسجّلك بكود على بريدك، ويعود كل ما كتبته كما هو.":
       "You are browsing as a guest — prepare your request normally. When you send it we sign you up with a code by email, and everything you wrote comes back as it is.",
-    "سجّل دخول عشان تبعت طلبك": "Sign in to send your request",
-    "عشان نبعت طلبك لمقدمي الخدمة ونرجّعلك العروض، محتاج حساب — كل اللي كتبته محفوظ وهيرجعلك زي ما هو.":
+    "سجّل الدخول لإرسال طلبك": "Sign in to send your request",
+    "لإرسال طلبك إلى مقدّمي الخدمة وإعادة العروض إليك، يلزمك حساب — وكل ما كتبته محفوظ وسيعود إليك كما هو.":
       "To send your request to providers and receive offers you need an account — everything you wrote is saved and will come back as it is.",
     "تسجيل الدخول / إنشاء حساب": "Sign in / Create account",
     "رجوع للفورم": "Back to the form",
@@ -140,32 +140,32 @@
     "المنطقة / الحي": "Area / district",
     "العنوان بالتفصيل": "Full address",
     "التاريخ المفضل": "Preferred date",
-    "اختار اليوم": "Choose the day",
+    "اختر اليوم": "Choose the day",
     "الوقت المفضل": "Preferred time",
     "9 الصبح": "9 AM",
     "12 الضهر": "12 PM",
     "3 العصر": "3 PM",
     "6 المغرب": "6 PM",
-    "ابعت الطلب": "Send request",
-    "بإرسالك الطلب بتوافق على مشاركة تفاصيله مع مقدمي خدمة بعد التحقق من بياناتهم في قسمه.":
+    "أرسل الطلب": "Send request",
+    "بإرسالك الطلب توافق على مشاركة تفاصيله مع مقدمي خدمة بعد التحقق من بياناتهم في قسمه.":
       "By sending the request you agree to share its details with verified providers in its category.",
-    "استعدنا مسودة طلبك اللي كتبتها قبل الدخول — راجعها وابعت.": "We restored the draft you wrote before signing in — review it and send.",
+    "استعدنا مسودة طلبك التي كتبتها قبل الدخول — راجعها وأرسلها.": "We restored the draft you wrote before signing in — review it and send.",
     "راجع الحقول المعلّمة بالأحمر قبل ما تبعت.": "Review the fields marked in red before sending.",
-    "طلبك جاهز ومحفوظ. سجّل دخولك وهنرجّعك هنا بكل البيانات عشان تبعت بضغطة.":
+    "طلبك جاهز ومحفوظ. سجّل الدخول وسنعيدك إلى هنا بكل البيانات لإرساله بضغطة واحدة.":
       "Your request is ready and saved. Sign in and we will bring you back here with all the data to send in one click.",
     "مثال: صيانة تكييف سبليت في غرفة النوم": "Example: Split AC maintenance in the bedroom",
-    "اكتب المشكلة أو الخدمة المطلوبة بالتفصيل، وأي حاجة تساعد مقدم الخدمة.":
+    "اكتب المشكلة أو الخدمة المطلوبة بالتفصيل، وأي معلومات تساعد مقدّم الخدمة.":
       "Describe the problem or the service you need in detail, and anything that helps the provider.",
     "مثال: الدقي": "Example: Al Khuwair",
     "اسم الشارع ورقم العقار والعلامة المميزة": "Street name, building number and a landmark",
     "ادخل حسابك": "Sign in to your account",
-    "كود التحقق بيتبعت على بريدك الإلكتروني، وبياخد ثانية.": "A verification code is sent to your email — it takes a second.",
+    "يُرسَل كود التحقق إلى بريدك الإلكتروني، ولا يستغرق سوى ثانية.": "A verification code is sent to your email — it takes a second.",
     "بريدك الإلكتروني": "Your email",
     "كود التحقق": "Verification code",
     "البريد الإلكتروني": "Email address",
     "الاسم": "Name",
     "(لو حسابك جديد)": "(if your account is new)",
-    "ابعتلي كود التحقق": "Send me the verification code",
+    "أرسل لي كود التحقق": "Send me the verification code",
     "كود التحقق الخاص بك": "Your verification code",
     "صالح ١٠ دقايق": "Valid for 10 minutes",
     "بعتناه على": "Sent to",
@@ -173,7 +173,7 @@
     "تأكيد الكود": "Confirm the code",
     "إعادة إرسال الكود": "Resend the code",
     "تغيير البريد": "Change the email",
-    "تم تأكيد بريدك. تحب تحدد كلمة مرور للدخول بيها بعد كده؟ (اختياري)":
+    "تم تأكيد بريدك. هل ترغب في تعيين كلمة مرور للدخول بها بعد ذلك؟ (اختياري)":
       "Your email is confirmed. Would you like to set a password for future sign-ins? (optional)",
     "كلمة المرور": "Password",
     "حفظ كلمة المرور والدخول": "Save the password and sign in",
@@ -181,10 +181,10 @@
     "عندك كلمة مرور؟": "Have a password?",
     "الدخول بكلمة المرور": "Sign in with a password",
     "دخول": "Sign in",
-    "باستخدامك خدماتي، بتوافق على شروط الاستخدام وسياسة الخصوصية.": "By using Khadamati you agree to the Terms of Use and Privacy Policy.",
-    "حساب واحد لكل طلبات بيتك": "One account for all your home requests",
+    "باستخدامك خدماتي، توافق على شروط الاستخدام وسياسة الخصوصية.": "By using Khadamati you agree to the Terms of Use and Privacy Policy.",
+    "حساب واحد لكل طلبات منزلك": "One account for all your home requests",
     "تابع كل طلباتك وحجوزاتك في مكان واحد": "Follow all your requests and bookings in one place",
-    "استلم عروض من مقدمين بيتم التحقق من بياناتهم وقارنها": "Receive offers from verified providers and compare them",
+    "استلم عروضًا من مقدّمين يتم التحقق من بياناتهم وقارنها": "Receive offers from verified providers and compare them",
     "اعرف حالة كل طلب خطوة بخطوة": "Know the status of every request step by step",
     "انت داخل بالفعل": "You are already signed in",
     "خروج": "Sign out",

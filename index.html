@@ -31,7 +31,7 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css?v=20261226n">
+<link rel="stylesheet" href="style.css?v=20261226p">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -148,12 +148,12 @@
 <li><a href="service.html?id=rental">تأجير المعدات</a> — خدمة أخرى</li>
 <li><a href="service.html?id=other">خدمة أخرى</a> — خدمة أخرى</li></ul><p><a href="services.html">كل الخدمات</a> · <a href="request.html">اطلب خدمة</a> · <a href="login.html">تسجيل الدخول</a></p></div></noscript>
 <div id="siteFooter"></div>
-<script src="art.js?v=20261226n"></script>
-<script src="i18n.js?v=20261226n"></script>
-<script src="i18n-more.js?v=20261226n"></script>
-<script src="i18n-data.js?v=20261226n"></script>
-<script src="i18n-ui.js?v=20261226n"></script>
-<script src="app.js?v=20261226n"></script>
+<script src="art.js?v=20261226p"></script>
+<script src="i18n.js?v=20261226p"></script>
+<script src="i18n-more.js?v=20261226p"></script>
+<script src="i18n-data.js?v=20261226p"></script>
+<script src="i18n-ui.js?v=20261226p"></script>
+<script src="app.js?v=20261226p"></script>
 <script>
 (function(){
   var K = window.KH;
@@ -189,7 +189,8 @@
     var groups = [];
     allCats.forEach(function(c){ if (groups.indexOf(c.group) < 0) groups.push(c.group); });
     var chips = ['<button class="chip on" data-g="الكل">الكل</button>'];
-    groups.forEach(function(g){ chips.push('<button class="chip" data-g="' + K.esc(g) + '">' + K.esc(g) + '</button>'); });
+    var gl = function (g) { return window.KH_I18N && KH_I18N.groupLabel ? KH_I18N.groupLabel(g) : g; };
+    groups.forEach(function(g){ chips.push('<button class="chip" data-g="' + K.esc(g) + '">' + K.esc(gl(g)) + '</button>'); });
     document.getElementById("groupChips").innerHTML = chips.join("");
     document.getElementById("groupChips").addEventListener("click", function(e){
       var b = e.target.closest(".chip"); if (!b) return;

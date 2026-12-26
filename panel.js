@@ -202,12 +202,12 @@
     var shown = cats.slice(0, 10);
     return '<div class="block"><div class="block-head"><h2>' + K.esc(title || "التصنيفات") + '</h2>' +
       '<div class="end"><span class="tiny muted">عرض ' + shown.length + ' من ' + total + ' تصنيف</span> <a class="btn btn-ghost btn-sm" href="services.html">كل الخدمات</a></div></div>' +
-      '<div class="block-body"><div class="cat-grid">' + shown.map(function (c) {
+      '<div class="block-body">' + (shown.length ? '<div class="cat-grid">' + shown.map(function (c) {
         return '<a class="cat-card" href="service.html?id=' + encodeURIComponent(c.id) + '">' +
           '<span class="art"' + K.catStyle(c.id) + '>' + K.art(c.id) + "</span><b>" + K.esc(c.name) + "</b>" +
           "<span>" + (c.services || []).length + " خدمة</span>" +
           '<span class="go">' + K.icon("arrow-left") + "</span></a>";
-      }).join("") + "</div></div></div>";
+      }).join("") + "</div>" : emptyInline("لا توجد تصنيفات لعرضها", "حدّث الصفحة، أو تصفّح كل التصنيفات من صفحة الخدمات.", "services.html", "كل التصنيفات")) + "</div></div>";
   }
 
   function renderGuestHome() {

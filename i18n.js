@@ -286,7 +286,15 @@
     obs.observe(document.body, { childList: true, subtree: true });
   }
 
-  window.KH_I18N = { lang: lang, setLang: setLang, t: t, apply: apply, DICT: DICT };
+  /* اسم مجموعة جاي من الـAPI: لو مش موجود في خريطة الترجمة،
+     نعرض ترجمة افتراضية بدل ما يظهر عربي في الواجهة الإنجليزية */
+  function groupLabel(ar) {
+    if (lang() !== "en") return ar;
+    if (DICT[ar]) return DICT[ar];
+    try { (window.__i18nMissing = window.__i18nMissing || []).push(ar); } catch (e) {}
+    return "Services";
+  }
+  window.KH_I18N = { lang: lang, setLang: setLang, t: t, apply: apply, groupLabel: groupLabel, DICT: DICT };
   if (lang() === "en") {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch);
     else watch();

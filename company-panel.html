@@ -17,7 +17,7 @@
 <link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css?v=20261225e">
+<link rel="stylesheet" href="style.css?v=20261226a">
 <style>
   .pv-wrap{max-width:1040px;margin:0 auto;padding:26px 18px 60px}
   .pv-tabs{display:flex;gap:8px;margin:18px 0}
@@ -46,11 +46,11 @@
   <div id="pvBody"></div>
 </main>
 
-<script src="app.js?v=20261225e"></script>
-<script src="i18n.js?v=20261225e"></script>
-<script src="i18n-more.js?v=20261225e"></script>
-<script src="i18n-data.js?v=20261225e"></script>
-<script src="i18n-ui.js?v=20261225e"></script>
+<script src="app.js?v=20261226a"></script>
+<script src="i18n.js?v=20261226a"></script>
+<script src="i18n-more.js?v=20261226a"></script>
+<script src="i18n-data.js?v=20261226a"></script>
+<script src="i18n-ui.js?v=20261226a"></script>
 <script>
 (function () {
   "use strict";
@@ -132,6 +132,7 @@
     body.innerHTML = '<div class="pv-tabs">' +
       '<button type="button" data-view="requests" class="' + (view === "requests" ? "on" : "") + '">الطلبات المفتوحة</button>' +
       '<button type="button" data-view="offers" class="' + (view === "offers" ? "on" : "") + '">عروضي</button>' +
+      '<button type="button" data-view="payout" class="' + (view === "payout" ? "on" : "") + '">السحب</button>' +
       '<button type="button" data-view="profile" class="' + (view === "profile" ? "on" : "") + '">ملف الشركة</button>' +
       "</div><div id=\"pvView\"></div>";
     body.querySelectorAll(".pv-tabs button").forEach(function (b) {
@@ -160,6 +161,7 @@
     var host = document.getElementById("pvView");
     if (view === "profile") { host.innerHTML = providerCard(); return; }
     if (view === "offers") { loadMyOffers(host); return; }
+    if (view === "payout") { renderPayout(host); return; }
     loadRequests(host);
   }
 
@@ -277,6 +279,98 @@
         errEl.textContent = reqErr(err, "تعذّر إرسال العرض.");
       });
     });
+  }
+
+  /* ---------- السحب ---------- */
+  function balanceOf(b) {
+    if (!b) return { available: 0, held: 0, currency: cfg.currency || "OMR" };
+    var avail = b.available != null ? b.available : (b.withdrawable != null ? b.withdrawable : (b.balance != null ? b.balance : 0));
+    var held = b.held != null ? b.held : (b.pending != null ? b.pending : 0);
+    return { available: Number(avail) || 0, held: Number(held) || 0, currency: b.currency || cfg.currency || "OMR" };
+  }
+
+  function renderPayout(host) {
+    host.innerHTML = '<p class="loading-note">جارٍ تحميل رصيدك…</p>';
+    K.api("/providers/me/balance").then(function (res) {
+      var bal = balanceOf(res && res.data);
+      var dec = cfg.currencyDecimals || 3;
+      host.innerHTML =
+        '<div class="pv-card"><h3>الرصيد المتاح للسحب</h3>' +
+          '<div class="pv-meta" style="margin-top:8px">' +
+            '<span>متاح: <b style="font-size:18px">' + money(bal.available) + "</b></span>" +
+            (bal.held ? "<span>محتجز: " + money(bal.held) + "</span>" : "") +
+          "</div>" +
+        "</div>" +
+        '<div class="pv-card"><h3>طلب سحب جديد</h3>' +
+          '<form id="wdForm" novalidate>' +
+            '<div class="grid-2">' +
+              '<div class="field"><label class="field-label" for="wdAmount">المبلغ (' + K.esc(bal.currency) + ")</label>" +
+                '<input type="number" id="wdAmount" step="0.001" min="0.001" placeholder="0.000" inputmode="decimal" required>' +
+                '<span class="field-error" id="wdAmountErr"></span></div>' +
+              '<div class="field"><label class="field-label">&nbsp;</label>' +
+                '<button class="btn btn-ghost btn-block" type="button" id="wdAll">اسحب كل الرصيد (' + money(bal.available) + ")</button></div>" +
+            "</div>" +
+            '<div class="field"><label class="field-label" for="wdNote">بيانات الاستلام <span class="field-hint" style="display:inline">(اختياري)</span></label>' +
+              '<textarea id="wdNote" rows="2" placeholder="مثال: رقم محفظة إلكترونية أو اسم صاحب الحساب"></textarea>' +
+              '<span class="field-hint">اكتب بيانات الاستلام لو مختلف عن المسجل عندنا، والفريق بيتواصل معاك قبل التحويل.</span></div>' +
+            '<div class="pv-actions"><button class="btn btn-primary" type="submit" id="wdSubmit">إرسال طلب السحب</button></div>' +
+            '<div id="wdMsg" aria-live="polite"></div>' +
+          "</form>" +
+          '<p class="tiny muted" style="margin-top:10px">الطلب بيتراجع من فريق خدماتي، والمبلغ بيتحوّل بعد الاعتماد.</p>' +
+        "</div>";
+
+      var form = document.getElementById("wdForm");
+      document.getElementById("wdAll").addEventListener("click", function () {
+        document.getElementById("wdAmount").value = (bal.available / Math.pow(10, dec)).toFixed(dec);
+      });
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var msg = document.getElementById("wdMsg");
+        msg.innerHTML = "";
+        var errEl = document.getElementById("wdAmountErr");
+        errEl.textContent = "";
+        var raw = document.getElementById("wdAmount").value;
+        var amount = Number(raw);
+        if (!(amount > 0)) { errEl.textContent = "اكتب مبلغًا أكبر من صفر."; return; }
+        var minor = Math.round(amount * Math.pow(10, dec));
+        if (minor > bal.available) {
+          errEl.textContent = "المبلغ أكبر من رصيدك المتاح (" + money(bal.available) + ").";
+          return;
+        }
+        var note = (document.getElementById("wdNote").value || "").trim();
+        var body = { amount: minor };
+        if (note) body.note = note;
+        var btn = document.getElementById("wdSubmit");
+        btn.disabled = true; btn.textContent = "جارٍ الإرسال…";
+        K.api("/provider/withdrawals", { body: body }).then(function (res) {
+          var d = (res && res.data) || {};
+          var st = d.status || "pending";
+          msg.innerHTML = '<div class="pv-note ok" style="margin-top:12px">تم إرسال طلب السحب' +
+            (d.id ? " برقم #" + K.esc(String(d.id)) : "") + " بمبلغ " + money(minor) + "." +
+            '<br><span class="tiny">الحالة: ' + K.esc(statusAr(st)) + ". تقدر تتابع حالته مع فريق خدماتي.</span></div>";
+          btn.disabled = false; btn.textContent = "إرسال طلب السحب";
+          form.reset();
+        }).catch(function (err) {
+          btn.disabled = false; btn.textContent = "إرسال طلب السحب";
+          msg.innerHTML = '<div class="pv-note bad" style="margin-top:12px">' + K.esc(payoutErr(err)) + "</div>";
+        });
+      });
+    }).catch(function (err) {
+      host.innerHTML = '<div class="pv-note bad">' + K.esc(payoutErr(err)) + "</div>";
+    });
+  }
+
+  function statusAr(st) {
+    return ({ pending: "قيد المراجعة", in_review: "قيد التنفيذ", paid: "تم التحويل", rejected: "مرفوض" })[st] || st;
+  }
+
+  function payoutErr(err) {
+    if (!err) return "تعذّر إرسال الطلب. جرّب تاني.";
+    if (err.status === 401) return "جلسة الدخول انتهت. سجّل دخول من جديد وكمّل.";
+    if (err.status === 403) return err.message || "ما عندك صلاحية للسحب — الملف لازم يكون معتمد.";
+    if (err.status === 400 || err.status === 422) return err.message || "بيانات الطلب غير صحيحة. راجع المبلغ.";
+    if (err.status >= 500) return "خدمة السحب مش متاحة دلوقتي. جرّب بعد شوية.";
+    return err.message || "تعذّر إرسال الطلب. جرّب تاني.";
   }
 
   function loadMyOffers(host) {

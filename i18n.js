@@ -244,6 +244,12 @@
         if (DICT[b]) { node.nodeValue = lead + a + " " + DICT[b] + trail; continue; }
         if (DICT[a]) { node.nodeValue = lead + DICT[a] + " " + b + trail; continue; }
       }
+      /* «اسحب كل الرصيد (12.500 ر.ع)» — نترجم العنوان ونحتفظ بالقيمة */
+      var m4 = key.match(/^(.{2,60}?)\s*\(([^)]*)\)$/);
+      if (m4 && DICT[m4[1].trim()]) {
+        node.nodeValue = lead + DICT[m4[1].trim()] + " (" + m4[2] + ")" + trail;
+        continue;
+      }
       /* جملة مركّبة: «التصنيف: التكييف» — نترجم البادئة فقط */
       var m2 = key.match(/^([^:：]{2,40})([:：]\s*)([\s\S]*)$/);
       if (m2 && DICT[m2[1].trim()]) {

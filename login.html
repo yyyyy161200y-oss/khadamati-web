@@ -31,7 +31,7 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css?v=20261226d">
+<link rel="stylesheet" href="style.css?v=20261226j">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -59,7 +59,7 @@
           <span class="field-error" id="identifierErr"></span>
         </div>
         <div class="field">
-          <label class="field-label" for="name">الاسم <span class="field-hint" style="display:inline">(لو حسابك جديد)</span></label>
+          <label class="field-label" for="name">الاسم <span class="field-hint" style="display:inline">(للحسابات الجديدة)</span></label>
           <input type="text" id="name" placeholder="اسمك" autocomplete="name">
           <span class="field-error" id="nameErr"></span>
         </div>
@@ -79,7 +79,7 @@
           </div>
           <span class="badge ok" id="otpTimer">صالح ١٠ دقايق</span>
         </div>
-        <p class="small muted" style="margin-bottom:14px">بعتناه على <b id="sentTo" dir="ltr" style="display:inline-block"></b></p>
+        <p class="small muted" style="margin-bottom:14px">أرسلناه إلى <b id="sentTo" dir="ltr" style="display:inline-block"></b></p>
         <div class="field">
           <label class="field-label" for="code">اكتب الكود المكوّن من ٦ أرقام</label>
           <input type="text" id="code" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" dir="ltr" style="letter-spacing:8px;text-align:center;font-size:22px;font-weight:600">
@@ -104,7 +104,7 @@
       </form>
 
       <div class="auth-alt" id="altLogin">
-        <span>عندك كلمة مرور؟</span>
+        <span>هل لديك كلمة مرور؟</span>
         <button class="link-btn" type="button" id="altBtn">الدخول بكلمة المرور</button>
       </div>
 
@@ -120,7 +120,7 @@
         <button class="btn btn-primary btn-block" type="submit" id="pwLoginBtn">دخول</button>
       </form>
 
-      <p class="small" style="margin-top:18px">عندك شركة أو مؤسسة؟ <a href="company.html">سجّل شركتك في خدماتي</a>.</p>
+      <p class="small" style="margin-top:18px">هل لديك شركة أو مؤسسة؟ <a href="company.html">سجّل شركتك في خدماتي</a>.</p>
       <p class="tiny muted" style="margin-top:12px">باستخدامك خدماتي، توافق على <a href="terms.html">شروط الاستخدام</a> و<a href="privacy.html">سياسة الخصوصية</a>.</p>
     </div>
   </div>
@@ -138,12 +138,12 @@
 </div>
 
 <div id="siteFooter"></div>
-<script src="art.js?v=20261226d"></script>
-<script src="i18n.js?v=20261226d"></script>
-<script src="i18n-more.js?v=20261226d"></script>
-<script src="i18n-data.js?v=20261226d"></script>
-<script src="i18n-ui.js?v=20261226d"></script>
-<script src="app.js?v=20261226d"></script>
+<script src="art.js?v=20261226j"></script>
+<script src="i18n.js?v=20261226j"></script>
+<script src="i18n-more.js?v=20261226j"></script>
+<script src="i18n-data.js?v=20261226j"></script>
+<script src="i18n-ui.js?v=20261226j"></script>
+<script src="app.js?v=20261226j"></script>
 <script>
 (function(){
   var K = window.KH;
@@ -275,7 +275,7 @@
       if (d.code) { document.getElementById("otpCode").textContent = d.code; ob.classList.remove("hide"); }
       else { ob.classList.add("hide"); }
       startResend(d.resendAfter || 60);
-      show(d.code ? "بعتنالك كود جديد — ظاهر فوق." : "بعتنالك كود جديد على بريدك.", "ok");
+      show(d.code ? "أرسلنا إليك كودًا جديدًا — ظاهر أعلاه." : "أرسلنا إليك كودًا جديدًا على بريدك.", "ok");
     }).catch(function(err){
       show(err.message || "تعذّر إرسال كود جديد حاليًا.");
       document.getElementById("resendBtn").disabled = false;

@@ -16,8 +16,8 @@
     "ضمان الدفع": "Payment protection",
     "أهلاً بك في خدماتي": "Welcome to Khadamati",
     "أو كمّل من الموقع:": "Or continue on the site:",
-    "عندك حساب بالفعل؟": "Already have an account?",
-    "عندك شركة أو مؤسسة؟": "Have a company or business?",
+    "هل لديك حساب بالفعل؟": "Already have an account?",
+    "هل لديك شركة أو مؤسسة؟": "Have a company or business?",
     "سجّل شركتك في خدماتي": "Register your company on Khadamati",
     "سجّل كمقدم خدمة": "Register as a service provider",
     "سجّل الدخولك الأول": "Sign in first",
@@ -108,7 +108,7 @@
     "الصفحة التي تبحث عنها غير موجودة": "The page you are looking for doesn't exist",
     "قد يكون الرابط قد تغيّر أو أُزيلت الخدمة. ابحث عمّا تحتاجه، أو اختر قسمًا من الأقسام أدناه.":
       "The link may have changed or the service was removed. Search for what you need, or pick a category below.",
-    "الرجوع للرئيسية": "Back to home",
+    "العودة إلى الرئيسية": "Back to home",
     "، وعلى مشاركة تفاصيل الطلب مع مقدمي الخدمة المتحقق من بياناتهم في قسمه، وأقرّ بعمولة المنصة":
       ", and to sharing the request details with verified providers in its category, and I acknowledge the platform commission of"
   };

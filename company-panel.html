@@ -17,7 +17,7 @@
 <link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css?v=20261226d">
+<link rel="stylesheet" href="style.css?v=20261226j">
 <style>
   .pv-wrap{max-width:1040px;margin:0 auto;padding:26px 18px 60px}
   .pv-tabs{display:flex;gap:8px;margin:18px 0}
@@ -46,11 +46,11 @@
   <div id="pvBody"></div>
 </main>
 
-<script src="app.js?v=20261226d"></script>
-<script src="i18n.js?v=20261226d"></script>
-<script src="i18n-more.js?v=20261226d"></script>
-<script src="i18n-data.js?v=20261226d"></script>
-<script src="i18n-ui.js?v=20261226d"></script>
+<script src="app.js?v=20261226j"></script>
+<script src="i18n.js?v=20261226j"></script>
+<script src="i18n-more.js?v=20261226j"></script>
+<script src="i18n-data.js?v=20261226j"></script>
+<script src="i18n-ui.js?v=20261226j"></script>
 <script>
 (function () {
   "use strict";
@@ -62,10 +62,12 @@
   var cfg = {}, provider = null, view = "requests";
 
   if (!K.hasSession()) {
-    body.innerHTML = K.emptyState("سجّل الدخولك الأول", "هذه اللوحة مخصّصة لحساب الشركة أو مقدّم الخدمة.", "login.html?next=company-panel.html", "تسجيل الدخول", "shield-check");
+    sub.textContent = "سجّل الدخول لعرض ملف شركتك وطلبات محافظتك.";
+    body.innerHTML = K.emptyState("سجّل الدخول أولًا", "هذه اللوحة مخصّصة لحساب الشركة أو مقدّم الخدمة.", "login.html?next=company-panel.html", "تسجيل الدخول", "shield-check");
     return;
   }
   if (K.accountType && K.accountType() === "customer") {
+    sub.textContent = "هذه اللوحة مخصّصة لحسابات الشركات ومقدمي الخدمة.";
     K.toast("هذه الصفحة مخصّصة لحسابات الشركات ومقدمي الخدمة");
     setTimeout(function () { location.replace("index.html"); }, 1400);
     return;
@@ -89,7 +91,7 @@
   }
   function reqErr(err, fallback) {
     if (err && err.status === 404) return "الطلب غير متاح لك — إمّا أن تصنيفه أو منطقته خارج نطاق شركتك، أو أنه أُغلق.";
-    if (err && err.status === 403) return err.message || "ما عندك صلاحية لهذه الخطوة.";
+    if (err && err.status === 403) return err.message || "لا تملك صلاحية لهذه الخطوة.";
     if (err && err.status >= 500) return "خدمة الطلبات غير متاحة حاليًا. حاول بعد لحظات.";
     return (err && err.message) || fallback;
   }
@@ -114,7 +116,7 @@
 
   function render() {
     if (!provider) {
-      sub.textContent = "ما عندك ملف شركة مرتبط بحسابك بعد.";
+      sub.textContent = "لا يوجد ملف شركة مرتبط بحسابك بعد.";
       body.innerHTML = '<div class="pv-card"><h3>سجّل شركتك الأول</h3>' +
         '<p class="small muted">تتطلب بيانات الشركة والسجل التجاري والرقم الضريبي، وبعد المراجعة يمكنك استلام الطلبات.</p>' +
         '<div class="pv-actions"><a class="btn btn-primary" href="company.html">تسجيل شركة</a></div></div>';
@@ -365,12 +367,12 @@
   }
 
   function payoutErr(err) {
-    if (!err) return "تعذّر إرسال الطلب. جرّب تاني.";
+    if (!err) return "تعذّر إرسال الطلب. حاول مرة أخرى.";
     if (err.status === 401) return "جلسة الدخول انتهت. سجّل الدخول من جديد وكمّل.";
-    if (err.status === 403) return err.message || "ما عندك صلاحية للسحب — الملف لازم يكون معتمد.";
+    if (err.status === 403) return err.message || "لا تملك صلاحية السحب — يجب أن يكون الملف معتمدًا.";
     if (err.status === 400 || err.status === 422) return err.message || "بيانات الطلب غير صحيحة. راجع المبلغ.";
     if (err.status >= 500) return "خدمة السحب غير متاحة حاليًا. حاول بعد قليل.";
-    return err.message || "تعذّر إرسال الطلب. جرّب تاني.";
+    return err.message || "تعذّر إرسال الطلب. حاول مرة أخرى.";
   }
 
   function loadMyOffers(host) {

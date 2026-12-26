@@ -81,7 +81,7 @@
     "جارٍ جلب طلباتك…": "Loading your requests…",
     "جارٍ تحميل الطلب…": "Loading the request…",
     "تتابع طلبك من حسابك": "Track your request from your account",
-    "طلباتك والعروض التي وصلتك مربوطة بحسابك. الدخول بكود على بريدك وبياخد ثانية.":
+    "طلباتك والعروض التي وصلتك مرتبطة بحسابك. والدخول بكود يُرسل إلى بريدك لا يستغرق أكثر من ثانية.":
       "Your requests and offers are tied to your account. Sign in with a code sent to your email; it takes a second.",
     "لا توجد طلبات بعد": "No requests yet",
     "أرسل طلبك الأول، وستجد العروض التي تصلك هنا.": "Send your first request and the offers you receive will appear here.",
@@ -133,9 +133,9 @@
     "، وعلى عمولة المنصة": ", and to the platform commission of",
     "على قيمة كل خدمة منفّذة، وبند فضّ النزاعات.": "on every completed service, and to the disputes clause.",
     "أرسل لي كود التحقق": "Send me the verification code",
-    "عندك حساب عميل بالفعل؟": "Already have a customer account?",
+    "هل لديك حساب عميل بالفعل؟": "Already have a customer account?",
     "ادخل من هنا": "Sign in here",
-    "بعتناه على": "We sent it to",
+    "أرسلناه إلى": "We sent it to",
     "اكتب الكود المكوّن من ٦ أرقام": "Enter the 6-digit code",
     "تأكيد الكود": "Confirm code",
     "إعادة إرسال الكود": "Resend the code",
@@ -209,7 +209,7 @@
     "باستخدامك خدماتي، توافق على": "By using Khadamati you agree to the",
     "أوافق على": "I agree to the",
     "وسياسة الخصوصية.": "and the Privacy policy.",
-    "عندك شركة أو مؤسسة؟": "Have a company or business?",
+    "هل لديك شركة أو مؤسسة؟": "Have a company or business?",
     "سجّل شركتك في خدماتي": "Register your company on Khadamati"
   };
 

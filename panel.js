@@ -22,7 +22,7 @@
   }
   var GATE = {
     request: ["سجّل الدخول لإرسال طلبك", "يُحفظ الطلب على حسابك لمتابعة العروض والمواعيد والدفع. التسجيل بكود على بريدك لا يستغرق سوى دقيقة."],
-    requests: ["سجّل الدخول للاطلاع على طلباتك", "طلباتك وحالتها لحظة بلحظة بتظهر هنا بعد الدخول."],
+    requests: ["سجّل الدخول للاطلاع على طلباتك", "تظهر طلباتك وحالتها لحظة بلحظة هنا بعد الدخول."],
     messages: ["سجّل الدخول للتواصل مع مقدّم الخدمة", "المحادثات مربوطة بطلباتك وعلى حسابك انت فقط."],
     wallet: ["سجّل الدخول للاطلاع على محفظتك", "الأرصدة والمدفوعات والحجوزات خاصة بحسابك."],
     profile: ["سجّل الدخول لتعديل بياناتك", "بياناتك وأمان حسابك تُدار من هنا بعد الدخول."],
@@ -117,13 +117,13 @@
       try { K.setToken(""); K.setUser(""); K.setSession(false); } catch (e) {}
       state.me = null;
       renderSideUser();
-      K.toast("انتهت الجلسة — سجّل الدخول تاني.");
+      K.toast("انتهت الجلسة — سجّل الدخول مرة أخرى.");
       return route();
     }
     view.innerHTML = '<div class="block"><div class="block-body">' +
       '<div class="empty" style="border:0;padding:10px">' + '<div class="ico">' + K.icon("bell") + "</div>" +
       "<h3>حصلت مشكلة</h3><p>" + K.esc(err && err.message ? err.message : "جرّب تحديث الصفحة.") + "</p>" +
-      (retry ? '<button class="btn btn-primary" type="button" id="retryBtn">جرّب تاني</button>' : "") +
+      (retry ? '<button class="btn btn-primary" type="button" id="retryBtn">حاول مرة أخرى</button>' : "") +
       "</div></div></div>";
     var b = document.getElementById("retryBtn");
     if (b) b.addEventListener("click", retry);
@@ -163,7 +163,7 @@
   /* الترحيب: أول كلمتين لو الاسم طويل، وإلا الاسم كامل */
   function greetingName(name) {
     var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
-    if (!parts.length) return "بيك";
+    if (!parts.length) return "";
     if (parts.length === 1) return parts[0];
     return parts.slice(0, 2).join(" ");
   }
@@ -248,7 +248,7 @@
             return '<div class="step"><span class="n">' + st[0] + "</span><h3>" + K.esc(st[1]) + "</h3><p>" + K.esc(st[2]) + "</p></div>";
           }).join("") +
         "</div></div></div>" +
-        '<div class="block"><div class="block-head"><h2>عندك حساب بالفعل؟</h2></div>' +
+        '<div class="block"><div class="block-head"><h2>هل لديك حساب بالفعل؟</h2></div>' +
           '<div class="block-body" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">' +
             '<a class="btn btn-primary" href="' + loginHref() + '">تسجيل الدخول</a>' +
             '<span class="small muted">أو كمّل من الموقع: <a href="services.html">تصفح الخدمات</a> · <a href="track.html">تتبّع طلب</a></span>' +
@@ -307,8 +307,8 @@
       view.innerHTML =
         '<div class="block" style="background:linear-gradient(150deg,#f2fbfa,#fff)"><div class="block-body" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">' +
           '<span class="art art-lg">' + K.art((state.requests[0] && state.requests[0].categoryId) || "other") + "</span>" +
-          '<div style="flex:1;min-width:220px"><h2 style="font-size:19px">أهلاً ' + K.esc(greetingName(me.name)) + "</h2>" +
-          '<p class="small muted">' + (active.length ? "عندك " + active.length + " طلب جارٍ الآن." : "لا توجد طلبات جارية — ابدأ طلبًا جديدًا في دقيقة.") + "</p></div>" +
+          '<div style="flex:1;min-width:220px"><h2 style="font-size:19px">' + (greetingName(me.name) ? "أهلاً " + K.esc(greetingName(me.name)) : "أهلاً بك") + "</h2>" +
+          '<p class="small muted">' + (active.length ? "لديك " + active.length + " طلب جارٍ الآن." : "لا توجد طلبات جارية — ابدأ طلبًا جديدًا في دقيقة.") + "</p></div>" +
           '<a class="btn btn-primary" href="request.html">اطلب خدمة</a>' +
         "</div></div>" +
 
@@ -368,7 +368,7 @@
         '<div class="block-body" style="border-bottom:1px solid var(--sand-200)"><div class="chips">' +
           filters.map(function (f) { return '<button class="chip' + (reqFilter === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + K.esc(f[1]) + ' <span class="count">' + f[2] + "</span></button>"; }).join("") +
         "</div></div>" +
-        '<div class="block-body flush">' + (list.length ? list.map(reqRow).join("") : emptyInline("لا توجد طلبات في هذا التصنيف", "جرّب فلتر تاني أو أرسل طلب جديد.", "request.html", "اطلب خدمة")) + "</div></div>";
+        '<div class="block-body flush">' + (list.length ? list.map(reqRow).join("") : emptyInline("لا توجد طلبات في هذا التصنيف", "جرّب فلترًا آخر أو أرسل طلبًا جديدًا.", "request.html", "اطلب خدمة")) + "</div></div>";
 
       Array.prototype.forEach.call(view.querySelectorAll("[data-f]"), function (b) {
         b.addEventListener("click", function () { reqFilter = b.getAttribute("data-f"); renderRequests(); });
@@ -380,7 +380,7 @@
     markNav("requests");
     var r = state.requests.filter(function (x) { return Number(x.id) === id; })[0];
     if (!r) {
-      loading("بنجيب الطلب…");
+      loading("جارٍ جلب الطلب…");
       return K.api("/requests/" + id).then(function (res) {
         var d = res.data || {};
         state.requests.unshift(d.request);
@@ -455,7 +455,7 @@
     if (cancel) cancel.addEventListener("click", function () {
       var reason = window.prompt("سبب الإلغاء (اختياري):", "غيّرت رأيي");
       if (reason === null) return;
-      cancel.classList.add("is-loading"); cancel.textContent = "بنلغي…";
+      cancel.classList.add("is-loading"); cancel.textContent = "جارٍ الإلغاء…";
       K.api("/requests/" + r.id + "/cancel", { body: { reason: reason || "إلغاء من لوحة العميل" } }).then(function () {
         K.toast("تم إلغاء الطلب");
         drawer.classList.remove("open");
@@ -485,8 +485,8 @@
 
   function timeline(r, booking) {
     var steps = [["تم إرسال الطلب", "وصل طلبك للمنصة"], ["الطلب مفتوح لمقدمي الخدمة", "يرونه ويرسلون عروضهم"],
-                 ["اختيار العرض", "بتختار العرض الأنسب ليك"], ["تأكيد الحجز", "يُحدَّد الموعد مع مقدّم الخدمة"],
-                 ["تنفيذ الخدمة", "مقدم الخدمة بيوصل في الموعد"], ["إتمام الخدمة", "بتأكد إن الخدمة تمت"]];
+                 ["اختيار العرض", "تختار العرض الأنسب لك"], ["تأكيد الحجز", "يُحدَّد الموعد مع مقدّم الخدمة"],
+                 ["تنفيذ الخدمة", "يصل مقدم الخدمة في الموعد"], ["إتمام الخدمة", "تأكيد إتمام الخدمة"]];
     var idx = { pending: 0, draft: 0, open: 1, payment_pending: 2, confirmed: 3, in_progress: 4, completion_pending: 5, completed: 6 }[r.status] || 0;
     if (booking) {
       if (booking.status === "confirmed" && idx < 3) idx = 3;
@@ -517,7 +517,7 @@
             '<span class="ico art art-sm">' + K.art(r.categoryId) + "</span>" +
             '<div class="main"><b>' + K.esc(r.title) + '</b><div class="prev">' + K.esc(catName(r.categoryId)) + " • " + K.date(r.createdAt) + "</div></div>" +
             '<div class="end">' + K.statusBadge(K.REQ_STATUS, r.status) + "</div></a>";
-        }).join("") : emptyInline("لا توجد محادثات بعد", "المحادثات بتفتح مع مقدمي الخدمة على طلباتك.", "request.html", "اطلب خدمة")) + "</div></div>";
+        }).join("") : emptyInline("لا توجد محادثات بعد", "تُفتح المحادثات مع مقدمي الخدمة على طلباتك.", "request.html", "اطلب خدمة")) + "</div></div>";
     }).catch(function (err) { failBlock(err, renderMessages); });
   }
 
@@ -551,13 +551,13 @@
           "</div>" +
           (providerIds.length
             ? (providerIds.length > 1
-                ? '<div class="field" style="margin-top:10px"><label class="field-label" for="msgProvider">بتراسل مين؟</label><select id="msgProvider">' +
+                ? '<div class="field" style="margin-top:10px"><label class="field-label" for="msgProvider">إلى مَن ترسل؟</label><select id="msgProvider">' +
                   providerIds.map(function (pid) { return '<option value="' + pid + '"' + (pid === defaultProvider ? " selected" : "") + ">" + K.esc(providerName(pid)) + "</option>"; }).join("") +
                   "</select></div>"
                 : '<p class="tiny muted" style="margin-top:8px">المحادثة مع: <b>' + K.esc(providerName(defaultProvider, providerOffer)) + "</b></p>") +
               '<form class="composer" id="msgForm"><textarea id="msgBody" placeholder="اكتب رسالتك لمقدم الخدمة…" rows="1"></textarea>' +
               '<button class="btn btn-primary" type="submit" id="sendMsg">إرسال</button></form>' +
-              '<p class="tiny muted" style="margin-top:8px">الرسائل بتوصل لمقدم الخدمة المسؤول عن طلبك.</p>'
+              '<p class="tiny muted" style="margin-top:8px">تصل الرسائل إلى مقدم الخدمة المسؤول عن طلبك.</p>'
             : '<div class="form-ok" style="margin-top:12px">لا يوجد مقدّم خدمة مرتبط بالطلب بعد، لذا لا توجد محادثة تبدأها. فور وصول عرض تُفتح المحادثة تلقائيًا.</div>') +
           "</div></div>";
 
@@ -632,7 +632,7 @@
     loadAll().then(function () {
       var w = state.wallet;
       if (!w) {
-        view.innerHTML = '<div class="block"><div class="block-body">' + emptyInline("المحفظة غير متاحة حاليًا", "جرّب تحديث الصفحة بعد شوية.", null, null) + "</div></div>";
+        view.innerHTML = '<div class="block"><div class="block-body">' + emptyInline("المحفظة غير متاحة حاليًا", "حاول تحديث الصفحة بعد قليل.", null, null) + "</div></div>";
         return;
       }
       var entries = w.entries || [];
@@ -709,7 +709,7 @@
           '<input type="password" id="newPw" placeholder="٦ حروف أو أرقام على الأقل" autocomplete="new-password" dir="ltr" style="text-align:left">' +
           '<span class="field-error" id="newPwErr"></span></div>' +
           '<div class="field"><label class="field-label" for="newPw2">تأكيد كلمة المرور</label>' +
-          '<input type="password" id="newPw2" placeholder="اكتبها تاني" autocomplete="new-password" dir="ltr" style="text-align:left">' +
+          '<input type="password" id="newPw2" placeholder="أعد كتابتها" autocomplete="new-password" dir="ltr" style="text-align:left">' +
           '<span class="field-error" id="newPw2Err"></span></div>' +
         "</div>" +
         '<button class="btn btn-ghost" type="submit" id="savePw">تحديث كلمة المرور</button>' +
@@ -759,7 +759,7 @@
       if (pw.length < 6) { document.getElementById("newPwErr").textContent = "٦ حروف أو أرقام على الأقل."; return; }
       if (pw !== pw2) { document.getElementById("newPw2Err").textContent = "كلمتا المرور غير متطابقتين."; return; }
       var btn = document.getElementById("savePw");
-      btn.classList.add("is-loading"); btn.textContent = "بنحدّث…";
+      btn.classList.add("is-loading"); btn.textContent = "جارٍ التحديث…";
       K.api("/auth/password/set", { body: { password: pw } }).then(function () {
         btn.classList.remove("is-loading"); btn.textContent = "تحديث كلمة المرور";
         document.getElementById("newPw").value = ""; document.getElementById("newPw2").value = "";

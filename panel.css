@@ -158,3 +158,11 @@ body.panel-body{background:var(--sand-50);padding-bottom:0}
 .panel-user.guest{flex-wrap:wrap}
 .panel-user.guest .side-login{width:100%;margin-top:8px;justify-content:center}
 .panel-user.guest div>span.guest-sub{max-width:none;direction:rtl;text-align:right}
+
+/* اتجاه الأيقونات: على الشمال والكتابة على اليمين في العربية، والعكس في الإنجليزية */
+.panel-nav a{justify-content:space-between}
+.panel-nav a .nav-ico{order:3}
+.stat .k{justify-content:flex-start}
+.stat .k svg{order:3}
+.req-row .ico,.thread-row .ico{order:3}
+.req-row .end,.thread-row .end{order:1;align-items:flex-start}

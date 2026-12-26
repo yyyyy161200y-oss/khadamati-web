@@ -148,7 +148,7 @@
         if (data && data.pricing) applyPricing(data.pricing);
         if (data && data.data && data.data.pricing) applyPricing(data.data.pricing);
         if (!res.ok) {
-          var err = new Error((data && (data.error || data.message)) || "تعذر إكمال الطلب، جرّب تاني.");
+          var err = new Error((data && (data.error || data.message)) || "تعذر إكمال الطلب، حاول مرة أخرى.");
           err.status = res.status;
           err.code = data && data.code;
           if (res.status === 401 && opts.auth !== false) { setToken(""); setUser(""); setSession(false); }
@@ -204,7 +204,7 @@
       var d = (res && res.data) || {};
       var b = d.booking || d;
       if (b && b.paymentStatus && b.paymentStatus !== "success") {
-        var e = new Error("الدفع ما تمّش. يمكنك تجرّب تاني.");
+        var e = new Error("لم يكتمل الدفع. يمكنك المحاولة مرة أخرى.");
         e.retry = true;
         throw e;
       }
@@ -366,7 +366,7 @@
   }
   function langSwitch() {
     var isEn = currentLang() === "en";
-    return '<button class="lang-switch" id="langSwitch" type="button" aria-label="' + (isEn ? "التبديل إلى العربية" : "Switch to English") + '" title="' + (isEn ? "العربية" : "English") + '">' + (isEn ? "ع" : "E") + "</button>";
+    return '<button class="lang-switch" id="langSwitch" type="button" aria-label="' + (isEn ? "التبديل إلى العربية" : "Switch to English") + '" title="' + (isEn ? "العربية" : "English") + '">' + (isEn ? "ع" : "EN") + "</button>";
   }
   function currencySwitch() {
     var cur = currencyCode();

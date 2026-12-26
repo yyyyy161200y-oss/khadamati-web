@@ -17,7 +17,7 @@
 <link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css?v=20261226j">
+<link rel="stylesheet" href="style.css?v=20261226n">
 <style>
   .pv-wrap{max-width:1040px;margin:0 auto;padding:26px 18px 60px}
   .pv-tabs{display:flex;gap:8px;margin:18px 0}
@@ -46,11 +46,11 @@
   <div id="pvBody"></div>
 </main>
 
-<script src="app.js?v=20261226j"></script>
-<script src="i18n.js?v=20261226j"></script>
-<script src="i18n-more.js?v=20261226j"></script>
-<script src="i18n-data.js?v=20261226j"></script>
-<script src="i18n-ui.js?v=20261226j"></script>
+<script src="app.js?v=20261226n"></script>
+<script src="i18n.js?v=20261226n"></script>
+<script src="i18n-more.js?v=20261226n"></script>
+<script src="i18n-data.js?v=20261226n"></script>
+<script src="i18n-ui.js?v=20261226n"></script>
 <script>
 (function () {
   "use strict";
@@ -97,7 +97,7 @@
   }
 
   function statusBadge(st) {
-    var map = { pending: ["قيد المراجعة", "warn"], approved: ["معتمد", "ok"], rejected: ["مرفوض", "bad"] };
+    var map = { pending: ["بانتظار موافقة الإدارة", "warn"], approved: ["معتمد", "ok"], rejected: ["مرفوض", "bad"] };
     var m = map[st] || [st || "—", ""];
     return '<span class="badge ' + m[1] + '">' + K.esc(m[0]) + "</span>";
   }
@@ -116,7 +116,7 @@
 
   function render() {
     if (!provider) {
-      sub.textContent = "لا يوجد ملف شركة مرتبط بحسابك بعد.";
+      sub.textContent = "لا يوجد ملف جهة مرتبط بحسابك بعد.";
       body.innerHTML = '<div class="pv-card"><h3>سجّل شركتك الأول</h3>' +
         '<p class="small muted">تتطلب بيانات الشركة والسجل التجاري والرقم الضريبي، وبعد المراجعة يمكنك استلام الطلبات.</p>' +
         '<div class="pv-actions"><a class="btn btn-primary" href="company.html">تسجيل شركة</a></div></div>';
@@ -127,15 +127,15 @@
       body.innerHTML = '<div class="pv-note ' + (provider.status === "rejected" ? "bad" : "warn") + '">' +
         (provider.status === "rejected"
           ? "ملفك مرفوض. راجع بيانات الشركة والمستندات، وعدّلها ثم أرسلها للمراجعة مرة أخرى."
-          : "ملفك قيد المراجعة. فور التحقق من السجل التجاري والرقم الضريبي يمكنك الاطلاع على الطلبات المفتوحة وتقديم عروضك.") +
+          : "ملف الجهة قيد المراجعة. فور التحقق من السجل التجاري والرقم الضريبي يمكنك الاطلاع على الطلبات المفتوحة وتقديم عروضك.") +
         "</div>" + providerCard();
       return;
     }
     body.innerHTML = '<div class="pv-tabs">' +
       '<button type="button" data-view="requests" class="' + (view === "requests" ? "on" : "") + '">الطلبات المفتوحة</button>' +
       '<button type="button" data-view="offers" class="' + (view === "offers" ? "on" : "") + '">عروضي</button>' +
-      '<button type="button" data-view="payout" class="' + (view === "payout" ? "on" : "") + '">السحب</button>' +
-      '<button type="button" data-view="profile" class="' + (view === "profile" ? "on" : "") + '">ملف الشركة</button>' +
+      '<button type="button" data-view="payout" class="' + (view === "payout" ? "on" : "") + '">سحب المستحقات</button>' +
+      '<button type="button" data-view="profile" class="' + (view === "profile" ? "on" : "") + '">ملف الجهة</button>' +
       "</div><div id=\"pvView\"></div>";
     body.querySelectorAll(".pv-tabs button").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -297,7 +297,7 @@
       var bal = balanceOf(res && res.data);
       var dec = cfg.currencyDecimals || 3;
       host.innerHTML =
-        '<div class="pv-card"><h3>الرصيد المتاح للسحب</h3>' +
+        '<div class="pv-card"><h3>المستحقات المتاحة</h3>' +
           '<div class="pv-meta" style="margin-top:8px">' +
             '<span>متاح: <b style="font-size:18px">' + money(bal.available) + "</b></span>" +
             (bal.held ? "<span>محتجز: " + money(bal.held) + "</span>" : "") +
@@ -369,9 +369,9 @@
   function payoutErr(err) {
     if (!err) return "تعذّر إرسال الطلب. حاول مرة أخرى.";
     if (err.status === 401) return "جلسة الدخول انتهت. سجّل الدخول من جديد وكمّل.";
-    if (err.status === 403) return err.message || "لا تملك صلاحية السحب — يجب أن يكون الملف معتمدًا.";
+    if (err.status === 403) return err.message || "لا تملك صلاحية سحب المستحقات — يجب أن يكون الملف معتمدًا.";
     if (err.status === 400 || err.status === 422) return err.message || "بيانات الطلب غير صحيحة. راجع المبلغ.";
-    if (err.status >= 500) return "خدمة السحب غير متاحة حاليًا. حاول بعد قليل.";
+    if (err.status >= 500) return "خدمة سحب المستحقات غير متاحة حاليًا. حاول بعد قليل.";
     return err.message || "تعذّر إرسال الطلب. حاول مرة أخرى.";
   }
 

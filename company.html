@@ -30,7 +30,7 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css?v=20261226j">
+<link rel="stylesheet" href="style.css?v=20261226n">
 <style>
   /* الصفحة طويلة: نخلي لوحة الجانب ثابتة وهي بتتمرر */
   .auth-side{position:sticky;top:70px;height:calc(100vh - 70px);align-self:start}
@@ -150,7 +150,7 @@
       <!-- ٤ المراجعة -->
       <div id="doneBox" class="hide">
         <div class="form-ok">تم استلام بيانات شركتك.</div>
-        <p class="small muted" style="margin-top:10px">حالة الطلب الآن: <b>قيد المراجعة</b>. نراجع السجل التجاري والرقم الضريبي، وسنبلغك على بريدك فور التحقق. بعد ذلك يمكنك الاطلاع على الطلبات المفتوحة في محافظتك وتقديم عروضك.</p>
+        <p class="small muted" style="margin-top:10px">حالة الحساب الآن: <b>بانتظار موافقة الإدارة</b>. نراجع السجل التجاري والرقم الضريبي، وسنبلغك على بريدك فور التحقق. بعد ذلك يمكنك الاطلاع على الطلبات المفتوحة في محافظتك وتقديم عروضك.</p>
         <a class="btn btn-primary btn-block" href="company-panel.html" style="margin-top:14px">لوحة مقدم الخدمة</a>
         <a class="btn btn-ghost btn-block" href="index.html" style="margin-top:8px">رجوع للرئيسية</a>
       </div>
@@ -163,18 +163,18 @@
     <div class="auth-arts" id="authArts"></div>
     <ul>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>استلم طلبات الخدمة في محافظتك وقدّم عرضك</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>ملف شركة موثّق بالسجل التجاري والرقم الضريبي</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>ملف جهة موثّق بالسجل التجاري والرقم الضريبي</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span>محادثة مع العميل وحالة الحجز في مكان واحد</span></li>
     </ul>
   </div>
 </main>
 
-<script src="art.js?v=20261226j"></script>
-<script src="app.js?v=20261226j"></script>
-<script src="i18n.js?v=20261226j"></script>
-<script src="i18n-more.js?v=20261226j"></script>
-<script src="i18n-data.js?v=20261226j"></script>
-<script src="i18n-ui.js?v=20261226j"></script>
+<script src="art.js?v=20261226n"></script>
+<script src="app.js?v=20261226n"></script>
+<script src="i18n.js?v=20261226n"></script>
+<script src="i18n-more.js?v=20261226n"></script>
+<script src="i18n-data.js?v=20261226n"></script>
+<script src="i18n-ui.js?v=20261226n"></script>
 <script>
 (function () {
   "use strict";
@@ -232,7 +232,7 @@
     var name = document.getElementById("name").value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fieldError("emailErr", "اكتب بريدًا إلكترونيًا صحيحًا."); return; }
     if (name.length < 3) { fieldError("nameErr", "اكتب اسم الشركة."); return; }
-    if (!document.getElementById("consent").checked) { fieldError("consentErr", "لازم توافق على الشروط وسياسة الخصوصية."); return; }
+    if (!document.getElementById("consent").checked) { fieldError("consentErr", "يجب الموافقة على الشروط وسياسة الخصوصية."); return; }
     var btn = document.getElementById("sendBtn");
     btn.classList.add("is-loading"); btn.textContent = "جارٍ الإرسال…";
     K.api("/auth/otp/request", { auth: false, body: { channel: "email", email: email, accountType: "company", purpose: "registration", name: name } })

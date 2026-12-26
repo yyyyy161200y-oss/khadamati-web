@@ -31,7 +31,7 @@
     /* ===== الرئيسية ===== */
     "كيف يسير طلبك": "How your request works",
     "اختر الخدمة وأرسل طلبك": "Pick the service and send your request",
-    "اختر القسم أو اكتب اسم الخدمة في البحث، وأكمل تفاصيل الطلب: الوصف، والمحافظة والمنطقة، والميزانية التقريبية. وفور إرسال الطلب تصلك عروض من مقدّمين يتم التحقق من بياناتهم.":
+    "اختر التصنيف أو اكتب اسم الخدمة في البحث، وأكمل تفاصيل الطلب: الوصف، والمحافظة والمنطقة، والميزانية التقريبية. وفور إرسال الطلب تصلك عروض من مقدّمين يتم التحقق من بياناتهم.":
       "Pick a category or search for the service, then fill in the request: description, governorate and area, and the approximate budget. As soon as you send it, verified providers send you offers.",
     "مقدمو الخدمة يرسلوا عروضهم وأسعارهم على طلبك.": "Service providers send their offers and prices on your request.",
     "اختر وادفع بأمان": "Choose and pay safely",
@@ -39,12 +39,12 @@
     "تابع وقيّم": "Follow up and rate",
     "تابع الحالة والرسائل، وبعد التنفيذ يُحرَّر المبلغ لمقدّم الخدمة.":
       "Follow the status and messages; after completion the amount is released to the provider.",
-    "الأقسام — دوس على أي قسم": "Categories — tap any category",
-    "عرض 10 من 27 قسم": "Showing 10 of 27 categories",
+    "التصنيفات — اضغط على أي تصنيف": "Categories — tap any category",
+    "عرض 10 من 27 تصنيف": "Showing 10 of 27 categories",
     "كلها متاحة للتصفح دون حساب": "All of it can be browsed without an account",
-    "تصفّح الأقسام والخدمات كلها دون حساب. وعند رغبتك في الطلب أو متابعة طلبك نطلب منك التسجيل — بكود على بريدك، في دقيقة واحدة.":
+    "تصفّح التصنيفات والخدمات كلها دون حساب. وعند رغبتك في الطلب أو متابعة طلبك نطلب منك التسجيل — بكود على بريدك، في دقيقة واحدة.":
       "Browse all categories and services without an account. When you want to request or track a request, we ask you to sign in — with a code sent to your email, one minute.",
-    "الاعتماد يعني: مراجعة بيانات الهوية والسجل التجاري (للشركات)، وإثبات الخبرة في القسم الذي يعملون فيه، وتعهد بمواعيد الرد على الطلبات. ويُجدَّد الاعتماد سنويًا.":
+    "الاعتماد يعني: مراجعة بيانات الهوية والسجل التجاري (للشركات)، وإثبات الخبرة في التصنيف الذي يعملون فيه، وتعهد بمواعيد الرد على الطلبات. ويُجدَّد الاعتماد سنويًا.":
       "Verification means: a review of identity details and the commercial register (for companies), proof of experience in the category they serve, and a commitment to response times. Verification is renewed every year.",
     "من يقدّم الخدمة؟": "Who provides the service?",
     "مقدّمون يتم التحقق من هويتهم وسجلهم وإثبات خبرتهم قبل ظهورهم على المنصة. التسجيل مفتوح الآن، وفور اعتماد مقدّمين في محافظتك سيظهرون هنا.":
@@ -53,13 +53,13 @@
     "السعر الوارد في العرض هو سعر الخدمة كما حدده مقدّم الخدمة، وتطّلع على تفاصيله (ما يشمل وما لا يشمل والمدة) قبل الاختيار.":
       "The price in an offer is the service price as set by the provider, and you see its details (what is included, what is excluded and the duration) before you choose.",
     "التسجيل إجباري؟": "Is registration required?",
-    "يمكنك تصفح كل الخدمات والأقسام ومقدمي الخدمة دون تسجيل. التسجيل بكود تحقق مطلوب فقط عند إرسال طلب أو متابعته.":
+    "يمكنك تصفح كل الخدمات والتصنيفات ومقدمي الخدمة دون تسجيل. التسجيل بكود تحقق مطلوب فقط عند إرسال طلب أو متابعته.":
       "You can browse all services, categories and providers without registering. Registration with a verification code is needed only when you send or track a request.",
     "أقدر أتابع طلبي؟": "Can I track my request?",
     "نعم، من صفحة «تتبع طلبك» أو من حسابك تستطيع رؤية حالة الطلب والعروض التي وصلتك وكل خطوة في الحجز.":
       "Yes — from the Track your request page or your account you see the request status, the offers you received and every step of the booking.",
     "كيف أطلب خدمة؟": "How do I request a service?",
-    "اختر القسم واكتب تفاصيل الخدمة وميزانيتك.": "Pick a category and describe the service you need.",
+    "اختر التصنيف واكتب تفاصيل الخدمة وميزانيتك.": "Pick a category and describe the service you need.",
     "أرسل طلبك": "Send your request",
     "المبلغ يُحتجز حتى التسليم": "The amount is held until delivery",
     "لا يوجد مقدّمو خدمة في محافظتك بعد": "No providers in your governorate yet",
@@ -69,8 +69,8 @@
     "أنت تتصفح كزائر — يمكنك الدخول في أي وقت": "You are browsing as a guest — you can sign in at any time",
 
     /* ===== الخدمات / الأقسام ===== */
-    "هذا القسم غير موجود": "This category doesn't exist",
-    "قد يكون الرابط قديمًا أو تغيّر القسم. تصفّح كل الأقسام واختر ما يناسبك.":
+    "هذا التصنيف غير موجود": "This category doesn't exist",
+    "قد يكون الرابط قديمًا أو تغيّر القسم. تصفّح كل التصنيفات واختر ما يناسبك.":
       "The link may be old or the category changed. Browse all categories and pick what suits you.",
     "مقدّم الخدمة هذا غير متاح": "This provider isn't available",
     "قد يكون الرابط قديمًا أو الحساب غير منشور حاليًا. تصفّح مقدّمي خدمة بعد التحقق من بياناتهم واختر من بينهم.":
@@ -79,7 +79,7 @@
     "3 خدمة": "3 services",
 
     /* ===== صفحة الطلب ===== */
-    "صِف ما تحتاجه بالتفصيل وحدّد الموعد المناسب. عند إرسال الطلب يصل إلى مقدّمي الخدمة الذين تم التحقق من بياناتهم في القسم نفسه.":
+    "صِف ما تحتاجه بالتفصيل وحدّد الموعد المناسب. عند إرسال الطلب يصل إلى مقدّمي الخدمة الذين تم التحقق من بياناتهم في التصنيف نفسه.":
       "Describe what you need in detail and pick a suitable date. When you send it, the request reaches verified providers in the same category.",
     "اسم صاحب الطلب": "Requester name",
     "رقم التواصل": "Contact number",
@@ -92,7 +92,9 @@
     "هذه اللوحة مخصّصة لحساب الشركة أو مقدّم الخدمة.": "This panel is for a company or service-provider account.",
     "جارٍ تحميل بيانات ملفك…": "Loading your file…",
     "حالة الطلب الآن:": "Request status now:",
+    "ملف الجهة": "Entity profile",
     "قيد المراجعة": "Under review",
+    "بانتظار موافقة الإدارة": "Awaiting admin approval",
     "طلب يخضع للمراجعة": "Request under review",
 
     /* ===== تسجيل الشركة ===== */
@@ -106,10 +108,10 @@
     "تستغرق المراجعة عادة يوم عمل واحد، وسنبلغك على بريدك فور الانتهاء.":
       "Review usually takes one business day. We will notify you by email once it is done.",
     "الصفحة التي تبحث عنها غير موجودة": "The page you are looking for doesn't exist",
-    "قد يكون الرابط قد تغيّر أو أُزيلت الخدمة. ابحث عمّا تحتاجه، أو اختر قسمًا من الأقسام أدناه.":
+    "قد يكون الرابط قد تغيّر أو أُزيلت الخدمة. ابحث عمّا تحتاجه، أو اختر تصنيفًا من التصنيفات أدناه.":
       "The link may have changed or the service was removed. Search for what you need, or pick a category below.",
     "العودة إلى الرئيسية": "Back to home",
-    "، وعلى مشاركة تفاصيل الطلب مع مقدمي الخدمة المتحقق من بياناتهم في قسمه، وأقرّ بعمولة المنصة":
+    "، وعلى مشاركة تفاصيل الطلب مع مقدمي الخدمة المتحقق من بياناتهم في تصنيفه، وأقرّ بعمولة المنصة":
       ", and to sharing the request details with verified providers in its category, and I acknowledge the platform commission of"
   };
 
@@ -130,7 +132,7 @@
     "القائمة": "Menu",
     "الولاية، الشارع، رقم المبنى": "Wilayat, street, building number",
     "ما يشملها عرضك وما يتم في الزيارة": "What your offer includes and what happens on the visit",
-    "فلترة مقدمي الخدمة بالقسم": "Filter providers by category",
+    "فلترة مقدمي الخدمة بالتصنيف": "Filter providers by category",
     "فلترة مقدمي الخدمة بالمحافظة": "Filter providers by governorate",
     "قطع الغيار، الضمان…": "Spare parts, warranty…",
     "كما هو في السجل التجاري": "As shown in the commercial register",
@@ -140,8 +142,8 @@
     "مثال: صيانة تكييف سبليت في غرفة النوم": "e.g. Split AC maintenance in the bedroom",
     "مثال: صيانة وتكييف": "e.g. Maintenance and AC",
     "٦ حروف أو أرقام على الأقل": "At least 6 characters or digits",
-    "السحب": "Withdraw",
-    "الرصيد المتاح للسحب": "Available balance",
+    "سحب المستحقات": "Withdraw earnings",
+    "المستحقات المتاحة": "Available earnings",
     "متاح:": "Available:",
     "محتجز:": "Held:",
     "طلب سحب جديد": "New withdrawal request",

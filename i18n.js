@@ -19,7 +19,7 @@
     "القائمة": "Menu",
     "العملة": "Currency",
     "ابحث": "Search",
-    "كل الأقسام": "All categories",
+    "كل التصنيفات": "All categories",
     "مساعدة": "Help",
     "كيف يعمل؟": "How it works?",
     "أسئلة متكررة": "FAQ",
@@ -35,26 +35,26 @@
     "الأفضل": "best",
     "صيانة، تنظيف، سباكة، كهرباء، نقل أثاث ومشاوير وغيرها. اكتب ما تحتاجه، واستلم عروضًا بأسعار واضحة، واختر الأنسب لك.":
       "Maintenance, cleaning, plumbing, electrical work, furniture moving, errands and more. Describe what you need, receive offers with clear prices, and pick what suits you.",
-    "قسم خدمة": "Service categories",
+    "تصنيف خدمة": "Service categories",
     "خدمة متاحة": "Available services",
     "محافظة": "Governorates",
     "مقدم خدمة": "Service providers",
     "طلبك يُتابع معك": "Your request stays with you",
-    "من الطلب لحد التسليم": "From request to delivery",
+    "من الطلب حتى التسليم": "From request to delivery",
     "تم إرسال الطلب": "Request sent",
-    "وصل لمقدمي الخدمة في قسمك": "Delivered to providers in your category",
+    "وصل لمقدمي الخدمة في تصنيفك": "Delivered to providers in your category",
     "وصلتك عروض": "Offers received",
     "السعر والمدة وكل التفاصيل واضحة": "Price, duration and all details are clear",
     "تختار العرض": "You choose the offer",
     "وتبدأ متابعة الحجز خطوة بخطوة": "and follow the booking step by step",
     "كل ما يحتاجه منزلك في مكان واحد": "Everything your home needs in one place",
-    "اختر القسم المناسب وابدأ طلبك في دقيقة.": "Pick the category you need and start your request in a minute.",
-    "ثلاث خطوات بسيطة من أول ما تطلب لحد ما الخدمة تخلص.": "Three simple steps from request to completion.",
+    "اختر التصنيف المناسب وابدأ طلبك في دقيقة.": "Pick the category you need and start your request in a minute.",
+    "ثلاث خطوات من إرسال الطلب حتى إتمام الخدمة.": "Three simple steps from request to completion.",
     "اطلب": "Request",
-    "اختر القسم واكتب تفاصيل الخدمة، وحدد المحافظة والمنطقة والميزانية المتوقعة.":
+    "اختر التصنيف واكتب تفاصيل الخدمة، وحدد المحافظة والمنطقة والميزانية المتوقعة.":
       "Pick a category, describe the service, and set the governorate, area and preferred date.",
     "استلم عروضًا": "Receive offers",
-    "مقدّمو خدمة بعد التحقق من بياناتهم في قسمك يرسلون عروضًا تتضمن السعر والمدة وكل التفاصيل.":
+    "مقدّمو خدمة بعد التحقق من بياناتهم في تصنيفك يرسلون عروضًا تتضمن السعر والمدة وكل التفاصيل.":
       "Verified providers in your category send offers with price, duration and full details.",
     "اختر وتابع": "Choose and follow up",
     "قارن العروض واختر الأنسب، وتابع حالة الطلب خطوة بخطوة من حسابك.":
@@ -62,11 +62,11 @@
     "مقدمو خدمة على المنصة": "Service providers on the platform",
     "شركات وأفراد نتحقق من هويتهم ومستنداتهم قبل ظهورهم على المنصة.":
       "Companies and individuals whose identity and documents are verified before they appear on the platform.",
-    "الاعتماد يعني: مراجعة بيانات الهوية والسجل التجاري (للشركات)، وإثبات الخبرة في القسم الذي يعملون فيه، وتعهدًا بالجودة.":
+    "الاعتماد يعني: مراجعة بيانات الهوية والسجل التجاري (للشركات)، وإثبات الخبرة في التصنيف الذي يعملون فيه، وتعهدًا بالجودة.":
       "Verification means: identity and commercial registration review (for companies), proof of experience in their category, and a quality commitment.",
     "اعرض الكل": "View all",
-    "أقسام الخدمات": "Service categories",
-    "خدماتي منصة خدمات منزلية في عُمان: تكييف وسباكة وكهرباء ونجارة وتنظيف ونقل أثاث في كل محافظات عُمان. اختر القسم وأرسل طلبك، وستستلم عروضًا بأسعار واضحة من مقدّمين يتم التحقق من بياناتهم.":
+    "تصنيفات الخدمات": "Service categories",
+    "خدماتي منصة خدمات منزلية في عُمان: تكييف وسباكة وكهرباء ونجارة وتنظيف ونقل أثاث في كل محافظات عُمان. اختر التصنيف وأرسل طلبك، وستستلم عروضًا بأسعار واضحة من مقدّمين يتم التحقق من بياناتهم.":
       "Khadamati is a home services platform in Oman: air conditioning, plumbing, electrical, carpentry, cleaning and furniture moving across all governorates of Oman. Choose a category, send your request, and receive clear offers from verified providers.",
 
     /* ===== الأقسام (أسماء من الـAPI) ===== */
@@ -107,13 +107,13 @@
 
   /* ===== الخدمات / الطلب / الدخول ===== */
   var MORE = {
-    "كل الخدمات والأقسام | خدماتي": "All services and categories | Khadamati",
+    "كل الخدمات والتصنيفات | خدماتي": "All services and categories | Khadamati",
     "اطلب خدمة منزلية | خدماتي": "Request a home service | Khadamati",
     "تسجيل الدخول | خدماتي": "Sign in | Khadamati",
     "كل الخدمات في مكان واحد": "All services in one place",
-    "ابحث بالاسم أو اختر القسم، أو تصفّح مقدّمي خدمة بعد التحقق من بياناتهم واطلب منهم مباشرة.":
+    "ابحث بالاسم أو اختر التصنيف، أو تصفّح مقدّمي خدمة بعد التحقق من بياناتهم واطلب منهم مباشرة.":
       "Search by name, pick a category, or browse verified service providers and order from them directly.",
-    "الأقسام": "Categories",
+    "التصنيفات": "Categories",
     "كل المحافظات": "All governorates",
     "اطلب خدمتك": "Request your service",
     "جارٍ تجهيز النموذج…": "Preparing the form…",
@@ -131,13 +131,13 @@
       "To send your request to providers and receive offers you need an account — everything you wrote is saved and will come back as it is.",
     "تسجيل الدخول / إنشاء حساب": "Sign in / Create account",
     "رجوع للفورم": "Back to the form",
-    "القسم": "Category",
+    "التصنيف": "Category",
     "نوع الخدمة": "Service type",
     "عنوان الطلب": "Request title",
     "تفاصيل الطلب": "Request details",
     "كلما كانت التفاصيل أوضح، كانت العروض أدق.": "The clearer the details, the more accurate the offers.",
     "المحافظة": "Governorate",
-    "المنطقة / الحي": "Area / district",
+    "المنطقة": "Area / district",
     "العنوان بالتفصيل": "Full address",
     "التاريخ المفضل": "Preferred date",
     "اختر اليوم": "Choose the day",
@@ -147,7 +147,7 @@
     "3 العصر": "3 PM",
     "6 المغرب": "6 PM",
     "أرسل الطلب": "Send request",
-    "بإرسالك الطلب توافق على مشاركة تفاصيله مع مقدمي خدمة بعد التحقق من بياناتهم في قسمه.":
+    "بإرسالك الطلب توافق على مشاركة تفاصيله مع مقدمي خدمة بعد التحقق من بياناتهم في تصنيفه.":
       "By sending the request you agree to share its details with verified providers in its category.",
     "استعدنا مسودة طلبك التي كتبتها قبل الدخول — راجعها وأرسلها.": "We restored the draft you wrote before signing in — review it and send.",
     "راجع الحقول المعلّمة بالأحمر قبل ما تبعت.": "Review the fields marked in red before sending.",
@@ -164,7 +164,7 @@
     "كود التحقق": "Verification code",
     "البريد الإلكتروني": "Email address",
     "الاسم": "Name",
-    "(للحسابات الجديدة)": "(for new accounts)ew)",
+    "(للحسابات الجديدة)": "(for new accounts)",
     "أرسل لي كود التحقق": "Send me the verification code",
     "كود التحقق الخاص بك": "Your verification code",
     "صالح ١٠ دقايق": "Valid for 10 minutes",

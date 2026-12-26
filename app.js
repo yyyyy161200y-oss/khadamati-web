@@ -325,7 +325,7 @@
 
   var REQ_STATUS = {
     draft: ["مسودة", ""],
-    pending: ["قيد المراجعة", "warn"],
+    pending: ["بانتظار موافقة الإدارة", "warn"],
     open: ["مفتوح للعروض", "info"],
     payment_pending: ["بانتظار الدفع", "warn"],
     confirmed: ["مؤكد", "ok"],
@@ -404,7 +404,7 @@
       '<div><div class="foot-brand"><span class="brand-mark">' + '<img src="icon-192.png" alt="" width="38" height="38">' + "</span>خدماتي</div>" +
       '<p class="small" style="color:#a8ccca;max-width:34ch">خدمات منزلية وصيانة ومشاوير من مقدمي خدمة بعد التحقق من بياناتهم في محافظتك، بطلب واحد وعروض واضحة.</p></div>' +
       "<div><h4>الخدمات</h4><ul>" +
-      '<li><a href="services.html">كل الأقسام</a></li>' +
+      '<li><a href="services.html">كل التصنيفات</a></li>' +
       '<li><a href="services.html?tab=providers">مقدمو الخدمة</a></li>' +
       '<li><a href="request.html">اطلب خدمة</a></li>' +
       "</ul></div>" +

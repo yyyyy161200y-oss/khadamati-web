@@ -200,8 +200,8 @@
     var cats = (state.cfg.categories || []).filter(function (c) { return c.active !== false; });
     var total = cats.length;
     var shown = cats.slice(0, 10);
-    return '<div class="block"><div class="block-head"><h2>' + K.esc(title || "الأقسام") + '</h2>' +
-      '<div class="end"><span class="tiny muted">عرض ' + shown.length + ' من ' + total + ' قسم</span> <a class="btn btn-ghost btn-sm" href="services.html">كل الخدمات</a></div></div>' +
+    return '<div class="block"><div class="block-head"><h2>' + K.esc(title || "التصنيفات") + '</h2>' +
+      '<div class="end"><span class="tiny muted">عرض ' + shown.length + ' من ' + total + ' تصنيف</span> <a class="btn btn-ghost btn-sm" href="services.html">كل الخدمات</a></div></div>' +
       '<div class="block-body"><div class="cat-grid">' + shown.map(function (c) {
         return '<a class="cat-card" href="service.html?id=' + encodeURIComponent(c.id) + '">' +
           '<span class="art"' + K.catStyle(c.id) + '>' + K.art(c.id) + "</span><b>" + K.esc(c.name) + "</b>" +
@@ -224,7 +224,7 @@
         '<div class="guest-hero">' +
           '<div class="gh-txt"><span class="tag teal">أنت تتصفح كزائر</span>' +
             "<h2>أهلاً بك في خدماتي</h2>" +
-            "<p>تصفّح الأقسام والخدمات كلها دون حساب. وعند رغبتك في الطلب أو متابعة طلبك نطلب منك التسجيل — بكود على بريدك، في دقيقة واحدة.</p>" +
+            "<p>تصفّح التصنيفات والخدمات كلها دون حساب. وعند رغبتك في الطلب أو متابعة طلبك نطلب منك التسجيل — بكود على بريدك، في دقيقة واحدة.</p>" +
             '<div class="gate-actions">' +
               '<a class="btn btn-primary" href="' + loginHref() + '">تسجيل الدخول / إنشاء حساب</a>' +
               '<a class="btn btn-ghost" href="services.html">تصفح الخدمات</a>' +
@@ -233,15 +233,15 @@
           '<span class="gh-art">' + K.art((cats[0] && cats[0].id) || "other") + "</span>" +
         "</div>" +
         '<div class="stat-grid">' +
-          stat("doc", "أقسام الخدمات", cats.length, "كلها متاحة للتصفح دون حساب") +
+          stat("doc", "تصنيفات الخدمات", cats.length, "كلها متاحة للتصفح دون حساب") +
           stat("star", "خدمات جاهزة", svcCount, "اختر الخدمة وأرسل طلبك") +
           (provCount > 0
             ? stat("user", "مقدمو خدمة", provCount, "بعد التحقق من بياناتهم")
             : stat("shield-check", "ضمان الدفع", "محمي", "المبلغ يُحتجز حتى التسليم")) +
         "</div>" +
-        catsBlock("الأقسام — دوس على أي قسم") +
+        catsBlock("التصنيفات — اضغط على أي تصنيف") +
         '<div class="block"><div class="block-head"><h2>كيف يسير طلبك</h2></div><div class="block-body"><div class="steps">' +
-          [["1", "أرسل طلبك", "اختر القسم واكتب تفاصيل الخدمة وميزانيتك."],
+          [["1", "أرسل طلبك", "اختر التصنيف واكتب تفاصيل الخدمة وميزانيتك."],
            ["2", "استلم عروضًا", "مقدمو الخدمة يرسلوا عروضهم وأسعارهم على طلبك."],
            ["3", "اختر وادفع بأمان", "يُحتجز المبلغ في الضمان حتى إتمام الخدمة."],
            ["4", "تابع وقيّم", "تابع الحالة والرسائل، وبعد التنفيذ يُحرَّر المبلغ لمقدّم الخدمة."]].map(function (st) {
@@ -262,7 +262,7 @@
     var titles = {
       requests: ["طلباتي", "كل طلباتك وحالتها لحظة بلحظة"],
       messages: ["الرسائل", "محادثاتك مع مقدمي الخدمة"],
-      wallet: ["المحفظة والمدفوعات", "أرصدتك وحجوزاتك"],
+      wallet: ["المحفظة والمستحقات", "أرصدتك وحجوزاتك"],
       profile: ["بياناتي والإعدادات", "بياناتك وأمان حسابك"]
     };
     var t = titles[kind] || ["نظرة عامة", ""];
@@ -286,7 +286,7 @@
             '<a class="btn btn-ghost" href="services.html">تصفح الخدمات</a>' +
           "</div>" +
         "</div></div>" +
-        catsBlock("اتصفح الأقسام من غير حساب");
+        catsBlock("تصفّح التصنيفات دون حساب");
     }).catch(function (err) { failBlock(err, function () { gatePage(kind); }); });
   }
 
@@ -627,7 +627,7 @@
   /* ---------- wallet ---------- */
   function renderWallet() {
     markNav("wallet");
-    setTitle("المحفظة والمدفوعات", "أرصدتك وكل حركة على حسابك");
+    setTitle("المحفظة والمستحقات", "أرصدتك وكل حركة على حسابك");
     loading();
     loadAll().then(function () {
       var w = state.wallet;

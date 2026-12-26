@@ -636,7 +636,7 @@
         return;
       }
       var entries = w.entries || [];
-      var cur = w.currency || "EGP";
+      var cur = w.currency || (state.cfg && (state.cfg.currency || state.cfg.baseCurrency)) || "OMR";
       view.innerHTML =
         '<div class="wallet-grid">' +
           '<div class="wallet-card primary"><span>المحتجز في الضمان</span><b>' + money(w.held || 0) + "</b></div>" +

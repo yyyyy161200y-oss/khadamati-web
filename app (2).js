@@ -2,17 +2,17 @@
 (function () {
   "use strict";
 
-  var API = window.KH_API_BASE || "https://api-production-9e21781f.up.railway.app/api/v1";
+  var API = window.KH_API_BASE || "https://api-production-e8afb08e.up.railway.app/api/v1";
   var TOKEN_KEY = "khadamati_token";
   var USER_KEY = "khadamati_user";
   var SESS_KEY = "khadamati_session";
   var CACHE_KEY = "khadamati_config_v1";
   var CUR_KEY = "khadamati_currency";
   var CUR_DEFAULT = "OMR";
-  var CUR_SYMBOLS = { EGP: "ج.م", OMR: "ر.ع", SAR: "ر.س", AED: "د.إ", USD: "$", EUR: "€" };
-  var CUR_NAMES = { EGP: "الجنيه المصري", OMR: "الريال العماني", SAR: "الريال السعودي", AED: "الدرهم الإماراتي", USD: "الدولار الأمريكي", EUR: "اليورو" };
-  var CUR_FALLBACK_DECIMALS = { EGP: 2, OMR: 3, SAR: 2, AED: 2, USD: 2, EUR: 2 };
-  var CUR_STATE = { currency: "", decimals: 3, rate: null, baseDecimals: 2, rates: null };
+  var CUR_SYMBOLS = { OMR: "ر.ع", SAR: "ر.س", AED: "د.إ", USD: "$", EUR: "€" };
+  var CUR_NAMES = { EGP: "الريال العماني", OMR: "الريال العماني", SAR: "الريال السعودي", AED: "الدرهم الإماراتي", USD: "الدولار الأمريكي", EUR: "اليورو" };
+  var CUR_FALLBACK_DECIMALS = { OMR: 3, SAR: 2, AED: 2, USD: 2, EUR: 2 };
+  var CUR_STATE = { currency: "", decimals: 3, rate: null, baseDecimals: 2, baseCurrency: "", rates: null };
 
   /* ---------- icons ---------- */
   var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">';
@@ -63,6 +63,29 @@
     if (cls) return svg.replace("<svg ", '<svg class="' + cls + '" ');
     return svg;
   }
+  /* ألوان الأقسام — بالِت هادئ متكامل مع هوية الموقع (تيل أساس) */
+  var CAT_COLOR = {
+    ac: "#0E7C7B", plumbing: "#1D6FA5", electric: "#C08A2E", paint: "#A65A8C",
+    carpentry: "#A9752F", furniture: "#7A6BA8", metal: "#5B6B7C", glass: "#2F8FA8",
+    appliances: "#4C7A4C", cleaning: "#2E9E7E", pest: "#6E7F3A", renovation: "#B0703C",
+    smart: "#3C6FA0", garden: "#4E8A3E", safety: "#B0563C", medical: "#2F8E6E",
+    moving: "#8A6A3C", errands: "#4E7B8A", delivery: "#B07A2B", events: "#A8557A",
+    gifts: "#B04A6A", photo: "#55637F", carwash: "#2F7FA0", carrepair: "#7A4B3C",
+    towing: "#5C6B4A", rental: "#6A5A8A", other: "#5B6B7C"
+  };
+  function tint(hex, amount) {
+    var n = parseInt(String(hex).replace("#", ""), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    function mix(c) { return Math.round(c + (255 - c) * amount); }
+    return "rgb(" + mix(r) + "," + mix(g) + "," + mix(b) + ")";
+  }
+  /* ستايل جاهز للعنصر الذي جواه رسم القسم */
+  function catStyle(id) {
+    var c = CAT_COLOR[id];
+    if (!c) return "";
+    return ' style="color:' + c + ";background:linear-gradient(160deg," + tint(c, 0.92) + ",#fff);border-color:" + tint(c, 0.78) + '"';
+  }
+
   function catIcon(cat) { return icon(cat && cat.icon ? cat.icon : "ellipsis-horizontal-outline"); }
   function art(cat) {
     var id = cat && typeof cat === "object" ? cat.id : cat;
@@ -81,6 +104,24 @@
   function setSession(on) {
     try { on ? localStorage.setItem(SESS_KEY, "1") : localStorage.removeItem(SESS_KEY); } catch (e) {}
   }
+  function locale() {
+    try { return localStorage.getItem("khadamati_lang") === "en" ? "en-GB" : "ar-OM"; } catch (e) { return "ar-OM"; }
+  }
+  function accountType() {
+    var u = user();
+    return (u && (u.accountType || u.type)) || "customer";
+  }
+  /* القيم المؤكدة من الـAPI: customer | company | worker (config.allowedAccountTypes) */
+  function isProviderAccount() {
+    return accountType() !== "customer";
+  }
+  /* صفحات الزبون (طلب/تتبع/حساب) مش متاحة لحسابات الشركات ومقدمي الخدمة */
+  function guardCustomerPage() {
+    if (!hasSession() || !isProviderAccount()) return;
+    toast("هذه الصفحة مخصّصة لحسابات العملاء");
+    setTimeout(function () { location.replace("index.html"); }, 1400);
+  }
+
   function logout() {
     if (hasSession()) { try { api("/auth/logout", { body: {} }).catch(function () {}); } catch (e) {} }
     setToken(""); setUser(""); setSession(false);
@@ -91,7 +132,7 @@
   function api(path, opts) {
     opts = opts || {};
     var headers = { "content-type": "application/json" };
-    /* العملة بتتبعت كـ?currency= بس. الهيدر X-Display-Currency بيكسر الـCORS
+    /* العملة بتتبعت كـ?currency= فقط. الهيدر X-Display-Currency بيكسر الـCORS
        (preflight مرفوض من السيرفر) فمش بنستخدمه. */
     var displayCurrency = currencyCode();
     if (displayCurrency && !/[?&]currency=/.test(path)) {
@@ -107,7 +148,7 @@
         if (data && data.pricing) applyPricing(data.pricing);
         if (data && data.data && data.data.pricing) applyPricing(data.data.pricing);
         if (!res.ok) {
-          var err = new Error((data && (data.error || data.message)) || "تعذر إكمال الطلب، جرّب تاني.");
+          var err = new Error((data && (data.error || data.message)) || "تعذر إكمال الطلب، حاول مرة أخرى.");
           err.status = res.status;
           err.code = data && data.code;
           if (res.status === 401 && opts.auth !== false) { setToken(""); setUser(""); setSession(false); }
@@ -116,20 +157,29 @@
         return data;
       });
     }, function () {
-      var err = new Error("مش قادرين نوصل للسيرفر. اتأكد من الإنترنت وجرّب تاني.");
+      var err = new Error("تعذّر الوصول إلى الخادم. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.");
       err.status = 0;
       throw err;
     });
+  }
+
+  /* رسالة مفهومة لما السيرفر يقع أو يرجع 5xx — مش نص الخطأ الخام */
+  function apiErrorText(err, fallback) {
+    if (!err) return fallback || "حصلت مشكلة غير متوقعة.";
+    if (err.status === 0) return "تعذّر الوصول إلى الخادم. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.";
+    if (err.status >= 500) return "خدمة الطلبات غير متاحة حاليًا. حدّث الصفحة بعد لحظات.";
+    return err.message || fallback || "حصلت مشكلة غير متوقعة.";
   }
 
   function config(force) {
     if (!force) {
       try {
         var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
-        if (cached && cached.at && Date.now() - cached.at < 10 * 60 * 1000) { applyCurrencyInfo(cached.data); return Promise.resolve(cached.data); }
+        if (cached && cached.at && Date.now() - cached.at < 2 * 60 * 1000) { applyCurrencyInfo(cached.data); return Promise.resolve(cached.data); }
       } catch (e) {}
     }
-    return api("/config", { auth: false }).then(function (res) {
+    /* cache-buster من أجل لا توجد رد قديم متخزن (المحافظات/العملات بتتغير) */
+    return api("/config?_=" + Date.now(), { auth: false }).then(function (res) {
       var data = res && res.data ? res.data : {};
       applyCurrencyInfo(data);
       try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data: data })); } catch (e) {}
@@ -144,7 +194,7 @@
   }
 
   /* ---------- format ---------- */
-  /* المسار الحقيقي للدفع — مكان واحد بس (عقد الباك إند) */
+  /* المسار الحقيقي للدفع — مكان واحد فقط (عقد الباك إند) */
   var PAY_ROUTE = "/bookings/:id/mock-pay";
   function payBooking(bookingId, outcome) {
     return api(PAY_ROUTE.replace(":id", encodeURIComponent(bookingId)), {
@@ -154,7 +204,7 @@
       var d = (res && res.data) || {};
       var b = d.booking || d;
       if (b && b.paymentStatus && b.paymentStatus !== "success") {
-        var e = new Error("الدفع ما تمّش. تقدر تجرّب تاني.");
+        var e = new Error("لم يكتمل الدفع. يمكنك المحاولة مرة أخرى.");
         e.retry = true;
         throw e;
       }
@@ -162,11 +212,11 @@
       return res || true;
     });
   }
-  /* مسار تأكيد الإتمام — مستني العقد من الباك إند. أول ما يتحدد الزرار هيظهر لوحده. */
+  /* مسار تأكيد الإتمام — بانتظار العقد من الباك إند. أول ما يتحدد الزرار سيظهر لوحده. */
   var COMPLETE_ROUTE = "/bookings/:id/action";
   function completeBooking(bookingId) {
     if (!COMPLETE_ROUTE) {
-      toast("تأكيد الإتمام مش متاح دلوقتي.");
+      toast("تأكيد الإتمام غير متاح حاليًا.");
       return Promise.resolve(null);
     }
     return api(COMPLETE_ROUTE.replace(":id", encodeURIComponent(bookingId)), { method: "POST", body: { action: "complete" } }).then(function (res) {
@@ -197,6 +247,7 @@
     CUR_STATE.currency = p.currency;
     CUR_STATE.decimals = p.decimals != null ? Number(p.decimals) : currencyDecimals(p.currency);
     if (p.rate != null) CUR_STATE.rate = Number(p.rate);
+    if (p.baseCurrency) CUR_STATE.baseCurrency = String(p.baseCurrency);
     if (p.baseDecimals != null) CUR_STATE.baseDecimals = Number(p.baseDecimals);
   }
 
@@ -224,6 +275,7 @@
     if (info.currency && !CUR_STATE.currency) CUR_STATE.currency = info.currency;
     if (info.currencyDecimals != null && info.currency) CUR_STATE.decimals = Number(info.currencyDecimals);
     if (info.baseDecimals != null) CUR_STATE.baseDecimals = Number(info.baseDecimals);
+    if (info.baseCurrency) CUR_STATE.baseCurrency = String(info.baseCurrency);
   }
 
   /* المبالغ بترجع من السيرفر متحوّلة بالفعل ومعاها كتلة pricing.
@@ -238,13 +290,21 @@
     var txt = new Intl.NumberFormat("ar-EG-u-nu-latn", { minimumFractionDigits: 0, maximumFractionDigits: dec }).format(value);
     return txt + " " + currencySymbol(code);
   }
+  /* ميزانية اختيارية: عند عدم تحديد ميزانية نعرض هذه العبارة بدل الأصفار */
+  function budgetText(min, max) {
+    var a = Number(min) || 0, b = Number(max) || 0;
+    if (!a && !b) return "بدون ميزانية محددة";
+    if (a && b && a !== b) return money(a) + " — " + money(b);
+    return money(b || a);
+  }
   function date(v, withTime) {
     if (!v) return "—";
     var d = new Date(v);
     if (isNaN(d.getTime())) return String(v);
     var o = { day: "numeric", month: "long", year: "numeric" };
     if (withTime) { o.hour = "2-digit"; o.minute = "2-digit"; }
-    return new Intl.DateTimeFormat("ar-EG-u-nu-latn", o).format(d);
+    var loc = locale() === "en-GB" ? "en-GB" : "ar-EG-u-nu-latn";
+    return new Intl.DateTimeFormat(loc, o).format(d);
   }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -252,14 +312,20 @@
     });
   }
   function initials(name) {
-    var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
-    return (parts[0] ? parts[0][0] : "خ") + (parts[1] ? parts[1][0] : "");
+    var raw = String(name || "").trim();
+    var arabicOnly = raw.replace(/[^\u0621-\u064A\s]/g, " ").trim();
+    var parts = (arabicOnly || raw).split(/\s+/).filter(Boolean);
+    var first = parts[0] ? parts[0][0] : "";
+    if (!/[\u0621-\u064A]/.test(first)) first = "ح";
+    var second = parts[1] ? parts[1][0] : "";
+    if (second && !/[\u0621-\u064A]/.test(second)) second = "";
+    return first + second;
   }
   function qs(name) { return new URLSearchParams(location.search).get(name); }
 
   var REQ_STATUS = {
     draft: ["مسودة", ""],
-    pending: ["قيد المراجعة", "warn"],
+    pending: ["بانتظار موافقة الإدارة", "warn"],
     open: ["مفتوح للعروض", "info"],
     payment_pending: ["بانتظار الدفع", "warn"],
     confirmed: ["مؤكد", "ok"],
@@ -285,17 +351,26 @@
 
   /* ---------- chrome ---------- */
   function currencyOptions(selected) {
+    /* لا توجد جنيه مصري في المبدّل (السوق عُماني)، وباقي العملات الذي في rates */
     var list = (CUR_STATE.rates && CUR_STATE.rates.length)
-      ? CUR_STATE.rates
-      : [{ code: "OMR" }, { code: "EGP" }, { code: "SAR" }, { code: "AED" }, { code: "USD" }, { code: "EUR" }];
+      ? CUR_STATE.rates.filter(function (r) { return r && r.code && r.code !== "EGP"; })
+      : [{ code: "OMR" }, { code: "SAR" }, { code: "AED" }, { code: "USD" }, { code: "EUR" }];
     return list.map(function (r) {
       var code = r && r.code ? r.code : String(r);
-      return '<option value="' + esc(code) + '"' + (code === selected ? " selected" : "") + ">" + esc(code) + " · " + esc(currencySymbol(code)) + "</option>";
+      var label = currentLang() === "en" ? currencySymbol(code) + " — " + code : currencySymbol(code);
+      return '<option value="' + esc(code) + '"' + (code === selected ? " selected" : "") + ">" + esc(label) + "</option>";
     }).join("");
+  }
+  function currentLang() {
+    try { return window.KH_I18N ? KH_I18N.lang() : "ar"; } catch (e) { return "ar"; }
+  }
+  function langSwitch() {
+    var isEn = currentLang() === "en";
+    return '<button class="lang-switch" id="langSwitch" type="button" aria-label="' + (isEn ? "التبديل إلى العربية" : "Switch to English") + '" title="' + (isEn ? "العربية" : "English") + '">' + (isEn ? "ع" : "EN") + "</button>";
   }
   function currencySwitch() {
     var cur = currencyCode();
-    return '<label class="cur-switch" title="عملة العرض"><span class="cur-label">العملة</span>' +
+    return '<label class="cur-switch" title="عملة العرض"><span class="cur-label">' + (currentLang() === "en" ? "Currency:" : "العملة:") + "</span>" +
       '<select id="currencySwitch" aria-label="اختر عملة العرض">' + currencyOptions(cur) + "</select></label>";
   }
   function headHTML(active) {
@@ -316,6 +391,7 @@
       link("panel.html", "حسابي", "account") +
       "</nav>" +
       '<div class="head-actions">' +
+      langSwitch() +
       currencySwitch() +
       '<a class="btn btn-primary btn-sm" href="request.html">اطلب خدمة</a>' +
       account +
@@ -328,7 +404,7 @@
       '<div><div class="foot-brand"><span class="brand-mark">' + '<img src="icon-192.png" alt="" width="38" height="38">' + "</span>خدماتي</div>" +
       '<p class="small" style="color:#a8ccca;max-width:34ch">خدمات منزلية وصيانة ومشاوير من مقدمي خدمة بعد التحقق من بياناتهم في محافظتك، بطلب واحد وعروض واضحة.</p></div>' +
       "<div><h4>الخدمات</h4><ul>" +
-      '<li><a href="services.html">كل الأقسام</a></li>' +
+      '<li><a href="services.html">كل التصنيفات</a></li>' +
       '<li><a href="services.html?tab=providers">مقدمو الخدمة</a></li>' +
       '<li><a href="request.html">اطلب خدمة</a></li>' +
       "</ul></div>" +
@@ -338,7 +414,7 @@
       '<li><a href="track.html">تتبع طلبك</a></li>' +
       "</ul></div>" +
       "<div><h4>مساعدة</h4><ul>" +
-      '<li><a href="index.html#how">إزاي بيشتغل؟</a></li>' +
+      '<li><a href="index.html#how">كيف يعمل؟</a></li>' +
       '<li><a href="index.html#faq">أسئلة متكررة</a></li>' +
       "</ul></div>" +
       "</div>" +
@@ -354,6 +430,13 @@
     if (burger) burger.addEventListener("click", function () {
       document.getElementById("siteNav").classList.toggle("open");
     });
+    var langBtn = document.getElementById("langSwitch");
+    if (langBtn) langBtn.addEventListener("click", function () {
+      var next = currentLang() === "en" ? "ar" : "en";
+      if (window.KH_I18N) KH_I18N.setLang(next);
+      location.reload();
+    });
+    if (window.KH_I18N) window.KH_I18N.apply(document);
     var sw = document.getElementById("currencySwitch");
     if (sw) {
       sw.addEventListener("change", function () {
@@ -394,15 +477,17 @@
   }
 
   window.KH = {
-    /* مكان واحد بس لمسار الدفع. لسه مش متوصل — مستني عقد المسار من الباك إند. */
+    /* مكان واحد فقط لمسار الدفع. لم غير موصول — بانتظار عقد المسار من الباك إند. */
     PAY_ROUTE: PAY_ROUTE,
     COMPLETE_ROUTE: COMPLETE_ROUTE,
     completeBooking: completeBooking,
     payBooking: payBooking,
     API: API, api: api, config: config, me: me, token: token, setToken: setToken,
     hasSession: hasSession, setSession: setSession,
+    accountType: accountType, isProviderAccount: isProviderAccount, guardCustomerPage: guardCustomerPage,
+    apiErrorText: apiErrorText, locale: locale, catStyle: catStyle, CAT_COLOR: CAT_COLOR,
     user: user, setUser: setUser, logout: logout,
-    money: money, date: date, esc: esc, initials: initials, qs: qs, icon: icon, catIcon: catIcon, art: art,
+    money: money, budgetText: budgetText, date: date, esc: esc, initials: initials, qs: qs, icon: icon, catIcon: catIcon, art: art,
     currency: currency, setCurrency: setCurrency, currencyCode: currencyCode,
     currencySymbol: currencySymbol, currencyName: currencyName, currencyDecimals: currencyDecimals, toBaseMinor: toBaseMinor,
     applyPricing: applyPricing,

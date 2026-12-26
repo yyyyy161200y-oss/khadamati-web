@@ -47,13 +47,13 @@
     "تأجير المعدات": "Equipment rental",
     "خدمة أخرى": "Other service",
 
-    /* ===== مجموعات التصنيفات ===== */
+    /* ===== مجموعات التصنيفات (أسماء الـAPI الحالية) ===== */
     "البيت والسكن": "Home & housing",
-    "الصيانة والإصلاح": "Maintenance & repair",
-    "التنظيف والضيافة": "Cleaning & hospitality",
-    "السيارات والنقل": "Cars & transport",
-    "الصحة والعناية": "Health & care",
-    "المناسبات والهدايا": "Events & gifts",
+    "الأمان والحدائق": "Security & gardens",
+    "النقل والتنقّل": "Transport & mobility",
+    "المناسبات والضيافة": "Events & hospitality",
+    "السيارات": "Cars",
+    "خدمة أخرى": "Other service",
 
     /* ===== أنواع الخدمات (77) ===== */
     "تنظيف وصيانة": "Cleaning & maintenance",
